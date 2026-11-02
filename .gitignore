@@ -1,0 +1,15 @@
+
+# Ignore everything
+*
+
+# Keep directories accessible
+!*/
+
+# Track LaTeX source files
+!*.tex
+!*.md
+
+# Track reference
+!*.bib
+# Track this configuration file
+!.gitignore
