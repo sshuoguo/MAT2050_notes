@@ -1,0 +1,129 @@
+\section{Sequence limits and their algebra}\label{sec:seq-limits}
+\lecturesource{Lecture 2, pp.~1--4, including Think 1--2; Lecture 3, p.~2}
+\subsection{Convergence and its quantifiers}
+\begin{athm}{definition}{def:sequence}[Numerical sequence]
+A real sequence is a function $\N\to\R$, written $n\mapsto u_n$.
+It can be specified explicitly or recursively. A recursion must be shown
+to define every term; for instance, $u_1=1$, $u_{n+1}=1/(1+u_n)$ is
+well defined because induction gives $u_n>0$.
+\end{athm}
+\begin{athm}{definition}{def:sequence-limit}[Convergence of a sequence]\index{convergence!of sequences}
+The assertion $u_n\to u\in\R$ means
+\[
+ \forall\varepsilon>0\ \exists N_\varepsilon\in\N\
+ \forall n\geq N_\varepsilon:\quad |u_n-u|<\varepsilon.
+\]
+A sequence is divergent if it has no finite real limit.
+\end{athm}
+The threshold depends on $\varepsilon$ but not on the later index $n$.
+For a specified $u$, the negation is
+$\exists\varepsilon_0>0\ \forall N\ \exists n\geq N:
+|u_n-u|\geq\varepsilon_0$.
+To prove divergence, every candidate $u$ must be ruled out.
+
+\begin{athm}{lemma}{lem:arbitrary-error}[Arbitrarily small error]
+\proofin{pf:seq-limits}
+If $|a|\leq\varepsilon$ for every $\varepsilon>0$, then $a=0$.
+\end{athm}
+\begin{athm}{prop}{prop:unique-seq-limit}[Uniqueness of a sequence limit]
+\proofin{pf:seq-limits}
+A convergent real sequence has exactly one limit.
+\end{athm}
+\begin{athm}{example}{ex:basic-sequences}[Two basic sequences]
+\proofin{pf:seq-limits}
+$1/n\to0$, whereas $(-1)^n$ diverges.
+\end{athm}
+
+\subsection{Boundedness and limit operations}
+\begin{athm}{definition}{def:bounded-sequence}[Bounded sequence]
+A sequence is bounded if some $C>0$ satisfies $|u_n|\leq C$ for every $n$.
+One-sided boundedness means boundedness of its set of values from that side.
+\end{athm}
+\begin{athm}{prop}{prop:convergent-bounded}[Convergent sequences are bounded]
+\proofin{pf:seq-limits}
+Every convergent real sequence is bounded.
+\end{athm}
+\begin{athm}{theorem}{thm:sequence-algebra}[Algebra of sequence limits]\index{limits!algebra}
+\proofin{pf:seq-limits}
+If $u_n\to u$, $v_n\to v$, and $c\in\R$, then
+\[
+ cu_n\to cu,\quad u_n+v_n\to u+v,\quad
+ u_nv_n\to uv,\quad |u_n|\to|u|.
+\]
+If $u\neq0$, then $u_n\neq0$ eventually and $1/u_n\to1/u$.
+Consequently $v_n/u_n\to v/u$. Arbitrary values may be assigned to
+finitely many initially undefined reciprocals.
+\end{athm}
+\begin{athm}{prop}{prop:eventual-agreement}[Finite changes and shifts]
+\proofin{pf:seq-limits}
+Sequences that agree eventually have the same convergence behaviour and,
+when convergent, the same limit. For every fixed $k\in\N_0$,
+$u_n\to u$ if and only if $u_{n+k}\to u$.
+\end{athm}
+\begin{athm}{prop}{prop:order-limits}[Order preservation and squeezing]\index{squeeze theorem}
+\proofin{pf:seq-limits}
+If $u_n\to u$, $v_n\to v$, and $u_n\leq v_n$ eventually, then $u\leq v$.
+If $a_n\leq w_n\leq b_n$ eventually and $a_n,b_n\to L$, then $w_n\to L$.
+\end{athm}
+\caution{Strict inequalities can become equalities in a limit.
+Boundedness alone does not imply convergence, as $(-1)^n$ shows.}
+
+\proofs{pf:seq-limits}
+\prooflabel{lem:arbitrary-error}\begin{aproof}
+If $|a|>0$, choose $\varepsilon=|a|/2$, contradicting the assumption.
+\end{aproof}
+\prooflabel{prop:unique-seq-limit}\begin{aproof}
+If $u_n\to u$ and $u_n\to v$ with $u\neq v$, use
+$\varepsilon=|u-v|/3$ and choose $n$ beyond both thresholds.
+Then $|u-v|\leq|u-u_n|+|u_n-v|<2|u-v|/3$, a contradiction.
+\end{aproof}
+\prooflabel{ex:basic-sequences}\begin{aproof}
+Given $\varepsilon>0$, choose $N>1/\varepsilon$; then
+$n\geq N$ implies $|1/n|<\varepsilon$.
+If $(-1)^n\to u$, choose a threshold $N$ at accuracy $1/2$.
+Both $2N$ and $2N+1$ lie in the tail, so
+$2=|1-(-1)|\leq|1-u|+|u+1|<1$, a contradiction.
+\end{aproof}
+\prooflabel{prop:convergent-bounded}\begin{aproof}
+For a sequence tending to $u$, choose $N$ such that $|u_n-u|<1$ for
+$n\geq N$. Then $|u_n|<|u|+1$ there.
+The positive finite number
+$C=\max\{|u|+1,|u_1|,\ldots,|u_N|\}$ bounds the whole sequence.
+\end{aproof}
+\prooflabel{thm:sequence-algebra}\begin{aproof}
+For $c\neq0$, use accuracy $\varepsilon/|c|$ in $u_n\to u$;
+the case $c=0$ is immediate. For sums use accuracy $\varepsilon/2$
+in both sequences and the maximum of the two thresholds.
+For products choose $C>0$ with $|v_n|\leq C$ for all $n$ by
+\cref{prop:convergent-bounded}. On a common tail require
+$|u_n-u|<\varepsilon/(2C)$ and
+$|v_n-v|<\varepsilon/(2(1+|u|))$. Then
+\[
+ |u_nv_n-uv|
+ \leq C|u_n-u|+|u||v_n-v|<\varepsilon.
+\]
+The reverse triangle inequality proves the assertion about absolute values.
+If $u\neq0$, first require $|u_n-u|<|u|/2$, so $|u_n|>|u|/2$.
+On this tail,
+\[
+ \left|\frac1{u_n}-\frac1u\right|
+ =\frac{|u_n-u|}{|u_n||u|}
+ \leq\frac{2|u_n-u|}{|u|^2}.
+\]
+Choosing also $|u_n-u|<\varepsilon|u|^2/2$ proves reciprocal convergence.
+The product rule now gives the quotient rule. Ignoring a finite initial
+segment is justified directly by increasing the convergence threshold.
+\end{aproof}
+\prooflabel{prop:eventual-agreement}\begin{aproof}
+If agreement holds for $n\geq n_0$, replace every threshold by its maximum
+with $n_0$. For shifts, an estimate valid for all $n\geq N$ is valid
+at $n+k$ for all $n\geq N$. Conversely, if the shifted estimate holds for
+$n\geq N$, the original estimate holds for all indices at least $N+k$.
+\end{aproof}
+\prooflabel{prop:order-limits}\begin{aproof}
+If $u>v$, put $\varepsilon=(u-v)/2$. On a common tail the inequalities
+$u_n>u-\varepsilon=v+\varepsilon>v_n$ contradict $u_n\leq v_n$.
+For squeezing, choose a common tail on which
+$L-\varepsilon<a_n$ and $b_n<L+\varepsilon$ and the assumed inequalities hold.
+Then $L-\varepsilon<w_n<L+\varepsilon$, proving convergence.
+\end{aproof}

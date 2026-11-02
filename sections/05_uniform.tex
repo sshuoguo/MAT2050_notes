@@ -1,0 +1,138 @@
+\section{Uniform continuity and continuous extension}\label{sec:uniform}
+\lecturesource{Lecture 11, pp.~4--5, including Think 2; Lecture 12, pp.~1--3}
+\subsection{One radius for every pair}
+\begin{athm}{definition}{def:uniform-continuity}[Uniform continuity]\index{uniform continuity}
+A function $f:E\to Y$ is uniformly continuous if
+\[
+ \forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in E:
+ \quad d_X(x,y)<\delta\ \Longrightarrow\ d_Y(f(x),f(y))<\varepsilon.
+\]
+\end{athm}
+The radius depends on $\varepsilon$ but not on either input point.
+Fixing $y=p$ shows that uniform continuity implies continuity.
+Its negation is
+$\exists\varepsilon_0>0\ \forall\delta>0\ \exists x,y\in E:
+d_X(x,y)<\delta,\ d_Y(f(x),f(y))\geq\varepsilon_0$.
+\begin{athm}{prop}{prop:nonuniform-sequences}[Sequential test for failure of uniform continuity]
+\proofin{pf:uniform}
+A function fails to be uniformly continuous if and only if there are
+$\varepsilon_0>0$ and sequences $x_n,y_n\in E$ such that
+$d_X(x_n,y_n)\to0$ but $d_Y(f(x_n),f(y_n))\geq\varepsilon_0$ for every $n$.
+\end{athm}
+For $f(x)=1/x$ on $(0,1)$, use $x_n=1/(n+1)$ and $y_n=1/(n+2)$.
+Their distances tend to zero, but the output differences equal $1$.
+\subsection{Compactness makes continuity uniform}
+\begin{athm}{theorem}{thm:heine-cantor}[Heine--Cantor theorem]\index{Heine--Cantor theorem}
+\proofin{pf:uniform}
+Every continuous function from a compact metric space $K$ into a metric
+space $Y$ is uniformly continuous.
+\end{athm}
+\subsection{Cauchy sequences and endpoint extension}
+\begin{athm}{definition}{def:metric-cauchy}[Cauchy sequences and completeness]
+A sequence in a metric space is Cauchy if
+$\forall\varepsilon>0\ \exists N\ \forall m,n\geq N:
+d(x_m,x_n)<\varepsilon$.
+A metric space is complete if every Cauchy sequence converges in it.
+\end{athm}
+\begin{athm}{prop}{prop:uniform-cauchy}[Uniform continuity preserves Cauchy sequences]
+\proofin{pf:uniform}
+If $f:E\to Y$ is uniformly continuous and $(x_n)$ is Cauchy in $E$,
+then $(f(x_n))$ is Cauchy in $Y$.
+\end{athm}
+\begin{athm}{theorem}{thm:interval-extension}[Unique continuous extension to the endpoints]\index{continuous extension}
+\proofin{pf:uniform}
+Let $a<b$ be real. Every uniformly continuous $f:(a,b)\to\R$ has
+a unique continuous extension $F:[a,b]\to\R$.
+The extension is uniformly continuous on $[a,b]$.
+\end{athm}
+Completeness of the target supplies the limits used for the new endpoint
+values. The proof also works for a complete metric target.
+\subsection{Uniform continuity without compactness}
+\begin{athm}{example}{ex:sqrt-uniform}[Square root on an unbounded interval]
+\proofin{pf:uniform}
+The function $f(x)=\sqrt x$ is uniformly continuous on $[0,\infty)$.
+In fact, $|\sqrt x-\sqrt y|\leq\sqrt{|x-y|}$ for all $x,y\geq0$.
+\end{athm}
+Uniform continuity does not require a bounded derivative.
+The derivative $1/(2\sqrt x)$ becomes unbounded as $x\downarrow0$;
+the displayed estimate controls increments without bounding that derivative.
+\proofs{pf:uniform}
+\prooflabel{prop:nonuniform-sequences}\begin{aproof}
+From failure of uniform continuity, fix its $\varepsilon_0$ and use
+$\delta=1/n$ to choose $x_n,y_n$. The input distances tend to zero and
+the output distances stay at least $\varepsilon_0$.
+Conversely, uniform continuity with error $\varepsilon_0$ would provide
+one $\delta>0$. Eventually $d_X(x_n,y_n)<\delta$, forcing the output
+distance to be less than $\varepsilon_0$, a contradiction.
+\end{aproof}
+\prooflabel{thm:heine-cantor}\begin{aproof}
+The empty case is vacuous. Fix $\varepsilon>0$.
+For each $p\in K$ choose $r_p>0$ with
+$z\in K,\ d_X(z,p)<r_p\Rightarrow d_Y(f(z),f(p))<\varepsilon/2$.
+The smaller balls $B_{r_p/2}(p)$ cover $K$. Select finitely many
+centres $p_1,\ldots,p_m$ and put $\delta=\min_i r_{p_i}/2>0$.
+If $x,y\in K$ and $d_X(x,y)<\delta$, choose $i$ with
+$d_X(x,p_i)<r_{p_i}/2$. Then
+$d_X(y,p_i)\leq d_X(y,x)+d_X(x,p_i)<r_{p_i}$.
+Both image values lie within $\varepsilon/2$ of $f(p_i)$, so their
+distance is less than $\varepsilon$. The choice of $\delta$ is independent
+of $x,y$.
+\end{aproof}
+\prooflabel{prop:uniform-cauchy}\begin{aproof}
+Given output accuracy $\varepsilon>0$, first choose the uniform
+input radius $\delta>0$. The Cauchy property supplies $N$ with
+$d_X(x_m,x_n)<\delta$ whenever $m,n\geq N$.
+Uniform continuity then gives $d_Y(f(x_m),f(x_n))<\varepsilon$
+for all these pairs.
+\end{aproof}
+\prooflabel{thm:interval-extension}\begin{aproof}
+\noindent\emph{Construction.}
+Set $u_n=a+(b-a)/(n+1)$ and $v_n=b-(b-a)/(n+1)$.
+These are Cauchy sequences in $(a,b)$ tending to $a$ and $b$.
+By \cref{prop:uniform-cauchy,thm:cauchy}, the limits
+$A=\lim f(u_n)$ and $B=\lim f(v_n)$ exist in $\R$.
+Define $F(a)=A$, $F(b)=B$, and $F=f$ on $(a,b)$.
+
+\smallskip\noindent\emph{Independence.}
+If $z_n\in(a,b)$ tends to $b$, then
+$|z_n-v_n|\leq|z_n-b|+|v_n-b|\to0$.
+Uniform continuity gives $|f(z_n)-f(v_n)|\to0$, so $f(z_n)\to B$.
+The same argument at $a$ gives the limit $A$ for every approaching sequence.
+
+\smallskip\noindent\emph{Continuity.}
+Inside $(a,b)$, uniform continuity of $f$ gives continuity of $F$.
+At $b$, fix $\varepsilon>0$ and choose $\delta_0>0$ such that
+input distances below $\delta_0$ give output distances below $\varepsilon/2$.
+Choose one $n_0$ with
+$|v_{n_0}-b|<\delta_0/2$ and $|f(v_{n_0})-B|<\varepsilon/2$.
+Put $\delta=\min\{\delta_0/2,(b-a)/2\}$.
+If $t\in[a,b]$, $|t-b|<\delta$, and $t\neq b$, then $t\in(a,b)$ and
+$|t-v_{n_0}|<\delta_0$. Thus
+$|F(t)-F(b)|\leq|f(t)-f(v_{n_0})|+|f(v_{n_0})-B|<\varepsilon$.
+The case $t=b$ is automatic. Use $u_n$ for the same proof at $a$.
+
+\smallskip\noindent\emph{Uniqueness and uniformity.}
+Any continuous extension $G$ satisfies
+$G(a)=\lim G(u_n)=A$ and $G(b)=\lim G(v_n)=B$.
+It already agrees with $F$ in the interior, hence $G=F$.
+Finally apply \cref{thm:heine-cantor} on the compact interval $[a,b]$.
+\end{aproof}
+\prooflabel{ex:sqrt-uniform}\begin{aproof}
+\noindent\emph{The handout's compact-part and tail argument.}
+Continuity at $0$ follows from $x<\varepsilon^2$; at $p>0$ use
+$|\sqrt x-\sqrt p|=|x-p|/(\sqrt x+\sqrt p)\leq|x-p|/\sqrt p$.
+Heine--Cantor gives uniform continuity on $[0,1]$.
+For $x,y\geq1$, $|\sqrt x-\sqrt y|\leq|x-y|/2$.
+Given $\varepsilon>0$, choose $\delta_0$ for accuracy $\varepsilon/2$
+on $[0,1]$ and put $\delta=\min\{\delta_0,\varepsilon\}$.
+Pairs within either piece are controlled by the corresponding estimate.
+For $x<1<y$ with $y-x<\delta$, compare both values to $1$:
+$|\sqrt y-\sqrt x|\leq|\sqrt y-1|+|1-\sqrt x|
+<\delta/2+\varepsilon/2\leq\varepsilon$.
+
+\smallskip\noindent\emph{A global estimate (additional simplification).}
+For $x\geq y\geq0$,
+$(\sqrt x-\sqrt y)^2\leq(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)=x-y$.
+Interchanging $x,y$ gives the stated symmetric inequality.
+The uniform choice $\delta=\varepsilon^2$ now suffices on the whole domain.
+\end{aproof}

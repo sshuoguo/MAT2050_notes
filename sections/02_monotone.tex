@@ -1,0 +1,78 @@
+\section{Monotone sequences and nested intervals}\label{sec:monotone}
+\lecturesource{Lecture 2, pp.~4--5, including Think 3; Lecture 3, pp.~1--2}
+\subsection{Monotone convergence and infinite limits}
+\begin{athm}{definition}{def:monotone-sequence}[Monotone sequence]
+A sequence is nondecreasing if $u_{n+1}\geq u_n$ for every $n$,
+nonincreasing if $u_{n+1}\leq u_n$ for every $n$, and monotone if either holds.
+\end{athm}
+\begin{athm}{theorem}{thm:monotone}[Monotone convergence theorem]\index{monotone convergence theorem}
+\proofin{pf:monotone}
+A nondecreasing sequence bounded above converges to $\sup_{n\geq1}u_n$.
+A nonincreasing sequence bounded below converges to $\inf_{n\geq1}u_n$.
+Thus a monotone real sequence has a finite limit if and only if it is bounded.
+\end{athm}
+\begin{athm}{definition}{def:infinite-sequence-limit}[Limits to infinity]\index{infinite limits!sequences}
+We write $u_n\to+\infty$ if
+$\forall M>0\ \exists N\ \forall n\geq N:\ u_n>M$.
+The definition of $u_n\to-\infty$ replaces this by $u_n<-M$.
+These describe divergence to infinity, not convergence in $\R$.
+\end{athm}
+\begin{athm}{prop}{prop:monotone-infinity}[Unbounded monotone sequences]
+\proofin{pf:monotone}
+A nondecreasing sequence unbounded above tends to $+\infty$.
+A nonincreasing sequence unbounded below tends to $-\infty$.
+\end{athm}
+\begin{athm}{example}{ex:eventually-monotone}[Eventual monotonicity and unbounded oscillation]
+\proofin{pf:monotone}
+An eventually nondecreasing sequence bounded above converges to
+$\sup\{u_n:n\geq n_0\}$, where monotonicity starts at $n_0$.
+This need not be the supremum of the entire sequence.
+An unbounded sequence need not have an infinite limit: $u_n=(-1)^nn$ is
+unbounded in both directions and tends to neither infinity.
+\end{athm}
+\subsection{Nested intervals}
+\begin{athm}{theorem}{thm:nested}[Nested interval theorem]\index{nested interval theorem}
+\proofin{pf:monotone}
+Let $I_n=[a_n,b_n]$ be nonempty closed bounded intervals with
+$I_{n+1}\subseteq I_n$. Then, with $a=\sup_n a_n$ and $b=\inf_n b_n$,
+\[
+ \bigcap_{n\geq1}I_n=[a,b]\neq\varnothing.
+\]
+If in addition $b_n-a_n\to0$, the intersection is a singleton.
+\end{athm}
+\caution{The nested families $(0,1/n)$ and $[n,\infty)$ both have empty
+intersection. The first lacks closedness; the second lacks boundedness.
+Shrinking lengths are needed for uniqueness, not for existence.}
+
+\proofs{pf:monotone}
+\prooflabel{thm:monotone}\begin{aproof}
+In the nondecreasing case, completeness gives
+$s=\sup\{u_n:n\in\N\}$. Given $\varepsilon>0$, choose $N$ with
+$s-\varepsilon<u_N\leq s$ by \cref{prop:sup-approx}. For every $n\geq N$,
+$s-\varepsilon<u_N\leq u_n\leq s$, hence $|u_n-s|<\varepsilon$.
+Apply this result to $-u_n$ in the nonincreasing case.
+Necessity of boundedness follows from \cref{prop:convergent-bounded}.
+\end{aproof}
+\prooflabel{prop:monotone-infinity}\begin{aproof}
+Given $M>0$, unboundedness above supplies $N$ with $u_N>M$.
+Monotonicity gives $u_n\geq u_N>M$ for every $n\geq N$.
+The negative case follows by applying this argument to $-u_n$.
+\end{aproof}
+\prooflabel{ex:eventually-monotone}\begin{aproof}
+Apply \cref{thm:monotone} to the reindexed tail and use
+\cref{prop:eventual-agreement}. For instance, $u_1=10$ and $u_n=0$
+for $n\geq2$ has limit $0$ but total supremum $10$.
+For $(-1)^nn$, arbitrarily late odd terms are negative and arbitrarily late
+even terms are positive, ruling out either infinite limit; their magnitudes
+also establish both kinds of unboundedness.
+\end{aproof}
+\prooflabel{thm:nested}\begin{aproof}
+Nesting gives
+$a_1\leq a_n\leq a_{n+1}\leq b_{n+1}\leq b_n\leq b_1$.
+By \cref{thm:monotone}, $a_n\to a$ and $b_n\to b$.
+Order preservation gives $a\leq b$, and $a_n\leq a\leq b\leq b_n$
+puts $[a,b]$ in every $I_n$.
+Conversely a common point satisfies $a_n\leq x\leq b_n$ for all $n$,
+so $a\leq x\leq b$. This proves the stated equality.
+If $b_n-a_n\to0$, limit algebra gives $b-a=0$, proving uniqueness.
+\end{aproof}

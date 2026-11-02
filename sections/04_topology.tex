@@ -1,0 +1,100 @@
+\section{Metrics, neighbourhoods, and points of a set}\label{sec:metric-topology}
+\lecturesource{Lecture 7, pp.~5--8, including Think 1--2; Lecture 8, pp.~1, 4--5}
+\subsection{Metrics and open balls}
+\begin{athm}{definition}{def:metric}[Metric space]\index{metric space}\index{open ball}
+A metric on a nonempty set $X$ is a map $d:X\times X\to[0,\infty)$ such
+that $d(x,y)=0$ exactly when $x=y$, $d(x,y)=d(y,x)$, and
+$d(x,z)\leq d(x,y)+d(y,z)$.
+Write $B_r(p)=\{x\in X:d(x,p)<r\}$ for $r>0$.
+All complements and balls below are taken in the stated ambient space $X$.
+\end{athm}
+\begin{athm}{prop}{prop:euclidean-metric}[Euclidean and complex metrics]
+\proofin{pf:metric-topology}
+On $\R^d$, $\|u\|_2=(\sum_{i=1}^du_i^2)^{1/2}$ defines the metric
+$d(x,y)=\|x-y\|_2$. It satisfies
+$|\langle u,v\rangle|\leq\|u\|_2\|v\|_2$ and
+$\|u+v\|_2\leq\|u\|_2+\|v\|_2$.
+The usual metrics on $\R$ and $\C$ are its cases $d=1,2$.
+\end{athm}
+\subsection{Interior, closure, exterior, and boundary}
+\begin{athm}{definition}{def:points}[Types of points]\index{interior}\index{closure}\index{boundary}\index{limit point}\index{isolated point}
+For $A\subseteq X$ and $p\in X$:
+\begin{enumerate}
+\item $p\in\interior A$ if some $B_r(p)\subseteq A$.
+\item $p\in\overline A$ (an adherent point) if every $B_r(p)$ meets $A$.
+\item $p\in\exterior A$ if some $B_r(p)\subseteq X\setminus A$.
+\item $p\in A'$ (a limit point) if every $B_r(p)$ meets $A\setminus\{p\}$.
+\item $p$ is isolated in $A$ if $p\in A$ and some $B_r(p)\cap A=\{p\}$.
+\item The boundary is $\partial A=\overline A\setminus\interior A$.
+\end{enumerate}
+\end{athm}
+\begin{athm}{prop}{prop:point-relations}[Relations between the point sets]
+\proofin{pf:metric-topology}
+For every $A\subseteq X$,
+\[
+ \interior A\subseteq A\subseteq\overline A=A\cup A',
+ \qquad \exterior A=\interior(X\setminus A)=X\setminus\overline A.
+\]
+A point belongs to $\partial A$ if and only if every ball centred there
+meets both $A$ and $X\setminus A$. In particular,
+$\partial A=\partial(X\setminus A)$.
+\end{athm}
+For $A=\{0\}\cup(1,2]\subseteq\R$:
+$\interior A=(1,2)$, $\overline A=\{0\}\cup[1,2]$,
+$A'=[1,2]$, and $\partial A=\{0,1,2\}$.
+The point $0$ is adherent, isolated, and on the boundary, but is not a
+limit point. Membership in $A$ and being a limit point are independent.
+\subsection{Open and closed sets}
+\begin{athm}{definition}{def:open-closed}[Open and closed sets]\index{open set}\index{closed set}
+A set $A$ is open if $\interior A=A$ and closed if $\overline A=A$.
+\end{athm}
+\begin{athm}{theorem}{thm:open-closed}[Complements and elementary operations]
+\proofin{pf:metric-topology}
+A set is closed if and only if its complement is open, equivalently
+$A'\subseteq A$. Every open ball is open.
+Arbitrary unions and finite intersections of open sets are open.
+Arbitrary intersections and finite unions of closed sets are closed.
+\end{athm}
+The operations on families are recorded explicitly to support the later
+cover arguments. The empty set and $X$ are both open and closed.
+In $\R$, $(a,b)$ is open and $[a,b]$ is closed;
+$(0,1]$ is neither. Openness does not require one radius valid at every
+point: for any proposed $r>0$, the point $x=\min\{r/2,1/2\}$ lies in
+$(0,1)$ but $0\in B_r(x)$.
+
+\proofs{pf:metric-topology}
+\prooflabel{prop:euclidean-metric}\begin{aproof}
+If $v=0$ Cauchy--Schwarz is immediate. Otherwise set
+$t=\langle u,v\rangle/\|v\|_2^2$ and expand
+$0\leq\|u-tv\|_2^2=\|u\|_2^2-\langle u,v\rangle^2/\|v\|_2^2$.
+This proves Cauchy--Schwarz. Expanding $\|u+v\|_2^2$ and applying it gives
+$\|u+v\|_2^2\leq(\|u\|_2+\|v\|_2)^2$.
+Taking nonnegative square roots proves the triangle inequality.
+Positivity and symmetry are direct, and the complex modulus is
+the same Euclidean norm under $\C=\R^2$.
+\end{aproof}
+\prooflabel{prop:point-relations}\begin{aproof}
+Every ball about $p$ contains $p$, proving the first inclusions.
+Negating adherence gives
+$p\notin\overline A\iff\exists r>0:B_r(p)\cap A=\varnothing$,
+which is the exterior-point condition.
+Every limit point is adherent. An adherent point outside $A$ has,
+in every ball, a point of $A$ different from itself, so lies in $A'$.
+This proves $\overline A=A\cup A'$.
+Finally, $p\notin\interior A$ means every ball about $p$ meets the
+complement. Combine this with adherence to $A$; the resulting condition
+is symmetric in $A$ and its complement.
+\end{aproof}
+\prooflabel{thm:open-closed}\begin{aproof}
+By \cref{prop:point-relations}, $\overline A=A$ exactly when every
+$p\in X\setminus A$ has a ball missing $A$, which is openness of the
+complement. The identity $\overline A=A\cup A'$ gives the limit-point criterion.
+If $x\in B_r(p)$, take $\rho=(r-d(x,p))/2>0$.
+For $y\in B_\rho(x)$, $d(y,p)<\rho+d(x,p)<r$.
+Thus every point of the ball is interior.
+A point in a union of open sets lies in one member and inherits a ball
+from that member. A point in a finite intersection inherits the ball
+whose radius is the minimum of finitely many positive radii.
+The closed-set assertions follow by taking complements and applying
+De Morgan's laws.
+\end{aproof}

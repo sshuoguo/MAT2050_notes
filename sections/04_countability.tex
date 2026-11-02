@@ -1,0 +1,88 @@
+\section{Countable sets and the Cantor set}\label{sec:countability}
+\lecturesource{Lecture 7, pp.~1--4}
+\subsection{Finite sets, enumerations, unions, and products}
+\begin{athm}{definition}{def:countability}[Finite and countable sets]\index{countable set}
+A set is finite if it is empty or is in bijection with $\{1,\ldots,n\}$
+for some $n\in\N$. It is countably infinite if it is in bijection with
+$\N$, countable if finite or countably infinite, and uncountable otherwise.
+\end{athm}
+For a family $(E_n)$, $x\in\bigcup_nE_n$ means $x\in E_n$ for at least
+one $n$, while $x\in\bigcap_nE_n$ means $x\in E_n$ for every $n$.
+The listing $0,1,-1,2,-2,\ldots$ shows that $\Z$ is countably infinite.
+\begin{athm}{prop}{prop:countable-subset}[Subsets and images]
+\proofin{pf:countability}
+A subset of a finite set is finite. A subset, or an image under a function,
+of a countable set is countable.
+\end{athm}
+\begin{athm}{theorem}{thm:countable-union}[Countable unions]
+\proofin{pf:countability}
+A countable union of countable sets is countable.
+\end{athm}
+\begin{athm}{cor}{cor:countable-product}[Products and the rational numbers]
+\proofin{pf:countability}
+A product of two countable sets is countable. The set $\Q$ is countably
+infinite.
+\end{athm}
+\subsection{Uncountability by nested intervals}
+\begin{athm}{theorem}{thm:uncountable}[Uncountability of the real line]\index{uncountability}
+\proofin{pf:countability}
+The interval $[0,1]$ and the real line $\R$ are uncountable.
+\end{athm}
+\subsection{The middle-thirds Cantor set}
+\begin{athm}{definition}{def:cantor}[Cantor set]\index{Cantor set}
+Let $C_0=[0,1]$. Remove the open middle third of each retained interval
+to obtain $C_{n+1}$ from $C_n$. Define $C=\bigcap_{n=0}^\infty C_n$.
+The set $C_n$ consists of $2^n$ disjoint closed intervals of length $3^{-n}$.
+\end{athm}
+\begin{athm}{prop}{prop:cantor}[Uncountability and arbitrarily small covers]
+\proofin{pf:countability}
+The set $C$ is uncountable. For every $\varepsilon>0$ it has a finite
+cover by open intervals whose total length is less than $\varepsilon$.
+\end{athm}
+The covering property is called \emph{measure zero} in measure theory.
+Uncountability and positive length are therefore different notions.
+\proofs{pf:countability}
+\prooflabel{prop:countable-subset}\begin{aproof}
+A subset of an $n$-element set has at most $n$ elements.
+For a subset of a countably infinite set, scan an enumeration in order
+and retain precisely the entries belonging to the subset. If the retained
+list is finite, the subset is finite; otherwise this is a bijective
+enumeration of it. Every retained element occurs after a finite number
+of preceding entries.
+For an image, apply the function to an enumeration and keep each value
+only on its first occurrence. The same finite-or-infinite argument applies.
+\end{aproof}
+\prooflabel{thm:countable-union}\begin{aproof}
+Choose a finite or infinite enumeration of each nonempty $E_n$, and place
+it in row $n$. Visit pairs $(n,k)$ in order of increasing $n+k$, skipping
+empty positions and values already encountered. Every existing entry
+has a finite pair of indices, so it is visited after finitely many steps.
+The resulting list contains every element of the union exactly once.
+It is finite or provides a bijection with $\N$.
+\end{aproof}
+\prooflabel{cor:countable-product}\begin{aproof}
+The empty-product-set case is immediate. Otherwise, write
+$X_1=\{u_n:n\geq1\}$, repeating values when finite.
+Then $X_1\times X_2=\bigcup_n(\{u_n\}\times X_2)$ is a countable union
+of countable rows. The map $(p,q)\mapsto p/q$ from $\Z\times\N$
+onto $\Q$ proves countability by \cref{prop:countable-subset}.
+Since $\N\subseteq\Q$, this set is infinite.
+\end{aproof}
+\prooflabel{thm:uncountable}\begin{aproof}
+Suppose $[0,1]$ has a listing $r_1,r_2,\ldots$ and set $I_0=[0,1]$.
+At step $n$, take the left or right closed third of $I_{n-1}$
+that does not contain $r_n$. These two thirds are disjoint,
+so at least one works. The intervals remain nonempty, closed, bounded,
+and nested. By \cref{thm:nested}, some $x$ belongs to every $I_n$.
+Then $x\in[0,1]$ but $x\neq r_n$ for all $n$, a contradiction.
+Countability of $\R$ would imply countability of its subset $[0,1]$.
+\end{aproof}
+\prooflabel{prop:cantor}\begin{aproof}
+If $C$ were countable, list its points and repeat the preceding nested-third
+construction. Each $I_n$ is a retained interval in $C_n$, so the resulting
+point lies in $C$ and misses the entire list, a contradiction.
+For the cover choose $n$ with $3(2/3)^n<\varepsilon$.
+Enlarge each interval $[u_k,v_k]$ of $C_n$ to
+$(u_k-3^{-n},v_k+3^{-n})$. These $2^n$ open intervals cover $C$
+and have total length $3(2/3)^n<\varepsilon$.
+\end{aproof}

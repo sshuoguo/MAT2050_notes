@@ -1,0 +1,81 @@
+\section{Derivatives and linear approximation}\label{sec:derivatives}
+\lecturesource{Lecture 13, pp.~1--3}
+Unless stated otherwise, $I\subseteq\R$ is a nonempty open interval
+and $f:I\to\R$.
+\subsection{Definition and elementary examples}
+\begin{athm}{definition}{def:derivative}[Derivative]\index{derivative}
+The function $f$ is differentiable at $x\in I$ if the finite limit
+$f'(x)=\lim_{t\to x}(f(t)-f(x))/(t-x)$ exists.
+Differentiability on $I$ means differentiability at every point.
+\end{athm}
+For $f(t)=ct+d$ the difference quotient equals $c$, so $f'=c$.
+For $f(t)=t^2$ it equals $t+x$, so $f'(x)=2x$.
+\subsection{The affine approximation and continuity}
+\begin{athm}{lemma}{lem:linear-approximation}[Equivalent linear approximation]\index{linear approximation}
+\proofin{pf:derivatives}
+For $x\in I$ and $A\in\R$, the following are equivalent:
+\begin{enumerate}
+\item $f$ is differentiable at $x$ with $f'(x)=A$.
+\item For every $\varepsilon>0$ there is $\delta>0$ such that
+\[
+ t\in I,\ |t-x|<\delta\quad\Longrightarrow\quad
+ |f(t)-f(x)-A(t-x)|\leq\varepsilon|t-x|.
+\]
+\item For $L(t)=f(x)+A(t-x)$, $\lim_{t\to x}(f(t)-L(t))/(t-x)=0$.
+\end{enumerate}
+\end{athm}
+The non-strict remainder bound includes $t=x$; this matters in
+compositions where the inner increment can vanish.
+\begin{athm}{prop}{prop:differentiable-continuous}[Differentiability implies continuity]
+\proofin{pf:derivatives}
+If $f$ is differentiable at $x\in I$, it is continuous at $x$.
+\end{athm}
+The converse fails: $|t|$ is continuous by the reverse triangle
+inequality, but its difference quotient at $0$ is $1$ from the right
+and $-1$ from the left.
+\subsection{Sum, product, and quotient rules}
+\begin{athm}{theorem}{thm:derivative-algebra}[Algebraic differentiation rules]
+\proofin{pf:derivatives}
+If $f,g:I\to\R$ are differentiable at $x$ and $c\in\R$, then
+\[
+ (cf+g)'(x)=cf'(x)+g'(x),\qquad
+ (fg)'(x)=f'(x)g(x)+f(x)g'(x).
+\]
+If $g(x)\neq0$, the quotient is defined on a neighbourhood of $x$ and
+$\displaystyle(f/g)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}$.
+\end{athm}
+\proofs{pf:derivatives}
+\prooflabel{lem:linear-approximation}\begin{aproof}
+Multiply the difference-quotient error by $|t-x|$ when $t\neq x$;
+at $t=x$ both sides of the remainder bound are zero.
+Conversely, apply the remainder bound with $\varepsilon/2$ and divide
+by $|t-x|>0$. The quotient error is then less than $\varepsilon$.
+Finally $(f(t)-L(t))/(t-x)=(f(t)-f(x))/(t-x)-A$ for $t\neq x$,
+which proves the third equivalence.
+\end{aproof}
+\prooflabel{prop:differentiable-continuous}\begin{aproof}
+Use \cref{lem:linear-approximation} with accuracy $1$ to get, for
+$|t-x|<r$, $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|$.
+For desired error $\varepsilon>0$, take
+$\delta=\min\{r,\varepsilon/(1+|f'(x)|)\}$.
+\end{aproof}
+\prooflabel{thm:derivative-algebra}\begin{aproof}
+The difference quotient of $cf+g$ is the corresponding linear combination
+of the two difference quotients. Take limits.
+For the product use
+\[
+ \frac{f(t)g(t)-f(x)g(x)}{t-x}
+ =g(t)\frac{f(t)-f(x)}{t-x}
+   +f(x)\frac{g(t)-g(x)}{t-x}.
+\]
+Continuity of $g$ gives $g(t)\to g(x)$ and proves the product rule.
+If $g(x)\neq0$, continuity ensures $|g(t)|>|g(x)|/2$ near $x$.
+There the quotient difference is
+\[
+ \frac{f(t)/g(t)-f(x)/g(x)}{t-x}
+ =\frac{g(x)\frac{f(t)-f(x)}{t-x}
+            -f(x)\frac{g(t)-g(x)}{t-x}}{g(t)g(x)}.
+\]
+The denominator tends to the nonzero number $g(x)^2$,
+so the function limit laws give the result.
+\end{aproof}

@@ -1,0 +1,75 @@
+\section{Open covers and compactness}\label{sec:compact}
+\lecturesource{Lecture 8, pp.~4--6}
+\subsection{The open-cover definition}
+\begin{athm}{definition}{def:compact}[Open cover and compact set]\index{compactness!open covers}
+An open cover of $K\subseteq X$ is a family $(G_\alpha)_{\alpha\in J}$
+of open subsets of $X$ such that $K\subseteq\bigcup_{\alpha\in J}G_\alpha$.
+The set $K$ is compact if every open cover has a finite subcover.
+\end{athm}
+The finite selection is made from the specified cover and may depend on it.
+Every finite set is compact: select one covering member for each point.
+The empty set is covered by the empty subfamily.
+The interval $(0,1)$ is not compact, since
+$\{(1/n,1):n\geq2\}$ covers it but every finite subfamily misses
+sufficiently small positive points.
+\subsection{Closedness, boundedness, and inheritance}
+\begin{athm}{theorem}{thm:compact-closed-bounded}[Compact sets are closed and bounded]
+\proofin{pf:compact}
+Every compact subset of a metric space is closed and bounded.
+\end{athm}
+\begin{athm}{theorem}{thm:closed-subset-compact}[Closed subsets of compact sets]
+\proofin{pf:compact}
+If $K\subseteq X$ is compact, $F\subseteq K$, and $F$ is closed in $X$,
+then $F$ is compact.
+\end{athm}
+\subsection{Heine--Borel in the real line}
+\begin{athm}{lemma}{lem:interval-compact}[Compactness of a closed bounded interval]
+\proofin{pf:compact}
+For $a\leq b$ in $\R$, $[a,b]$ is compact.
+\end{athm}
+\begin{athm}{theorem}{thm:heine-borel-real}[Heine--Borel in \texorpdfstring{$\R$}{R}]\index{Heine--Borel theorem}
+\proofin{pf:compact}
+A subset of $\R$ with its usual metric is compact if and only if it is
+closed and bounded.
+\end{athm}
+\caution{Closed and bounded is not sufficient in an arbitrary metric
+space. In an infinite set with the discrete metric $d(x,y)=1$ for $x\neq y$,
+the whole space is closed and bounded, but its cover by singleton
+open sets has no finite subcover.}
+\proofs{pf:compact}
+\prooflabel{thm:compact-closed-bounded}\begin{aproof}
+The empty case is immediate. Cover nonempty $K$ by $B_1(q)$, $q\in K$.
+A finite subcover bounds $K$ by \cref{prop:bounded-union}.
+For closedness fix $p\notin K$. For each $q\in K$, put
+$r_q=d(p,q)/2>0$. Compactness gives a finite cover
+$K\subseteq\bigcup_{i=1}^mB_{r_{q_i}}(q_i)$.
+Set $r=\min_i r_{q_i}>0$.
+If $x\in B_r(p)$, then for every $i$,
+\[
+ d(x,q_i)\geq d(p,q_i)-d(p,x)>2r_{q_i}-r\geq r_{q_i}.
+\]
+Thus $x$ belongs to none of the covering balls and is outside $K$.
+The complement of $K$ is open, proving closedness.
+\end{aproof}
+\prooflabel{thm:closed-subset-compact}\begin{aproof}
+Add the open set $X\setminus F$ to an arbitrary open cover of $F$.
+This covers $K$, so choose a finite subcover of $K$.
+Discard $X\setminus F$ if selected. It covers no point of $F$,
+so the remaining members still cover $F$.
+\end{aproof}
+\prooflabel{lem:interval-compact}\begin{aproof}
+Singletons are already handled. For $a<b$, suppose an open cover of
+$[a,b]$ has no finite subcover. At least one closed half also lacks a
+finite subcover; otherwise combine the two finite selections.
+Iterate to obtain nested closed intervals $I_n$ of lengths
+$(b-a)/2^n$, none finitely covered by the given family.
+By \cref{thm:nested}, some $x$ belongs to all $I_n$.
+A covering member containing $x$ contains $(x-r,x+r)$ for some $r>0$.
+For large $n$, $I_n\subseteq(x-r,x+r)$ because it contains $x$ and has
+length less than $r$. One member then covers $I_n$, a contradiction.
+\end{aproof}
+\prooflabel{thm:heine-borel-real}\begin{aproof}
+Necessity is \cref{thm:compact-closed-bounded}.
+If $A$ is closed and bounded, choose $M>0$ with $A\subseteq[-M,M]$.
+Apply \cref{lem:interval-compact,thm:closed-subset-compact}.
+\end{aproof}

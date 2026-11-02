@@ -1,0 +1,84 @@
+\section{Boundedness, convergence, closure, and density}\label{sec:closure}
+\lecturesource{Lecture 8, pp.~1--3, including Think 1--2}
+\subsection{Metric convergence and boundedness}
+\begin{athm}{definition}{def:metric-bounded}[Bounded set and metric convergence]\index{bounded set!in a metric space}
+A set $A\subseteq X$ is bounded if $A\subseteq B_R(p)$ for some
+$p\in X$, $R>0$. A sequence $(x_n)$ converges to $x\in X$ if
+$d(x_n,x)\to0$, that is,
+$\forall\varepsilon>0\ \exists N\ \forall n\geq N:d(x_n,x)<\varepsilon$.
+\end{athm}
+\begin{athm}{prop}{prop:bounded-union}[Finite unions of bounded sets]
+\proofin{pf:closure}
+Every finite union of bounded sets is bounded. In particular, every finite
+set is bounded. Subsets of bounded sets are bounded.
+\end{athm}
+\subsection{Sequences detecting closure and density}
+\begin{athm}{theorem}{thm:sequential-closure}[Sequential characterization of closure]
+\proofin{pf:closure}
+For $A\subseteq X$ and $p\in X$, $p\in\overline A$ if and only if some
+sequence $(p_n)$ in $A$ converges to $p$.
+\end{athm}
+\begin{athm}{cor}{cor:sequential-closed}[Sequential characterization of closedness]
+\proofin{pf:closure}
+A set $A\subseteq X$ is closed if and only if every sequence in $A$
+that converges in $X$ has its limit in $A$.
+\end{athm}
+\begin{athm}{definition}{def:dense}[Dense subset]\index{density!in a metric space}
+A subset $A$ is dense in $X$ if $\overline A=X$, equivalently every
+nonempty open ball meets $A$.
+\end{athm}
+\begin{athm}{cor}{cor:sequential-dense}[Sequential characterization of density]
+\proofin{pf:closure}
+A subset $A$ is dense in $X$ if and only if every $x\in X$ is a limit
+of a sequence in $A$.
+\end{athm}
+\caution{Constant sequences are allowed in the closure criterion.
+To characterize $A'$ instead, require $p_n\in A\setminus\{p\}$.
+For $A=\{p\}$ the closure contains $p$ but $A'=\varnothing$.}
+\subsection{Coordinates and equivalent Euclidean metrics}
+\begin{athm}{prop}{prop:coordinate-convergence}[Convergence in coordinates]
+\proofin{pf:closure}
+For $x_n,x\in\R^d$, $x_n\to x$ in the Euclidean metric if and only if
+$x_{n,i}\to x_i$ for every $i$.
+The function $d_\infty(x,y)=\max_i|x_i-y_i|$ is also a metric, and
+\[
+ d_\infty(x,y)\leq\|x-y\|_2\leq\sqrt d\,d_\infty(x,y).
+\]
+Consequently these two metrics have the same convergent sequences.
+\end{athm}
+In particular, a complex sequence converges if and only if its real and
+imaginary parts converge to the corresponding parts of the limit.
+\proofs{pf:closure}
+\prooflabel{prop:bounded-union}\begin{aproof}
+If $A\subseteq B_R(p)$ and $B\subseteq B_S(q)$, the triangle inequality
+gives $B\subseteq B_{S+d(p,q)}(p)$.
+Thus $A\cup B$ lies in the ball about $p$ with radius
+$\max\{R,S+d(p,q)\}$. Induction gives the finite-union assertion.
+Singletons and the empty set are bounded, and the subset assertion
+follows from inclusion.
+\end{aproof}
+\prooflabel{thm:sequential-closure}\begin{aproof}
+For $p\in\overline A$, choose $p_n\in A\cap B_{1/n}(p)$; then
+$d(p_n,p)<1/n\to0$.
+Conversely, if $p_n\in A$ and $p_n\to p$, every ball about $p$ contains
+all sufficiently late terms and hence meets $A$.
+\end{aproof}
+\prooflabel{cor:sequential-closed}\begin{aproof}
+If $A$ is closed, every limit of a sequence in $A$ lies in
+$\overline A=A$ by \cref{thm:sequential-closure}.
+Conversely, each point of $\overline A$ is such a limit and therefore
+belongs to $A$ under the assumed property.
+\end{aproof}
+\prooflabel{cor:sequential-dense}\begin{aproof}
+Apply \cref{thm:sequential-closure} to every point of $X$.
+\end{aproof}
+\prooflabel{prop:coordinate-convergence}\begin{aproof}
+The displayed bounds follow by comparing the largest squared coordinate
+with the sum of the $d$ squared coordinates.
+Coordinate convergence makes their finite maximum tend to zero;
+the bounds prove both directions.
+For $d_\infty$, positivity and symmetry are immediate, while
+$|x_i-z_i|\leq|x_i-y_i|+|y_i-z_i|
+\leq d_\infty(x,y)+d_\infty(y,z)$ for every $i$.
+Taking the maximum proves the triangle inequality.
+\end{aproof}

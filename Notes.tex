@@ -1,19 +1,20 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage{math_macros}
-\usepackage{benno_argument}
-
-\title{MAT2050 Notes}
-\author{Shuo Guo$^{1}$
- 	\bigskip
- 	\\
-     \small{$^1$ School of Science and Engineering, The Chinese University of Hong Kong, Shenzhen}
- 	\vspace{-0.1cm}\\
- 	\small{ (CUHK-Shenzhen), China, e-mail: \texttt{shuoguo@link.cuhk.edu.cn}}}
-\date{\today}
-
+\input{preamble/notes_setup}
 \begin{document}
-\maketitle
+\input{frontmatter/title}
 \tableofcontents
-
+\clearpage
+\input{frontmatter/guide}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Definitions and results}
+\listoftheorems[ignoreall,show={axiom,definition,theorem,lemma,prop,cor,example},title={Definitions and results}]
+\clearpage
+\input{chapters/01_real_numbers}
+\input{chapters/02_sequences}
+\input{chapters/03_series}
+\input{chapters/04_metric_spaces}
+\input{chapters/05_continuity}
+\input{chapters/06_differentiation}
+\printindex
 \end{document}
-

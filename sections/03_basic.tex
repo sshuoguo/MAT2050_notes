@@ -1,0 +1,96 @@
+\section{Series, partial sums, and the Cauchy criterion}\label{sec:series-basic}
+\lecturesource{Lecture 5, pp.~1--3; Lecture 6, p.~1}
+\subsection{Convergence and elementary examples}
+\begin{athm}{definition}{def:series}[Series and partial sums]\index{series!convergence}
+For a real sequence $(a_n)_{n\geq0}$, put $S_N=\sum_{n=0}^N a_n$.
+The series $\sum_{n=0}^\infty a_n$ converges to $S$ if $S_N\to S$;
+otherwise it diverges. The symbol for a series also denotes its sum when
+convergence has been established.
+\end{athm}
+For example, $\sum_{n=1}^Nn=N(N+1)/2\to+\infty$, whereas the partial
+sums of $-1+1-1+1-\cdots$ oscillate between $-1$ and $0$.
+Neither series converges to a real sum; formally regrouping the second
+one does not define a sum for it.
+\begin{athm}{prop}{prop:series-algebra}[Finite changes, linearity, and the term test]
+\proofin{pf:series-basic}
+Deleting or changing finitely many terms does not change convergence.
+If $\sum a_n=A$, $\sum b_n=B$, and $\alpha,\beta\in\R$, then
+$\sum(\alpha a_n+\beta b_n)=\alpha A+\beta B$.
+Convergence of $\sum a_n$ implies $a_n\to0$.
+\end{athm}
+\begin{athm}{theorem}{thm:series-cauchy}[Cauchy criterion for series]\index{Cauchy criterion!series}
+\proofin{pf:series-basic}
+A real series converges if and only if
+\[
+ \forall\varepsilon>0\ \exists N\ \forall q\geq p\geq N:
+ \quad\left|\sum_{n=p}^q a_n\right|<\varepsilon.
+\]
+\end{athm}
+\begin{athm}{example}{ex:standard-series}[Geometric, telescoping, and harmonic series]
+\proofin{pf:series-basic}
+For $|r|<1$, $\sum_{n=0}^\infty r^n=1/(1-r)$;
+for $|r|\geq1$ the geometric series diverges.
+Also $\sum_{n=1}^\infty1/[n(n+1)]=1$, whereas
+$\sum_{n=1}^\infty1/n$ diverges to $+\infty$.
+\end{athm}
+\subsection{Absolute convergence and nonnegative terms}
+\begin{athm}{definition}{def:absolute-series}[Absolute and conditional convergence]\index{absolute convergence}\index{conditional convergence}
+A series is absolutely convergent if $\sum|a_n|$ converges.
+It is conditionally convergent if $\sum a_n$ converges and $\sum|a_n|$ diverges.
+\end{athm}
+\begin{athm}{prop}{prop:absolute-series}[Absolute convergence implies convergence]
+\proofin{pf:series-basic}
+If $\sum|a_n|<\infty$, then $\sum a_n$ converges and
+$|\sum a_n|\leq\sum|a_n|$.
+If $\sum a_n$ and $\sum b_n$ are both absolutely convergent, then
+$\sum(\alpha a_n+\beta b_n)$ is absolutely convergent for every
+$\alpha,\beta\in\R$.
+\end{athm}
+\begin{athm}{prop}{prop:positive-series}[Bounded partial sums]
+\proofin{pf:series-basic}
+For $a_n\geq0$, $\sum a_n$ converges if and only if its partial sums
+are bounded above. If unbounded, the partial sums tend to $+\infty$.
+\end{athm}
+\proofs{pf:series-basic}
+\prooflabel{prop:series-algebra}\begin{aproof}
+Changing finitely many terms adds a constant to all sufficiently late
+partial sums. Linearity follows by applying the limit laws to
+$\alpha S_N+\beta T_N$.
+For a convergent series, $a_n=S_n-S_{n-1}\to S-S=0$.
+\end{aproof}
+\prooflabel{thm:series-cauchy}\begin{aproof}
+Put $S_{-1}=0$. For $q\geq p$, $\sum_{n=p}^q a_n=S_q-S_{p-1}$.
+Thus the displayed tail condition is precisely the Cauchy condition for
+$(S_N)$, with a harmless shift of the threshold by one.
+\argument{\cref{thm:cauchy}}{that this condition is equivalent to convergence.}
+\end{aproof}
+\prooflabel{ex:standard-series}\begin{aproof}
+For $r\neq1$, finite multiplication gives
+$\sum_{n=0}^N r^n=(1-r^{N+1})/(1-r)$.
+If $0<|r|<1$, write $|r|^{-1}=1+t$ with $t>0$; Bernoulli's inequality
+gives $|r|^n\leq1/(1+nt)\to0$. The case $r=0$ is immediate.
+For $|r|\geq1$, the terms do not tend to zero.
+The identity $1/[n(n+1)]=1/n-1/(n+1)$ gives partial sum $1-1/(N+1)$.
+For the harmonic series,
+\[
+ \sum_{n=2^j+1}^{2^{j+1}}\frac1n\geq
+ 2^j\frac1{2^{j+1}}=\frac12.
+\]
+Summing over $j$ makes the partial sums unbounded and nondecreasing,
+so they tend to $+\infty$.
+\end{aproof}
+\prooflabel{prop:absolute-series}\begin{aproof}
+For every $q\geq p$,
+$|\sum_{n=p}^q a_n|\leq\sum_{n=p}^q|a_n|$.
+The Cauchy criterion for $\sum|a_n|$ therefore gives the criterion for
+$\sum a_n$. Passing to limits in the finite triangle inequality proves
+the bound on the sum.
+For the final assertion, use
+$|\alpha a_n+\beta b_n|\leq|\alpha||a_n|+|\beta||b_n|$.
+The partial sums on the right are bounded, and those on the left
+are nondecreasing and bounded above, hence converge.
+\end{aproof}
+\prooflabel{prop:positive-series}\begin{aproof}
+The partial sums are nondecreasing, since $S_{N+1}-S_N=a_{N+1}\geq0$.
+Apply \cref{thm:monotone,prop:monotone-infinity}.
+\end{aproof}

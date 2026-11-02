@@ -1,0 +1,61 @@
+\section{Chain rule and local extrema}\label{sec:chain}
+\lecturesource{Lecture 13, pp.~3--4}
+\subsection{Composition and zero inner increments}
+\begin{athm}{theorem}{thm:chain-rule}[Chain rule]\index{chain rule}
+\proofin{pf:chain}
+Let $I,J$ be nonempty open intervals, $f:I\to\R$, $g:J\to\R$,
+and $f(I)\subseteq J$. If $f$ is differentiable at $x$ and $g$ is
+differentiable at $f(x)$, then
+$(g\circ f)'(x)=g'(f(x))f'(x)$.
+\end{athm}
+\caution{One cannot divide by $f(t)-f(x)$ without checking that it is
+nonzero. The remainder proof below also covers $f(t)=f(x)$.}
+\subsection{Fermat's necessary condition}
+\begin{athm}{definition}{def:local-extremum}[Local extrema]\index{local extremum}
+A function has a local maximum at $p\in I$ if some $r>0$ satisfies
+$q\in I,\ |q-p|<r\Rightarrow f(q)\leq f(p)$.
+Reverse the inequality for a local minimum.
+\end{athm}
+\begin{athm}{theorem}{thm:fermat}[Fermat's rule]\index{Fermat's rule}
+\proofin{pf:chain}
+If $f$ is differentiable at an interior point $p$ and has a local
+extremum there, then $f'(p)=0$.
+\end{athm}
+The interior-point and differentiability assumptions are essential.
+The conclusion is not sufficient for a local extremum: $f(t)=t^3$
+has $f'(0)=0$ but changes sign through $0$.
+\proofs{pf:chain}
+\prooflabel{thm:chain-rule}\begin{aproof}
+Put $y=f(x)$, $A=f'(x)$, $B=g'(y)$, and $M=1+|A|$.
+Fix $\varepsilon>0$.
+The linear approximation of $f$ with accuracy
+$\min\{1,\varepsilon/[2(1+|B|)]\}$ gives, near $x$,
+\[
+ |f(t)-y-A(t-x)|
+ \leq\min\{1,\varepsilon/[2(1+|B|)]\}|t-x|,
+ \quad |f(t)-y|\leq M|t-x|.
+\]
+The linear approximation of $g$ gives some $\eta>0$ with
+$|g(u)-g(y)-B(u-y)|\leq\varepsilon|u-y|/(2M)$ for $|u-y|<\eta$.
+Continuity of $f$ ensures $|f(t)-y|<\eta$ for all $t$ sufficiently
+close to $x$. On a common such neighbourhood, writing $h=g\circ f$,
+\[
+\begin{split}
+ |h(t)-h(x)-BA(t-x)|
+ &\leq |g(f(t))-g(y)-B(f(t)-y)|\\
+ &\quad+|B|\,|f(t)-y-A(t-x)|\\
+ &\leq\frac{\varepsilon}{2M}|f(t)-y|
+       +\frac{|B|\varepsilon}{2(1+|B|)}|t-x|
+ \leq\varepsilon|t-x|.
+\end{split}
+\]
+Apply \cref{lem:linear-approximation}; no division by the inner
+increment has been made.
+\end{aproof}
+\prooflabel{thm:fermat}\begin{aproof}
+At a local maximum, the difference quotient
+$(f(t)-f(p))/(t-p)$ is nonpositive for $t>p$ close to $p$
+and nonnegative for $t<p$ close to $p$.
+Both one-sided limits equal $f'(p)$, so $f'(p)\leq0$ and $f'(p)\geq0$.
+For a local minimum apply the maximum argument to $-f$.
+\end{aproof}

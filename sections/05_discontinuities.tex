@@ -1,0 +1,100 @@
+\section{One-sided limits and monotone discontinuities}\label{sec:discontinuities}
+\lecturesource{Lecture 12, pp.~3--6}
+In this section $I\subseteq\R$ is a nonempty open interval and $f:I\to\R$.
+\subsection{One-sided limits and types of discontinuity}
+\begin{athm}{definition}{def:one-sided}[One-sided limits]\index{one-sided limits}
+For $p\in I$, $f(p-)=L\in\R$ means
+$\forall\varepsilon>0\ \exists\delta>0\ \forall x\in I:
+0<p-x<\delta\Rightarrow|f(x)-L|<\varepsilon$.
+The right limit $f(p+)$ uses $0<x-p<\delta$.
+\end{athm}
+\begin{athm}{prop}{prop:two-sided}[Matching one-sided limits]
+\proofin{pf:discontinuities}
+$\lim_{x\to p}f(x)=L$ if and only if $f(p-)=f(p+)=L$.
+Continuity at $p$ is equivalent to $f(p-)=f(p+)=f(p)$.
+\end{athm}
+\begin{athm}{definition}{def:discontinuity-types}[Types of discontinuity]\index{discontinuity!removable}\index{discontinuity!jump}\index{discontinuity!second kind}
+At a point of discontinuity, the discontinuity is of the first kind
+if both finite one-sided limits exist. It is removable if they agree,
+and a jump if they differ. If at least one finite one-sided limit
+does not exist, it is of the second kind.
+\end{athm}
+A function equal to $x^2$ away from $0$ but equal to $1$ at $0$ has
+a removable discontinuity there. The function $0$ on $(-\infty,0)$
+and $1$ on $[0,\infty)$ has a jump at $0$.
+An infinite one-sided limit counts as failure of a finite limit in this
+classification. Changing only $f(p)$ repairs a removable discontinuity
+but cannot repair a jump.
+\subsection{Monotone functions have finite one-sided limits}
+\begin{athm}{definition}{def:monotone-function}[Monotone function]
+A function is nondecreasing if $x\leq y$ implies $f(x)\leq f(y)$,
+nonincreasing if the image inequality is reversed, and monotone if
+either condition holds.
+\end{athm}
+\begin{athm}{theorem}{thm:monotone-one-sided}[One-sided limits of a monotone function]
+\proofin{pf:discontinuities}
+If $f$ is nondecreasing, then at every $x\in I$ the finite limits exist:
+\[
+ f(x-)=\sup_{\substack{t\in I\\t<x}}f(t),\qquad
+ f(x+)=\inf_{\substack{t\in I\\t>x}}f(t),\qquad
+ f(x-)\leq f(x)\leq f(x+).
+\]
+If $x<y$ in $I$, then $f(x+)\leq f(y-)$.
+\end{athm}
+\subsection{Counting jumps}
+\begin{athm}{theorem}{thm:countable-discontinuities}[Countably many discontinuities]\index{monotone function!discontinuities}
+\proofin{pf:discontinuities}
+A monotone real function on an open interval has at most countably
+many discontinuities, and every discontinuity is a jump.
+\end{athm}
+\begin{athm}{example}{ex:dirichlet-function}[Dirichlet function]\index{Dirichlet function}
+\proofin{pf:discontinuities}
+The function $f(x)=1$ for $x\in\Q$ and $f(x)=0$ for $x\notin\Q$
+is discontinuous at every real point. Neither finite one-sided limit
+exists anywhere; all its discontinuities are of the second kind.
+\end{athm}
+\proofs{pf:discontinuities}
+\prooflabel{prop:two-sided}\begin{aproof}
+A two-sided estimate restricts to both sides.
+Conversely, for accuracy $\varepsilon$ choose the two one-sided radii
+and take their minimum. Every punctured point belongs to one of the
+two sides, so the corresponding estimate applies.
+The continuity claim follows by taking $L=f(p)$.
+\end{aproof}
+\prooflabel{thm:monotone-one-sided}\begin{aproof}
+For fixed $x\in I$, the left value set is nonempty because $I$ is open
+and is bounded above by $f(x)$. Let $L$ be its supremum.
+Given $\varepsilon>0$, choose $t_0<x$ in $I$ with
+$L-\varepsilon<f(t_0)\leq L$.
+For $t_0<t<x$, monotonicity gives
+$L-\varepsilon<f(t_0)\leq f(t)\leq L$.
+Thus $\delta=x-t_0$ proves $f(x-)=L\leq f(x)$.
+On the right, the nonempty value set is bounded below by $f(x)$.
+Choose a value within $\varepsilon$ above its infimum and use
+monotonicity between $x$ and that point to obtain $f(x+)$.
+Finally, for $x<y$ choose $z\in(x,y)$. Then
+$f(x+)\leq f(z)\leq f(y-)$ by the two extremum formulas.
+\end{aproof}
+\prooflabel{thm:countable-discontinuities}\begin{aproof}
+Suppose first that $f$ is nondecreasing.
+All finite one-sided limits exist by \cref{thm:monotone-one-sided}.
+If they agree at $x$, the inequalities around $f(x)$ force their
+common value to equal $f(x)$, giving continuity by \cref{prop:two-sided}.
+Hence each discontinuity has $f(x-)<f(x+)$.
+Enumerate $\Q=\{q_1,q_2,\ldots\}$, and assign to each discontinuity $x$
+the first rational $r(x)$ in $(f(x-),f(x+))$.
+Such a rational exists by density.
+For two discontinuities $x<y$,
+$r(x)<f(x+)\leq f(y-)<r(y)$.
+Thus the assignment is injective into a countable set, proving countability.
+For a nonincreasing function apply this argument to $-f$.
+\end{aproof}
+\prooflabel{ex:dirichlet-function}\begin{aproof}
+Every nonempty open interval contains a rational and an irrational
+by \cref{thm:rational-density,cor:irrational-density}.
+If $f(p+)=L$, the error $\varepsilon=1/3$ would give a right interval
+on which all values lie within $1/3$ of $L$.
+Choosing a rational $r$ and an irrational $s$ there yields
+$1=|f(r)-f(s)|\leq|f(r)-L|+|L-f(s)|<2/3$, a contradiction.
+The left-side proof is identical. Apply \cref{prop:two-sided}.
+\end{aproof}

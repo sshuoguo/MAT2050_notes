@@ -1,0 +1,108 @@
+\section{Cauchy sequences and rational approximation}\label{sec:cauchy}
+\lecturesource{Lecture 4, pp.~1--6, including Think 1--2}
+\subsection{Cauchy criterion and completeness}
+\begin{athm}{definition}{def:cauchy}[Cauchy sequence]\index{Cauchy sequence}
+A real sequence is Cauchy if
+$\forall\varepsilon>0\ \exists N\ \forall m,n\geq N:
+|u_m-u_n|<\varepsilon$.
+Equivalently,
+$\forall\varepsilon>0\ \exists N\ \forall n\geq N\ \forall p\in\N:
+|u_{n+p}-u_n|<\varepsilon$.
+\end{athm}
+The same $N$ must work for every gap $p$.
+The negation is
+$\exists\varepsilon_0>0\ \forall N\ \exists m,n\geq N:
+|u_m-u_n|\geq\varepsilon_0$.
+
+\begin{athm}{prop}{prop:cauchy-basic}[Two basic Cauchy properties]
+\proofin{pf:cauchy}
+Every convergent real sequence is Cauchy, and every Cauchy sequence is bounded.
+\end{athm}
+\begin{athm}{theorem}{thm:cauchy}[Cauchy criterion in the real line]\index{Cauchy criterion!sequences}
+\proofin{pf:cauchy}
+A real sequence converges if and only if it is Cauchy.
+\end{athm}
+\begin{athm}{example}{ex:sqrt-n}[Small fixed-gap differences are insufficient]
+\proofin{pf:cauchy}
+For each fixed $p\in\N$, $\sqrt{n+p}-\sqrt n\to0$, but $(\sqrt n)$ is
+not Cauchy.
+\end{athm}
+\subsection{An iteration converging to the square root of two}
+Set $g(t)=t/2+1/t$ for $t>0$, $x_1=1$, and $x_{n+1}=g(x_n)$.
+\begin{athm}{lemma}{lem:newton-estimate}[Invariant interval and contraction]
+\proofin{pf:cauchy}
+All terms lie in $\Q\cap[1,2]$. For $s,t\in[1,2]$,
+$|g(s)-g(t)|\leq\frac12|s-t|$, and for all $n,p\in\N$,
+\[
+ |x_{n+p}-x_n|\leq2^{1-n}|x_{p+1}-x_1|\leq2^{1-n}.
+\]
+\end{athm}
+\begin{athm}{theorem}{thm:newton-sqrt}[Convergence of the rational iteration]
+\proofin{pf:cauchy}
+The sequence $(x_n)$ is Cauchy and converges to $\sqrt2$.
+\end{athm}
+Its first four terms are $1$, $3/2$, $17/12$, $577/408$.
+Solving a prospective fixed-point equation does not prove convergence:
+$z_{n+1}=1/z_n$, $z_1=2$, alternates between $2$ and $1/2$ even though
+the equation $z=1/z$ has positive solution $1$.
+
+\begin{athm}{prop}{prop:rational-approx}[Rational approximation of every real number]
+\proofin{pf:cauchy}
+Every $x\in\R$ is a limit of a rational sequence.
+\end{athm}
+\proofs{pf:cauchy}
+\prooflabel{prop:cauchy-basic}\begin{aproof}
+If $u_n\to u$, choose $N$ with $|u_n-u|<\varepsilon/2$ for $n\geq N$.
+Then $|u_m-u_n|\leq|u_m-u|+|u_n-u|<\varepsilon$ for $m,n\geq N$.
+For a Cauchy sequence, choose $N$ at accuracy $1$. Fixing one index at $N$
+gives $|u_n|<1+|u_N|$ for $n\geq N$.
+Taking the maximum with the finitely many initial absolute values gives
+a bound for all terms.
+\end{aproof}
+\prooflabel{thm:cauchy}\begin{aproof}
+Necessity is \cref{prop:cauchy-basic}. For sufficiency, a Cauchy sequence
+is bounded, so \cref{thm:bw} provides $u_{k_j}\to u$.
+Given $\varepsilon>0$, choose $N$ so that $m,n\geq N$ implies
+$|u_m-u_n|<\varepsilon/2$. Choose one $j$ with $k_j\geq N$ and
+$|u_{k_j}-u|<\varepsilon/2$. For every $n\geq N$,
+$|u_n-u|\leq|u_n-u_{k_j}|+|u_{k_j}-u|<\varepsilon$.
+
+\smallskip\noindent\emph{Alternative sufficiency proof (tail widths).}
+Let $A=\liminf u_n$, $B=\limsup u_n$. At Cauchy accuracy $\eta>0$,
+$u_m<u_n+\eta$ for all $m,n\geq N$. For fixed $n$, taking the supremum in
+$m$ gives $b_N\leq u_n+\eta$; taking the infimum in $n$ gives
+$b_N-\eta\leq a_N$. Therefore
+$0\leq B-A\leq b_N-a_N\leq\eta$.
+Arbitrary $\eta$ forces $A=B$, so \cref{thm:liminf-limsup} gives convergence.
+\end{aproof}
+\prooflabel{ex:sqrt-n}\begin{aproof}
+For fixed $p$, rationalization gives
+$0\leq\sqrt{n+p}-\sqrt n=p/(\sqrt{n+p}+\sqrt n)\to0$.
+For any proposed threshold $N\geq1$, choose $n=N$ and $m=4N$.
+Then $|\sqrt m-\sqrt n|=\sqrt N\geq1$, disproving the Cauchy condition
+at the fixed accuracy $\varepsilon_0=1$.
+\end{aproof}
+\prooflabel{lem:newton-estimate}\begin{aproof}
+If $x_n\in\Q\cap[1,2]$, then $x_{n+1}$ is defined and rational, and
+$1/2\leq x_n/2\leq1$, $1/2\leq1/x_n\leq1$, so $1\leq x_{n+1}\leq2$.
+Induction starts at $x_1=1$. For $s,t\in[1,2]$, $1\leq st\leq4$, hence
+\[
+ |g(s)-g(t)|=|s-t|\left|\frac12-\frac1{st}\right|
+ \leq\frac12|s-t|.
+\]
+Applying this $n-1$ times to $x_{n+p}$ and $x_n$ gives the stated bound,
+using $|x_{p+1}-1|\leq1$.
+\end{aproof}
+\prooflabel{thm:newton-sqrt}\begin{aproof}
+Induction gives $2^{n-1}\geq n$, so the preceding lemma yields
+$|x_{n+p}-x_n|\leq1/n$ uniformly in $p$. Given $\varepsilon>0$,
+choose $N>1/\varepsilon$ to obtain the Cauchy property.
+Thus $x_n\to x\in[1,2]$ by \cref{thm:cauchy,prop:order-limits}.
+The shifted sequence has the same limit, and the reciprocal limit rule
+applies because $x\geq1$. Passing to the limit in the recursion gives
+$x=x/2+1/x$, hence $x^2=2$ and $x=\sqrt2$.
+\end{aproof}
+\prooflabel{prop:rational-approx}\begin{aproof}
+Choose $r_n\in\Q\cap(x,x+1/n)$ by \cref{thm:rational-density}.
+Then $|r_n-x|<1/n\to0$, so $r_n\to x$.
+\end{aproof}

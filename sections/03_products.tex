@@ -1,0 +1,63 @@
+\section{Cauchy products and rearrangements}\label{sec:products}
+\lecturesource{Lecture 6, pp.~4--6, including Think 2}
+\subsection{The product rule}
+\begin{athm}{definition}{def:cauchy-product}[Cauchy product]\index{Cauchy product}
+The Cauchy product of $\sum_{n=0}^\infty a_n$ and $\sum_{n=0}^\infty b_n$
+is $\sum_{n=0}^\infty c_n$, where $c_n=\sum_{j=0}^na_jb_{n-j}$.
+\end{athm}
+\begin{athm}{theorem}{thm:cauchy-product}[Product rule]
+\proofin{pf:products}
+If $\sum a_n=A$ converges absolutely and $\sum b_n=B$ converges,
+then their Cauchy product converges to $AB$.
+\end{athm}
+\caution{In a growing sum, convergence of each fixed-index summand is
+insufficient. For example, $\sum_{j=1}^n(1/n)=1$, although every fixed
+summand tends to zero. A cutoff must be fixed before taking $n\to\infty$.}
+\subsection{Reordering terms}
+\begin{athm}{definition}{def:rearrangement}[Rearrangement]\index{rearrangement}
+A rearrangement of $\sum_{n=1}^\infty a_n$ is
+$\sum_{n=1}^\infty a_{\varphi(n)}$, where $\varphi:\N\to\N$ is a bijection.
+\end{athm}
+\begin{athm}{theorem}{thm:rearrangement}[Invariance under rearrangement]
+\proofin{pf:products}
+Every rearrangement of an absolutely convergent real series converges
+to its original sum.
+\end{athm}
+\begin{remark}[Optional result in the source: Riemann rearrangement theorem]
+If a real series is conditionally convergent, for every prescribed $L\in\R$
+some rearrangement converges to $L$. Lecture 6 states this without proof
+and marks the proof optional; these notes retain that status.
+\end{remark}
+\proofs{pf:products}
+\prooflabel{thm:cauchy-product}\begin{aproof}
+Write $A_n=\sum_{j=0}^na_j\to A$ and $B_n=\sum_{j=0}^nb_j\to B$.
+Regrouping a finite triangular sum gives
+\[
+ C_n:=\sum_{k=0}^nc_k
+ =\sum_{j=0}^na_jB_{n-j}
+ =A_nB+\gamma_n,\qquad
+ \gamma_n=\sum_{j=0}^na_j(B_{n-j}-B).
+\]
+Choose $M>0$ bounding all $|B_n|$ and $|B|$.
+Given $\varepsilon>0$, choose a fixed $J$ so that
+$2M\sum_{j>J}|a_j|<\varepsilon/2$.
+For $n>J$, the part of $\gamma_n$ with $j>J$ has absolute value below
+$\varepsilon/2$. The remaining finite sum tends to zero as $n\to\infty$,
+so it is eventually below $\varepsilon/2$ as well.
+Thus $\gamma_n\to0$ and $C_n\to AB$.
+\end{aproof}
+\prooflabel{thm:rearrangement}\begin{aproof}
+Let $A=\sum a_n$ and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon/2$.
+Set
+\[
+ M=\max\{\varphi^{-1}(1),\ldots,\varphi^{-1}(N)\}.
+\]
+For $n\geq M$, the rearranged partial sum contains $a_1,\ldots,a_N$
+and some distinct terms of the absolute tail. Consequently
+\[
+ \left|\sum_{j=1}^na_{\varphi(j)}-A\right|
+ \leq\left|\sum_{j=1}^na_{\varphi(j)}-\sum_{k=1}^Na_k\right|
+       +\left|\sum_{k=1}^Na_k-A\right|
+ <\varepsilon/2+\varepsilon/2.
+\]
+\end{aproof}

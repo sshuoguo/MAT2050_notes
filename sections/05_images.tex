@@ -1,0 +1,73 @@
+\section{Continuous images, extrema, and intermediate values}\label{sec:continuous-images}
+\lecturesource{Lecture 11, pp.~2--4, including Think 1}
+\subsection{Compact images and extreme values}
+\begin{athm}{theorem}{thm:compact-image}[Continuous image of a compact set]
+\proofin{pf:continuous-images}
+If $K$ is compact and $f:K\to Y$ is continuous, then $f(K)$ is compact.
+\end{athm}
+\begin{athm}{cor}{cor:bounded-continuous}[Boundedness on a compact domain]
+\proofin{pf:continuous-images}
+Every continuous real-valued function on a compact set is bounded.
+\end{athm}
+\begin{athm}{theorem}{thm:evt}[Extreme value theorem]\index{extreme value theorem}
+\proofin{pf:continuous-images}
+If $K$ is nonempty and compact and $f:K\to\R$ is continuous, then
+there exist $p,q\in K$ with
+$f(p)=\inf_{x\in K}f(x)$ and $f(q)=\sup_{x\in K}f(x)$.
+\end{athm}
+The domain $(0,1)$ is bounded but not compact.
+On it, $1/x$ is continuous and unbounded, while $x$ is bounded and
+continuous but attains neither its infimum nor its supremum.
+The extreme value theorem asserts existence, not uniqueness, of optimizers.
+\subsection{Connected images and intermediate values}
+\begin{athm}{theorem}{thm:connected-image}[Continuous image of a connected set]
+\proofin{pf:continuous-images}
+If $E$ is connected and $f:E\to Y$ is continuous, then $f(E)$ is connected.
+\end{athm}
+\begin{athm}{cor}{cor:ivt}[Intermediate value theorem]\index{intermediate value theorem}
+\proofin{pf:continuous-images}
+If $E$ is connected, $f:E\to\R$ is continuous, and $c$ lies between
+$f(a)$ and $f(b)$ for $a,b\in E$, then $f(p)=c$ for some $p\in E$.
+In particular, if $a<b$, $f:[a,b]\to\R$ is continuous and
+$f(a)f(b)<0$, then $f$ has a zero in $(a,b)$.
+\end{athm}
+\proofs{pf:continuous-images}
+\prooflabel{thm:compact-image}\begin{aproof}
+Let $(V_\alpha)$ be an arbitrary open cover of $f(K)$.
+By \cref{thm:open-preimages}, the sets $f^{-1}(V_\alpha)$ form a
+relatively open cover of $K$.
+Compactness applies by \cref{prop:relative-compact}, so finitely many
+of these preimages cover $K$. Their corresponding $V_\alpha$ cover $f(K)$.
+
+\smallskip\noindent\emph{Sequential proof.}
+For an arbitrary sequence $y_n\in f(K)$, choose $x_n\in K$ with
+$f(x_n)=y_n$. Compactness gives $x_{n_j}\to p\in K$;
+continuity gives $y_{n_j}\to f(p)\in f(K)$.
+Apply \cref{thm:metric-compactness}.
+\end{aproof}
+\prooflabel{cor:bounded-continuous}\begin{aproof}
+The image is compact by \cref{thm:compact-image} and hence bounded
+by \cref{thm:compact-closed-bounded}.
+\end{aproof}
+\prooflabel{thm:evt}\begin{aproof}
+The nonempty set $f(K)$ is bounded, so $m=\inf f(K)$ and $M=\sup f(K)$
+are finite. Choose $x_n\in K$ with $m\leq f(x_n)<m+1/n$.
+A subsequence satisfies $x_{n_j}\to p\in K$.
+Its images tend both to $m$ and, by continuity, to $f(p)$,
+so $f(p)=m$. Apply the same minimum argument to $-f$ to obtain $q$
+with $f(q)=M$.
+\end{aproof}
+\prooflabel{thm:connected-image}\begin{aproof}
+Suppose $f(E)=A\cup B$ is a separation.
+Write $A=f(E)\cap V$, $B=f(E)\cap W$ for open $V,W\subseteq Y$.
+Their preimages are relatively open in $E$ by \cref{thm:open-preimages}.
+They are nonempty because $A,B$ lie in the image, disjoint, and cover
+$E$. This separates $E$, a contradiction.
+\end{aproof}
+\prooflabel{cor:ivt}\begin{aproof}
+By \cref{thm:connected-image,thm:connected-real}, $f(E)$ is an interval
+and therefore contains $c$.
+For the zero assertion, $[a,b]$ is connected and $0$ lies strictly
+between the endpoint values. The obtained zero is not an endpoint,
+since neither endpoint value is zero.
+\end{aproof}

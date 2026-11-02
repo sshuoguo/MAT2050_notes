@@ -1,0 +1,76 @@
+\section*{How to find a result}
+\addcontentsline{toc}{section}{How to find a result}
+These notes reorganize Fengyi Yuan's MAT2050 lecture handouts, Lectures 1--13
+(Term 1, 2026--2027, CUHK-Shenzhen). They are study notes, not an official
+replacement for the handouts. The mathematical exposition is in English, as in
+the sources and the original \LaTeX{} template.
+
+The table of contents gives three levels: \emph{part} for a major topic,
+\emph{section} for a group of related results, and \emph{subsection} for a
+specific concept or the proofs of that section. The following catalogue lists
+definitions and named results; the subject index at the end supports keyword
+lookup. All entries and cross-references are clickable in the PDF.
+
+Each theorem, proposition, lemma, and corollary points to its section's
+\emph{Proofs} subsection. Every proof starts with a link back to its statement.
+Repeated results are consolidated. Key arguments assigned as \emph{Think}
+tasks have been completed and are identified in the relevant examples or source
+notes. Optional material is explicitly marked; in particular, the optional
+Riemann rearrangement theorem is recorded without adding a proof not supplied
+by the handout.
+
+\noindent\textbf{Notation.}
+$\N=\{1,2,\ldots\}$, and $\N_0=\{0,1,\ldots\}$.
+$B_r(p)$ denotes the open ball called $N_r(p)$ in the handouts.
+All metrics are specified or inherited from the stated ambient space.
+Increasing and decreasing mean nondecreasing and nonincreasing unless
+explicitly qualified as strict. Limits are finite unless $\pm\infty$ is stated.
+Empty sums and empty products equal $0$ and $1$, respectively.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Lecture & Main topics & Location in these notes\\ \midrule
+\endhead
+1 & Order, completeness, roots, Archimedean property, density
+  & Part \ref{ch:reals}\\
+2 & Sequence limits, algebra, monotone and infinite limits
+  & Sections \ref{sec:seq-limits}--\ref{sec:monotone}\\
+3 & Nested intervals, lower/upper limits, subsequences, Bolzano--Weierstrass
+  & Sections \ref{sec:monotone}--\ref{sec:subsequences}\\
+4 & Cauchy criterion, rational approximation, real powers
+  & Sections \ref{sec:cauchy}--\ref{sec:powers}\\
+5 & Series, convergence tests, power series, the number $e$
+  & Sections \ref{sec:series-basic}--\ref{sec:exponential-series}\\
+6 & Summation by parts, Dirichlet test, products, rearrangements
+  & Sections \ref{sec:dirichlet}--\ref{sec:products}\\
+7 & Countability, Cantor set, metrics, open/closed sets, limit points
+  & Sections \ref{sec:countability}--\ref{sec:metric-topology}\\
+8 & Boundedness, closure, density, compactness, Heine--Borel in $\R$
+  & Sections \ref{sec:closure}--\ref{sec:compact}\\
+9 & Sequential compactness, Heine--Borel in $\R^d$, relative topology, connectedness
+  & Sections \ref{sec:seqcompact}--\ref{sec:connected}\\
+10 & Polygonal connections, function limits, continuity, algebra
+  & Sections \ref{sec:polygonal}, \ref{sec:function-limits}--\ref{sec:continuous-algebra}\\
+11 & Open preimages, compact/connected images, extrema, IVT, Heine--Cantor
+  & Sections \ref{sec:continuous-algebra}--\ref{sec:uniform}\\
+12 & Extension, square root, one-sided limits, monotone discontinuities
+  & Sections \ref{sec:uniform}--\ref{sec:discontinuities}\\
+13 & Derivatives, chain rule, extrema, mean value theorems, vector functions
+  & Part \ref{ch:derivatives}\\
+\bottomrule
+\end{longtable}
+The two uploaded copies of Lecture 11 are byte-for-byte identical and are
+treated as one source. Source page numbers below refer to the PDF pages of the
+individual lecture, not the page numbers of this volume.
+
+\noindent\textbf{Proof conventions.}
+The \texttt{aproof}, \verb|\argument|, \verb|\llabel|, and \verb|\lref|
+conventions follow \href{https://latex.bennokuckuck.de/}{Benno Kuckuck's \LaTeX{} commands}, using the provided
+\texttt{math\_macros.sty} and \texttt{benno\_argument.sty}.
+Since proofs are deferred, each proof explicitly restores the label of the
+result being proved. This prevents a proof from accidentally naming the last
+theorem printed before the \emph{Proofs} subsection.
+
+\medskip
+\noindent Most of the specific formulations in the proofs of this work have
+been created using OpenAI's ChatGPT, based on the supplied lecture handouts.

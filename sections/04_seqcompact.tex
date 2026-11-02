@@ -1,0 +1,98 @@
+\section{Sequential compactness and finite covers}\label{sec:seqcompact}
+\lecturesource{Lecture 9, pp.~1--4, including Think 1}
+\subsection{Convergent subsequences in a compact set}
+\begin{athm}{definition}{def:sequential-compact}[Sequential compactness]\index{compactness!sequential}
+A set $K\subseteq X$ is sequentially compact if every sequence in $K$
+has a subsequence converging to a point of $K$.
+\end{athm}
+\begin{athm}{prop}{prop:compact-sequential}[Compactness implies sequential compactness]
+\proofin{pf:seqcompact}
+Every compact subset of a metric space is sequentially compact.
+\end{athm}
+The limit must be in $K$: every subsequence of $1/n$ converges to $0$,
+which is outside $K=(0,2)$.
+\subsection{Finite nets and a uniform covering radius}
+\begin{athm}{lemma}{lem:finite-net}[Finite \texorpdfstring{$\varepsilon$}{epsilon}-nets]\index{finite epsilon-net@finite $\varepsilon$-net}
+\proofin{pf:seqcompact}
+For sequentially compact $K$ and every $\varepsilon>0$ there is a finite
+set $\{x_1,\ldots,x_m\}\subseteq K$ such that
+$K\subseteq\bigcup_{i=1}^mB_\varepsilon(x_i)$.
+The empty set uses $m=0$.
+\end{athm}
+\begin{athm}{lemma}{lem:cover-radius}[Uniform covering radius]\index{Lebesgue number}
+\proofin{pf:seqcompact}
+If $K$ is sequentially compact and $(G_\alpha)_{\alpha\in J}$ is a cover
+of $K$ by sets open in $X$, then
+\[
+ \exists\delta>0\ \forall x\in K\ \exists\alpha(x)\in J:
+ \quad B_\delta(x)\subseteq G_{\alpha(x)}.
+\]
+\end{athm}
+The full negation is
+$\forall\delta>0\ \exists x\in K\ \forall\alpha\in J:
+B_\delta(x)\not\subseteq G_\alpha$.
+The covering member may depend on $x$. For the cover of $\{0,1\}$
+by $(-1/4,1/4)$ and $(3/4,5/4)$, no single member contains both points.
+\begin{athm}{theorem}{thm:metric-compactness}[Compactness equals sequential compactness]
+\proofin{pf:seqcompact}
+A subset of a metric space is compact if and only if it is sequentially
+compact.
+\end{athm}
+\subsection{Heine--Borel in finite-dimensional Euclidean space}
+\begin{athm}{cor}{cor:heine-borel-euclidean}[Heine--Borel in \texorpdfstring{$\R^d$}{Rd}]
+\proofin{pf:seqcompact}
+For the Euclidean metric on $\R^d$, a set is compact if and only if it
+is closed and bounded.
+\end{athm}
+\proofs{pf:seqcompact}
+\prooflabel{prop:compact-sequential}\begin{aproof}
+Let $(u_n)$ be a sequence in compact $K$ and $A=\{u_n:n\in\N\}$.
+If $A$ is finite, one value occurs infinitely often, giving a constant
+subsequence. Otherwise $A$ is infinite.
+If it had no limit point in $K$, each $p\in K$ would have a ball meeting
+$A$ in at most $\{p\}$. These balls cover $K$, but no finite selection
+could cover the infinite subset $A$, contrary to compactness.
+Let $u\in K$ be a limit point of $A$.
+Every ball about $u$ contains infinitely many points of $A$:
+if its punctured intersection were finite, a smaller radius below all
+positive distances to those points would contradict the limit-point property.
+Starting with $n_0=0$, choose successively $n_j>n_{j-1}$ with
+$d(u_{n_j},u)<1/j$. This is possible because only finitely many values
+have appeared before $n_{j-1}$. Thus $u_{n_j}\to u\in K$.
+\end{aproof}
+\prooflabel{lem:finite-net}\begin{aproof}
+If the conclusion fails for some $\varepsilon_0>0$, choose $x_1\in K$
+and then $x_{n+1}\in K\setminus\bigcup_{i=1}^nB_{\varepsilon_0}(x_i)$.
+Distinct selected points are separated by at least $\varepsilon_0$.
+A convergent subsequence would eventually have all its terms within
+$\varepsilon_0/2$ of its limit, making the distance between two late
+terms strictly less than $\varepsilon_0$, a contradiction.
+\end{aproof}
+\prooflabel{lem:cover-radius}\begin{aproof}
+If the assertion fails, for each $n$ choose $x_n\in K$ with
+$B_{1/n}(x_n)\not\subseteq G_\alpha$ for every $\alpha$.
+Pass to $x_{n_j}\to x\in K$. Some $G_{\alpha_0}$ contains $x$, and
+openness gives $B_r(x)\subseteq G_{\alpha_0}$ for some $r>0$.
+For large $j$, $d(x_{n_j},x)<r/2$ and $1/n_j<r/2$.
+The triangle inequality then gives
+$B_{1/n_j}(x_{n_j})\subseteq B_r(x)\subseteq G_{\alpha_0}$,
+contrary to construction.
+\end{aproof}
+\prooflabel{thm:metric-compactness}\begin{aproof}
+One direction is \cref{prop:compact-sequential}.
+Conversely, fix an open cover of sequentially compact $K$.
+Choose its radius $\delta$ by \cref{lem:cover-radius}, then a finite
+$\delta$-net $x_1,\ldots,x_m$ by \cref{lem:finite-net}.
+Choose $G_{\alpha_i}$ containing $B_\delta(x_i)$.
+These finitely many members of the original family cover $K$.
+\end{aproof}
+\prooflabel{cor:heine-borel-euclidean}\begin{aproof}
+Necessity follows from \cref{thm:compact-closed-bounded}.
+For closed bounded $K\subseteq\R^d$, take any sequence in $K$.
+Apply \cref{thm:bw} to its first coordinate; from that subsequence
+extract one with convergent second coordinate, and continue through
+all $d$ coordinates. Further extraction preserves earlier convergence.
+The final subsequence converges in $\R^d$ by
+\cref{prop:coordinate-convergence}, and its limit lies in $K$ by
+\cref{cor:sequential-closed}. Apply \cref{thm:metric-compactness}.
+\end{aproof}

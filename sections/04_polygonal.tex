@@ -1,0 +1,50 @@
+\section{Polygonal connections in Euclidean space}\label{sec:polygonal}
+\lecturesource{Lecture 10, pp.~1--2}
+\subsection{Segments and finite chains}
+\begin{athm}{definition}{def:polygonal}[Polygonal connection]\index{polygonal connection}
+For $x,y\in\R^d$, $[x,y]=\{(1-t)x+ty:0\leq t\leq1\}$.
+A polygonal connection in $E$ from $x$ to $y$ consists of finitely
+many points $z_0=x,\ldots,z_m=y$ with $[z_{i-1},z_i]\subseteq E$.
+A set is polygonally connected if any two points in it admit such a connection.
+\end{athm}
+\begin{athm}{lemma}{lem:segment-connected}[Connectedness of a segment]
+\proofin{pf:polygonal}
+Every segment in $\R^d$ is connected.
+\end{athm}
+\subsection{Connected open sets}
+\begin{athm}{theorem}{thm:polygonal}[Connectedness and polygonal connections]
+\proofin{pf:polygonal}
+An open subset $E\subseteq\R^d$ is connected if and only if it is
+polygonally connected. The reverse implication holds without openness.
+\end{athm}
+Openness supplies a whole ball in which a connection can be extended
+by one more segment.
+\proofs{pf:polygonal}
+\prooflabel{lem:segment-connected}\begin{aproof}
+Put $h(t)=(1-t)x+ty$ on $[0,1]$.
+If the segment had a separation into $U,V$, their preimages under $h$
+would be nonempty, disjoint and cover $[0,1]$.
+They are relatively open: if $h(t)\in U$, choose $r>0$ with
+$B_r(h(t))\cap[x,y]\subseteq U$, and use
+$\|h(s)-h(t)\|=|s-t|\|y-x\|$ with
+$|s-t|<r/(1+\|y-x\|)$. The same argument applies to $V$.
+This would separate the interval $[0,1]$, contrary to
+\cref{thm:connected-real}.
+\end{aproof}
+\prooflabel{thm:polygonal}\begin{aproof}
+The empty case is immediate. For connected open $E$, fix $x\in E$ and
+let $A$ consist of points reachable from $x$ by a polygonal connection
+in $E$. It contains $x$.
+For any $y\in E$, choose $B_r(y)\subseteq E$.
+If $y\in A$, appending a segment from $y$ to any $z\in B_r(y)$ shows
+$B_r(y)\subseteq A$. If $y\notin A$, no point of this ball lies in $A$,
+since a segment back to $y$ would make $y$ reachable.
+Thus $A$ and $E\setminus A$ are relatively open; connectedness forces $A=E$.
+
+Conversely, suppose polygonally connected $E$ has a separation into $U,V$.
+Choose a polygonal connection from $x\in U$ to $y\in V$.
+By \cref{lem:segment-connected}, no segment can meet both pieces,
+because their intersections with a segment would separate it.
+Starting at $x$, induction puts every segment and endpoint in $U$,
+contradicting $y\in V$.
+\end{aproof}

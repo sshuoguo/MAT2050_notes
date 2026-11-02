@@ -1,0 +1,81 @@
+\section{Coordinates, algebra, and open preimages}\label{sec:continuous-algebra}
+\lecturesource{Lecture 10, pp.~6--7; Lecture 11, pp.~1--2}
+\subsection{Coordinates and arithmetic operations}
+\begin{athm}{prop}{prop:function-coordinates}[Coordinate functions]
+\proofin{pf:continuous-algebra}
+For $f=(f_1,\ldots,f_m):E\to\R^m$, a vector limit exists with value
+$\ell=(\ell_1,\ldots,\ell_m)$ if and only if each coordinate limit is
+$\ell_i$. Likewise, $f$ is continuous at $p\in E$ if and only if each
+$f_i$ is continuous there.
+\end{athm}
+\begin{athm}{prop}{prop:function-algebra}[Algebra of finite limits]
+\proofin{pf:continuous-algebra}
+If $f,g:E\to\R$ have limits $A,B$ at $p\in E'$, then
+$cf+g\to cA+B$ and $fg\to AB$ for every $c\in\R$.
+If $B\neq0$, $g$ is nonzero on some punctured neighbourhood of $p$ in
+$E$, and $f/g\to A/B$ on $D=\{x\in E:g(x)\neq0\}$.
+\end{athm}
+\begin{athm}{cor}{cor:continuous-algebra}[Algebra of continuous functions]
+\proofin{pf:continuous-algebra}
+If $f,g:E\to\R$ are continuous at $p$, so are $cf+g$ and $fg$.
+If $g(p)\neq0$, then $f/g$ is continuous at $p$ on its domain,
+which contains a relative neighbourhood of $p$.
+\end{athm}
+\subsection{Continuity described by preimages}
+\begin{athm}{definition}{def:preimage}[Image and preimage]\index{image}\index{preimage}
+For $A\subseteq E$ and $B\subseteq Y$,
+$f(A)=\{f(x):x\in A\}$ and $f^{-1}(B)=\{x\in E:f(x)\in B\}$.
+A preimage requires no inverse function.
+\end{athm}
+\begin{athm}{theorem}{thm:open-preimages}[Open-set characterization of continuity]
+\proofin{pf:continuous-algebra}
+A function $f:E\to Y$ is continuous if and only if $f^{-1}(V)$ is
+relatively open in $E$ for every open $V\subseteq Y$.
+\end{athm}
+\begin{athm}{cor}{cor:closed-preimages}[Closed-set characterization]
+\proofin{pf:continuous-algebra}
+A function $f:E\to Y$ is continuous if and only if $f^{-1}(F)$ is
+relatively closed in $E$ for every closed $F\subseteq Y$.
+\end{athm}
+For the inclusion $f:[0,1]\to\R$, $f^{-1}((-1,1/2))=[0,1/2)$
+is open in the domain, not in $\R$.
+Images of open sets need not be open: a constant map $\R\to\R$
+maps $\R$ to a singleton.
+
+\proofs{pf:continuous-algebra}
+\prooflabel{prop:function-coordinates}\begin{aproof}
+Apply \cref{prop:coordinate-convergence} to the images of every
+sequence approaching $p$. Then use \cref{thm:sequential-function-limit}
+for limits and \cref{thm:sequential-continuity} for continuity.
+\end{aproof}
+\prooflabel{prop:function-algebra}\begin{aproof}
+For every $x_n\in E\setminus\{p\}$ with $x_n\to p$,
+$f(x_n)\to A$ and $g(x_n)\to B$.
+Apply the sequence limit laws and then
+\cref{thm:sequential-function-limit} in reverse.
+If $B\neq0$, the limit estimate $|g(x)-B|<|B|/2$ gives
+$|g(x)|>|B|/2$ throughout a punctured neighbourhood.
+Thus $D$ contains that neighbourhood and $p\in D'$.
+The quotient rule for sequences in $D$ proves the quotient assertion.
+\end{aproof}
+\prooflabel{cor:continuous-algebra}\begin{aproof}
+Apply the sequence limit laws to arbitrary $x_n\in E$ with $x_n\to p$.
+For division, continuity gives $|g(x)|>|g(p)|/2$ on some relative
+neighbourhood of $p$; the same sequence argument applies on $D$.
+Using \cref{thm:sequential-continuity} also covers isolated points.
+\end{aproof}
+\prooflabel{thm:open-preimages}\begin{aproof}
+If $f$ is continuous and $p\in f^{-1}(V)$ with $V$ open, choose
+$B_\varepsilon^Y(f(p))\subseteq V$. Continuity supplies $\delta>0$
+such that $f(E\cap B_\delta^X(p))\subseteq V$.
+This proves relative openness of $f^{-1}(V)$.
+Conversely, for fixed $p\in E$ and $\varepsilon>0$, the preimage of
+$B_\varepsilon^Y(f(p))$ is relatively open and contains $p$.
+It therefore contains $E\cap B_\delta^X(p)$ for some $\delta>0$,
+which is exactly the continuity estimate.
+\end{aproof}
+\prooflabel{cor:closed-preimages}\begin{aproof}
+Use $f^{-1}(Y\setminus B)=E\setminus f^{-1}(B)$, the equivalence of
+closedness with openness of the complement in the same space, and
+\cref{thm:open-preimages}.
+\end{aproof}
