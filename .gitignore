@@ -8,7 +8,7 @@
 # Track LaTeX source files
 !*.tex
 !*.md
-
+!*.sty
 # Track reference
 !*.pdf
 # Track this configuration file
