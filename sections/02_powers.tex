@@ -1,35 +1,43 @@
 \section{Constructing real powers}\label{sec:powers}
 \lecturesource{Lecture 4, pp.~6--8}
 \subsection{Rational exponents and estimates near zero}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:rational-powers}[Rational powers]\index{powers!rational}
 For $a>0$, integer powers are defined by multiplication, $a^0=1$ and
 $a^{-m}=1/a^m$. For $r=m/n\in\Q$, $m\in\Z$, $n\in\N$, define
 $a^r=\sqrt[n]{a^m}$ using the positive root.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:rational-powers}[Well-definedness and exponent laws]
 \proofin{pf:powers}
 Rational powers are independent of the fraction representing the exponent.
 For $r,s\in\Q$, $a^{r+s}=a^ra^s$, $a^{-r}=1/a^r$ and
 $a^{r-s}=a^r/a^s$. If $a>1$ and $r>s$, then $a^r>a^s$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{lemma}{lem:small-powers}[Small exponents and Cauchy estimates]
 \proofin{pf:powers}
 If $a>1$, then $a^{1/n}\to1$. If $(r_n)$ is a rational Cauchy sequence,
 then $(a^{r_n})$ is a Cauchy sequence in $\R$.
 \end{athm}
 \subsection{Real exponents and independence of approximation}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:real-powers}[Extension to real exponents]\index{powers!real}\index{exponential function}
 \proofin{pf:powers}
 Fix $a>1$ and $x\in\R$. For every rational sequence $r_n\to x$,
 the limit $\lim_n a^{r_n}$ exists, is positive, and depends only on $x$.
 It agrees with the existing rational power when $x\in\Q$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:real-powers}[Real powers]
 For $a>1$, put $a^x=\lim_n a^{r_n}$ with any rational sequence $r_n\to x$.
 For the remaining positive bases set $1^x=1$ and
 $a^x=1/(1/a)^x$ when $0<a<1$.
 The function $x\mapsto a^x$ is the exponential function with base $a$.
 \end{athm}
+\end{tcolorbox}
 The construction has three distinct obligations: existence of the limit,
 independence of the approximating sequence, and agreement with the old
 definition. Positivity is needed before defining reciprocal powers.

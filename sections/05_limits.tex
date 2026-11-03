@@ -3,6 +3,7 @@
 Throughout this part $(X,d_X)$ and $(Y,d_Y)$ are metric spaces,
 $E\subseteq X$, and $f:E\to Y$, unless another domain or codomain is specified.
 \subsection{Punctured limits and continuity at a point}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:function-limit}[Limit at a limit point]\index{limits!functions}
 For $p\in E'$ and $\ell\in Y$, $\lim_{x\to p,\ x\in E}f(x)=\ell$ means
 \[
@@ -10,13 +11,17 @@ For $p\in E'$ and $\ell\in Y$, $\lim_{x\to p,\ x\in E}f(x)=\ell$ means
  \quad 0<d_X(x,p)<\delta\ \Longrightarrow\ d_Y(f(x),\ell)<\varepsilon.
 \]
 \end{athm}
+\end{tcolorbox}
 The point $p$ need not belong to $E$, and the value $f(p)$, if defined,
 is excluded from the test. The assumption $p\in E'$ prevents a vacuous
 condition that would accept every proposed limit.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:function-limit-unique}[Uniqueness of a function limit]
 \proofin{pf:function-limits}
 If $p\in E'$, a limit of $f$ at $p$ is unique.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:continuity}[Continuity at a point]\index{continuity!pointwise}
 For $p\in E$, $f$ is continuous at $p$ if
 \[
@@ -25,20 +30,25 @@ For $p\in E$, $f$ is continuous at $p$ if
 \]
 It is continuous on $E$ if continuous at every $p\in E$.
 \end{athm}
+\end{tcolorbox}
 At $p\in E\cap E'$, this is equivalent to $\lim_{x\to p}f(x)=f(p)$.
 At an isolated point of $E$, every function on $E$ is continuous.
 \subsection{Sequential criteria}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-function-limit}[Sequential criterion for a limit]
 \proofin{pf:function-limits}
 For $p\in E'$ and $\ell\in Y$, the limit of $f$ at $p$ is $\ell$
 if and only if every sequence $x_n\in E\setminus\{p\}$ with $x_n\to p$
 satisfies $f(x_n)\to\ell$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-continuity}[Sequential criterion for continuity]
 \proofin{pf:function-limits}
 For $p\in E$, $f$ is continuous at $p$ if and only if every sequence
 $x_n\in E$ with $x_n\to p$ satisfies $f(x_n)\to f(p)$.
 \end{athm}
+\end{tcolorbox}
 \subsection{Examples and the role of the domain}
 \begin{athm}{example}{ex:function-limits}[Elementary limits and path tests]
 \proofin{pf:function-limits}

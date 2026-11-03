@@ -1,6 +1,7 @@
 \section{Lower and upper limits; subsequences}\label{sec:subsequences}
 \lecturesource{Lecture 3, pp.~3--7, including Think 2--3; Lecture 4, p.~3}
 \subsection{Tail infima and suprema}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:limsup}[Liminf and limsup]\index{liminf}\index{limsup}
 Use the extended ordered line $\Rbar=\R\cup\{-\infty,+\infty\}$.
 For a real sequence define
@@ -12,10 +13,12 @@ For a real sequence define
 Unbounded tails have infimum $-\infty$ or supremum $+\infty$, as appropriate.
 All these quantities exist in the extended order.
 \end{athm}
+\end{tcolorbox}
 For $(-1)^n$, the lower and upper limits are $-1,1$; for $u_n=n$, both are
 $+\infty$; for $(-1)^nn$, they are $-\infty,+\infty$.
 Finite changes leave all sufficiently late tail sets unchanged.
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:tail-bounds}[Monotone tail bounds and eventual estimates]
 \proofin{pf:subsequences}
 If $(u_n)$ is bounded, then $a_n,b_n$ are real,
@@ -24,21 +27,29 @@ For every $\varepsilon>0$, eventually
 $A-\varepsilon<u_n<B+\varepsilon$.
 If eventually $L\leq u_n\leq U$, then $L\leq A\leq B\leq U$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:liminf-limsup}[Convergence criterion using lower and upper limits]
 \proofin{pf:subsequences}
 A bounded real sequence converges if and only if its liminf and limsup agree.
 Their common value is its limit.
 \end{athm}
+\end{tcolorbox}
 
 \subsection{Subsequences and Bolzano--Weierstrass}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:subsequence}[Subsequence]\index{subsequence}
 A subsequence is $(u_{k_j})_{j\geq1}$ with positive integer indices
 $k_1<k_2<\cdots$. Induction gives $k_j\geq j$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:subsequence-limit}[Limits pass to subsequences]
 \proofin{pf:subsequences}
 If $u_n\to u\in\R$, every subsequence converges to $u$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:attain-limsup}[Subsequences attain the extreme limits]
 \proofin{pf:subsequences}
 For a bounded sequence with lower and upper limits $A,B$, there are
@@ -49,10 +60,14 @@ subsequences satisfying
 \]
 Hence $u_{k_j}\to A$ and $u_{p_j}\to B$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:bw}[Bolzano--Weierstrass theorem]\index{Bolzano--Weierstrass theorem}
 \proofin{pf:subsequences}
 Every bounded real sequence has a convergent subsequence.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:cluster-extrema}[Smallest and largest subsequential limits]
 \proofin{pf:subsequences}
 Every finite subsequential limit $\ell$ of a bounded sequence satisfies
@@ -60,6 +75,7 @@ $A\leq\ell\leq B$. Thus $A$ and $B$ are its smallest and largest
 subsequential limits. A bounded sequence with only one possible
 subsequential limit converges to that limit.
 \end{athm}
+\end{tcolorbox}
 \caution{The theorem is about every bounded sequence in $\R$; its values
 need not form a closed set. For $u_n=1/n$ in $(0,1]$, the limit $0$ lies
 outside the value set. Also, points inside $[A,B]$ need not be subsequential

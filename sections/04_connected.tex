@@ -1,41 +1,51 @@
 \section{Relative topology and connectedness}\label{sec:connected}
 \lecturesource{Lecture 9, pp.~4--6, including Think 2}
 \subsection{Relative openness and compactness}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:relative-open}[Open sets in a subspace]\index{relative topology}
 \proofin{pf:connected}
 For $U\subseteq A\subseteq X$, $U$ is open in the subspace $A$
 if and only if $U=A\cap V$ for some open $V\subseteq X$.
 The subspace balls are $B_r^A(p)=A\cap B_r^X(p)$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:relative-compact}[Compactness is independent of the ambient subspace]
 \proofin{pf:connected}
 If $K\subseteq A\subseteq X$, then $K$ is compact in $A$ if and only
 if it is compact in $X$.
 \end{athm}
+\end{tcolorbox}
 For $A=[0,1)$, the set $[0,1/2)=A\cap(-1,1/2)$ is open in $A$
 but not in $\R$. The set $A$ itself is both open and closed in $A$,
 and neither open nor closed in $\R$.
 A subset of $A$ is relatively closed if its complement in $A$ is
 relatively open.
 \subsection{Separations and intervals}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:connected}[Connected set]\index{connectedness}
 A subset $A\subseteq X$ is disconnected if it is the union of two
 nonempty, disjoint, relatively open subsets of $A$.
 Such a pair is a separation. If no separation exists, $A$ is connected.
 The empty set and singletons are connected by this definition.
 \end{athm}
+\end{tcolorbox}
 For $A=(0,1)\cup\{2\}$ the two displayed pieces form a separation:
 they are intersections of $A$ with $(-1,3/2)$ and $(3/2,5/2)$.
 The singleton piece need not be open in the ambient real line.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:interval}[Interval]
 A set $I\subseteq\R$ is an interval if $a,b\in I$, $a<t<b$ imply
 $t\in I$. This convention includes singletons and the empty set.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:connected-real}[Connected subsets of the real line]
 \proofin{pf:connected}
 A subset of $\R$ with its usual metric is connected if and only if
 it is an interval.
 \end{athm}
+\end{tcolorbox}
 \proofs{pf:connected}
 \prooflabel{prop:relative-open}\begin{aproof}
 If $U$ is open in $A$, for each $p\in U$ choose $r_p>0$ with

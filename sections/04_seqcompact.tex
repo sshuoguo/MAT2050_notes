@@ -1,14 +1,18 @@
 \section{Sequential compactness and finite covers}\label{sec:seqcompact}
 \lecturesource{Lecture 9, pp.~1--4, including Think 1}
 \subsection{Convergent subsequences in a compact set}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:sequential-compact}[Sequential compactness]\index{compactness!sequential}
 A set $K\subseteq X$ is sequentially compact if every sequence in $K$
 has a subsequence converging to a point of $K$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:compact-sequential}[Compactness implies sequential compactness]
 \proofin{pf:seqcompact}
 Every compact subset of a metric space is sequentially compact.
 \end{athm}
+\end{tcolorbox}
 The limit must be in $K$: every subsequence of $1/n$ converges to $0$,
 which is outside $K=(0,2)$.
 \subsection{Finite nets and a uniform covering radius}
@@ -33,11 +37,13 @@ $\forall\delta>0\ \exists x\in K\ \forall\alpha\in J:
 B_\delta(x)\not\subseteq G_\alpha$.
 The covering member may depend on $x$. For the cover of $\{0,1\}$
 by $(-1/4,1/4)$ and $(3/4,5/4)$, no single member contains both points.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:metric-compactness}[Compactness equals sequential compactness]
 \proofin{pf:seqcompact}
 A subset of a metric space is compact if and only if it is sequentially
 compact.
 \end{athm}
+\end{tcolorbox}
 \subsection{Heine--Borel in finite-dimensional Euclidean space}
 \begin{athm}{cor}{cor:heine-borel-euclidean}[Heine--Borel in \texorpdfstring{$\R^d$}{Rd}]
 \proofin{pf:seqcompact}

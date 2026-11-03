@@ -1,6 +1,7 @@
 \section{Chain rule and local extrema}\label{sec:chain}
 \lecturesource{Lecture 13, pp.~3--4}
 \subsection{Composition and zero inner increments}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:chain-rule}[Chain rule]\index{chain rule}
 \proofin{pf:chain}
 Let $I,J$ be nonempty open intervals, $f:I\to\R$, $g:J\to\R$,
@@ -8,19 +9,24 @@ and $f(I)\subseteq J$. If $f$ is differentiable at $x$ and $g$ is
 differentiable at $f(x)$, then
 $(g\circ f)'(x)=g'(f(x))f'(x)$.
 \end{athm}
+\end{tcolorbox}
 \caution{One cannot divide by $f(t)-f(x)$ without checking that it is
 nonzero. The remainder proof below also covers $f(t)=f(x)$.}
 \subsection{Fermat's necessary condition}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:local-extremum}[Local extrema]\index{local extremum}
 A function has a local maximum at $p\in I$ if some $r>0$ satisfies
 $q\in I,\ |q-p|<r\Rightarrow f(q)\leq f(p)$.
 Reverse the inequality for a local minimum.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:fermat}[Fermat's rule]\index{Fermat's rule}
 \proofin{pf:chain}
 If $f$ is differentiable at an interior point $p$ and has a local
 extremum there, then $f'(p)=0$.
 \end{athm}
+\end{tcolorbox}
 The interior-point and differentiability assumptions are essential.
 The conclusion is not sufficient for a local extremum: $f(t)=t^3$
 has $f'(0)=0$ but changes sign through $0$.

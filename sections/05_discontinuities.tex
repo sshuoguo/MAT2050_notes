@@ -2,23 +2,29 @@
 \lecturesource{Lecture 12, pp.~3--6}
 In this section $I\subseteq\R$ is a nonempty open interval and $f:I\to\R$.
 \subsection{One-sided limits and types of discontinuity}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:one-sided}[One-sided limits]\index{one-sided limits}
 For $p\in I$, $f(p-)=L\in\R$ means
 $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in I:
 0<p-x<\delta\Rightarrow|f(x)-L|<\varepsilon$.
 The right limit $f(p+)$ uses $0<x-p<\delta$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:two-sided}[Matching one-sided limits]
 \proofin{pf:discontinuities}
 $\lim_{x\to p}f(x)=L$ if and only if $f(p-)=f(p+)=L$.
 Continuity at $p$ is equivalent to $f(p-)=f(p+)=f(p)$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:discontinuity-types}[Types of discontinuity]\index{discontinuity!removable}\index{discontinuity!jump}\index{discontinuity!second kind}
 At a point of discontinuity, the discontinuity is of the first kind
 if both finite one-sided limits exist. It is removable if they agree,
 and a jump if they differ. If at least one finite one-sided limit
 does not exist, it is of the second kind.
 \end{athm}
+\end{tcolorbox}
 A function equal to $x^2$ away from $0$ but equal to $1$ at $0$ has
 a removable discontinuity there. The function $0$ on $(-\infty,0)$
 and $1$ on $[0,\infty)$ has a jump at $0$.
@@ -26,11 +32,14 @@ An infinite one-sided limit counts as failure of a finite limit in this
 classification. Changing only $f(p)$ repairs a removable discontinuity
 but cannot repair a jump.
 \subsection{Monotone functions have finite one-sided limits}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:monotone-function}[Monotone function]
 A function is nondecreasing if $x\leq y$ implies $f(x)\leq f(y)$,
 nonincreasing if the image inequality is reversed, and monotone if
 either condition holds.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:monotone-one-sided}[One-sided limits of a monotone function]
 \proofin{pf:discontinuities}
 If $f$ is nondecreasing, then at every $x\in I$ the finite limits exist:
@@ -41,12 +50,15 @@ If $f$ is nondecreasing, then at every $x\in I$ the finite limits exist:
 \]
 If $x<y$ in $I$, then $f(x+)\leq f(y-)$.
 \end{athm}
+\end{tcolorbox}
 \subsection{Counting jumps}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:countable-discontinuities}[Countably many discontinuities]\index{monotone function!discontinuities}
 \proofin{pf:discontinuities}
 A monotone real function on an open interval has at most countably
 many discontinuities, and every discontinuity is a jump.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{example}{ex:dirichlet-function}[Dirichlet function]\index{Dirichlet function}
 \proofin{pf:discontinuities}
 The function $f(x)=1$ for $x\in\Q$ and $f(x)=0$ for $x\notin\Q$

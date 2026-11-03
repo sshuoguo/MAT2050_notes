@@ -3,11 +3,13 @@
 Unless stated otherwise, $I\subseteq\R$ is a nonempty open interval
 and $f:I\to\R$.
 \subsection{Definition and elementary examples}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:derivative}[Derivative]\index{derivative}
 The function $f$ is differentiable at $x\in I$ if the finite limit
 $f'(x)=\lim_{t\to x}(f(t)-f(x))/(t-x)$ exists.
 Differentiability on $I$ means differentiability at every point.
 \end{athm}
+\end{tcolorbox}
 For $f(t)=ct+d$ the difference quotient equals $c$, so $f'=c$.
 For $f(t)=t^2$ it equals $t+x$, so $f'(x)=2x$.
 \subsection{The affine approximation and continuity}
@@ -26,14 +28,17 @@ For $x\in I$ and $A\in\R$, the following are equivalent:
 \end{athm}
 The non-strict remainder bound includes $t=x$; this matters in
 compositions where the inner increment can vanish.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:differentiable-continuous}[Differentiability implies continuity]
 \proofin{pf:derivatives}
 If $f$ is differentiable at $x\in I$, it is continuous at $x$.
 \end{athm}
+\end{tcolorbox}
 The converse fails: $|t|$ is continuous by the reverse triangle
 inequality, but its difference quotient at $0$ is $1$ from the right
 and $-1$ from the left.
 \subsection{Sum, product, and quotient rules}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:derivative-algebra}[Algebraic differentiation rules]
 \proofin{pf:derivatives}
 If $f,g:I\to\R$ are differentiable at $x$ and $c\in\R$, then
@@ -44,6 +49,7 @@ If $f,g:I\to\R$ are differentiable at $x$ and $c\in\R$, then
 If $g(x)\neq0$, the quotient is defined on a neighbourhood of $x$ and
 $\displaystyle(f/g)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}$.
 \end{athm}
+\end{tcolorbox}
 \proofs{pf:derivatives}
 \prooflabel{lem:linear-approximation}\begin{aproof}
 Multiply the difference-quotient error by $|t-x|$ when $t\neq x$;

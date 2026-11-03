@@ -1,6 +1,7 @@
 \section{Coordinates, algebra, and open preimages}\label{sec:continuous-algebra}
 \lecturesource{Lecture 10, pp.~6--7; Lecture 11, pp.~1--2}
 \subsection{Coordinates and arithmetic operations}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:function-coordinates}[Coordinate functions]
 \proofin{pf:continuous-algebra}
 For $f=(f_1,\ldots,f_m):E\to\R^m$, a vector limit exists with value
@@ -8,6 +9,8 @@ $\ell=(\ell_1,\ldots,\ell_m)$ if and only if each coordinate limit is
 $\ell_i$. Likewise, $f$ is continuous at $p\in E$ if and only if each
 $f_i$ is continuous there.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:function-algebra}[Algebra of finite limits]
 \proofin{pf:continuous-algebra}
 If $f,g:E\to\R$ have limits $A,B$ at $p\in E'$, then
@@ -15,6 +18,7 @@ $cf+g\to cA+B$ and $fg\to AB$ for every $c\in\R$.
 If $B\neq0$, $g$ is nonzero on some punctured neighbourhood of $p$ in
 $E$, and $f/g\to A/B$ on $D=\{x\in E:g(x)\neq0\}$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:continuous-algebra}[Algebra of continuous functions]
 \proofin{pf:continuous-algebra}
 If $f,g:E\to\R$ are continuous at $p$, so are $cf+g$ and $fg$.
@@ -22,16 +26,20 @@ If $g(p)\neq0$, then $f/g$ is continuous at $p$ on its domain,
 which contains a relative neighbourhood of $p$.
 \end{athm}
 \subsection{Continuity described by preimages}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:preimage}[Image and preimage]\index{image}\index{preimage}
 For $A\subseteq E$ and $B\subseteq Y$,
 $f(A)=\{f(x):x\in A\}$ and $f^{-1}(B)=\{x\in E:f(x)\in B\}$.
 A preimage requires no inverse function.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:open-preimages}[Open-set characterization of continuity]
 \proofin{pf:continuous-algebra}
 A function $f:E\to Y$ is continuous if and only if $f^{-1}(V)$ is
 relatively open in $E$ for every open $V\subseteq Y$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:closed-preimages}[Closed-set characterization]
 \proofin{pf:continuous-algebra}
 A function $f:E\to Y$ is continuous if and only if $f^{-1}(F)$ is

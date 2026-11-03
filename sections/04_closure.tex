@@ -1,32 +1,40 @@
 \section{Boundedness, convergence, closure, and density}\label{sec:closure}
 \lecturesource{Lecture 8, pp.~1--3, including Think 1--2}
 \subsection{Metric convergence and boundedness}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-bounded}[Bounded set and metric convergence]\index{bounded set!in a metric space}
 A set $A\subseteq X$ is bounded if $A\subseteq B_R(p)$ for some
 $p\in X$, $R>0$. A sequence $(x_n)$ converges to $x\in X$ if
 $d(x_n,x)\to0$, that is,
 $\forall\varepsilon>0\ \exists N\ \forall n\geq N:d(x_n,x)<\varepsilon$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:bounded-union}[Finite unions of bounded sets]
 \proofin{pf:closure}
 Every finite union of bounded sets is bounded. In particular, every finite
 set is bounded. Subsets of bounded sets are bounded.
 \end{athm}
+\end{tcolorbox}
 \subsection{Sequences detecting closure and density}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-closure}[Sequential characterization of closure]
 \proofin{pf:closure}
 For $A\subseteq X$ and $p\in X$, $p\in\overline A$ if and only if some
 sequence $(p_n)$ in $A$ converges to $p$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:sequential-closed}[Sequential characterization of closedness]
 \proofin{pf:closure}
 A set $A\subseteq X$ is closed if and only if every sequence in $A$
 that converges in $X$ has its limit in $A$.
 \end{athm}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:dense}[Dense subset]\index{density!in a metric space}
 A subset $A$ is dense in $X$ if $\overline A=X$, equivalently every
 nonempty open ball meets $A$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:sequential-dense}[Sequential characterization of density]
 \proofin{pf:closure}
 A subset $A$ is dense in $X$ if and only if every $x\in X$ is a limit
@@ -36,6 +44,7 @@ of a sequence in $A$.
 To characterize $A'$ instead, require $p_n\in A\setminus\{p\}$.
 For $A=\{p\}$ the closure contains $p$ but $A'=\varnothing$.}
 \subsection{Coordinates and equivalent Euclidean metrics}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:coordinate-convergence}[Convergence in coordinates]
 \proofin{pf:closure}
 For $x_n,x\in\R^d$, $x_n\to x$ in the Euclidean metric if and only if
@@ -46,6 +55,7 @@ The function $d_\infty(x,y)=\max_i|x_i-y_i|$ is also a metric, and
 \]
 Consequently these two metrics have the same convergent sequences.
 \end{athm}
+\end{tcolorbox}
 In particular, a complex sequence converges if and only if its real and
 imaginary parts converge to the corresponding parts of the limit.
 \proofs{pf:closure}

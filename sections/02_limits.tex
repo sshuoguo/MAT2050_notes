@@ -1,12 +1,15 @@
 \section{Sequence limits and their algebra}\label{sec:seq-limits}
 \lecturesource{Lecture 2, pp.~1--4, including Think 1--2; Lecture 3, p.~2}
 \subsection{Convergence and its quantifiers}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:sequence}[Numerical sequence]
 A real sequence is a function $\N\to\R$, written $n\mapsto u_n$.
 It can be specified explicitly or recursively. A recursion must be shown
 to define every term; for instance, $u_1=1$, $u_{n+1}=1/(1+u_n)$ is
 well defined because induction gives $u_n>0$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:sequence-limit}[Convergence of a sequence]\index{convergence!of sequences}
 The assertion $u_n\to u\in\R$ means
 \[
@@ -15,6 +18,7 @@ The assertion $u_n\to u\in\R$ means
 \]
 A sequence is divergent if it has no finite real limit.
 \end{athm}
+\end{tcolorbox}
 The threshold depends on $\varepsilon$ but not on the later index $n$.
 For a specified $u$, the negation is
 $\exists\varepsilon_0>0\ \forall N\ \exists n\geq N:
@@ -25,24 +29,31 @@ To prove divergence, every candidate $u$ must be ruled out.
 \proofin{pf:seq-limits}
 If $|a|\leq\varepsilon$ for every $\varepsilon>0$, then $a=0$.
 \end{athm}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:unique-seq-limit}[Uniqueness of a sequence limit]
 \proofin{pf:seq-limits}
 A convergent real sequence has exactly one limit.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{example}{ex:basic-sequences}[Two basic sequences]
 \proofin{pf:seq-limits}
 $1/n\to0$, whereas $(-1)^n$ diverges.
 \end{athm}
 
 \subsection{Boundedness and limit operations}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:bounded-sequence}[Bounded sequence]
 A sequence is bounded if some $C>0$ satisfies $|u_n|\leq C$ for every $n$.
 One-sided boundedness means boundedness of its set of values from that side.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:convergent-bounded}[Convergent sequences are bounded]
 \proofin{pf:seq-limits}
 Every convergent real sequence is bounded.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequence-algebra}[Algebra of sequence limits]\index{limits!algebra}
 \proofin{pf:seq-limits}
 If $u_n\to u$, $v_n\to v$, and $c\in\R$, then
@@ -54,17 +65,22 @@ If $u\neq0$, then $u_n\neq0$ eventually and $1/u_n\to1/u$.
 Consequently $v_n/u_n\to v/u$. Arbitrary values may be assigned to
 finitely many initially undefined reciprocals.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:eventual-agreement}[Finite changes and shifts]
 \proofin{pf:seq-limits}
 Sequences that agree eventually have the same convergence behaviour and,
 when convergent, the same limit. For every fixed $k\in\N_0$,
 $u_n\to u$ if and only if $u_{n+k}\to u$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:order-limits}[Order preservation and squeezing]\index{squeeze theorem}
 \proofin{pf:seq-limits}
 If $u_n\to u$, $v_n\to v$, and $u_n\leq v_n$ eventually, then $u\leq v$.
 If $a_n\leq w_n\leq b_n$ eventually and $a_n,b_n\to L$, then $w_n\to L$.
 \end{athm}
+\end{tcolorbox}
 \caution{Strict inequalities can become equalities in a limit.
 Boundedness alone does not imply convergence, as $(-1)^n$ shows.}
 

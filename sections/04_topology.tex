@@ -1,6 +1,7 @@
 \section{Metrics, neighbourhoods, and points of a set}\label{sec:metric-topology}
 \lecturesource{Lecture 7, pp.~5--8, including Think 1--2; Lecture 8, pp.~1, 4--5}
 \subsection{Metrics and open balls}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric}[Metric space]\index{metric space}\index{open ball}
 A metric on a nonempty set $X$ is a map $d:X\times X\to[0,\infty)$ such
 that $d(x,y)=0$ exactly when $x=y$, $d(x,y)=d(y,x)$, and
@@ -8,6 +9,8 @@ $d(x,z)\leq d(x,y)+d(y,z)$.
 Write $B_r(p)=\{x\in X:d(x,p)<r\}$ for $r>0$.
 All complements and balls below are taken in the stated ambient space $X$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:euclidean-metric}[Euclidean and complex metrics]
 \proofin{pf:metric-topology}
 On $\R^d$, $\|u\|_2=(\sum_{i=1}^du_i^2)^{1/2}$ defines the metric
@@ -16,7 +19,9 @@ $|\langle u,v\rangle|\leq\|u\|_2\|v\|_2$ and
 $\|u+v\|_2\leq\|u\|_2+\|v\|_2$.
 The usual metrics on $\R$ and $\C$ are its cases $d=1,2$.
 \end{athm}
+\end{tcolorbox}
 \subsection{Interior, closure, exterior, and boundary}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:points}[Types of points]\index{interior}\index{closure}\index{boundary}\index{limit point}\index{isolated point}
 For $A\subseteq X$ and $p\in X$:
 \begin{enumerate}
@@ -28,6 +33,8 @@ For $A\subseteq X$ and $p\in X$:
 \item The boundary is $\partial A=\overline A\setminus\interior A$.
 \end{enumerate}
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:point-relations}[Relations between the point sets]
 \proofin{pf:metric-topology}
 For every $A\subseteq X$,
@@ -39,15 +46,19 @@ A point belongs to $\partial A$ if and only if every ball centred there
 meets both $A$ and $X\setminus A$. In particular,
 $\partial A=\partial(X\setminus A)$.
 \end{athm}
+\end{tcolorbox}
 For $A=\{0\}\cup(1,2]\subseteq\R$:
 $\interior A=(1,2)$, $\overline A=\{0\}\cup[1,2]$,
 $A'=[1,2]$, and $\partial A=\{0,1,2\}$.
 The point $0$ is adherent, isolated, and on the boundary, but is not a
 limit point. Membership in $A$ and being a limit point are independent.
 \subsection{Open and closed sets}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:open-closed}[Open and closed sets]\index{open set}\index{closed set}
 A set $A$ is open if $\interior A=A$ and closed if $\overline A=A$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:open-closed}[Complements and elementary operations]
 \proofin{pf:metric-topology}
 A set is closed if and only if its complement is open, equivalently
@@ -55,6 +66,7 @@ $A'\subseteq A$. Every open ball is open.
 Arbitrary unions and finite intersections of open sets are open.
 Arbitrary intersections and finite unions of closed sets are closed.
 \end{athm}
+\end{tcolorbox}
 The operations on families are recorded explicitly to support the later
 cover arguments. The empty set and $X$ are both open and closed.
 In $\R$, $(a,b)$ is open and $[a,b]$ is closed;

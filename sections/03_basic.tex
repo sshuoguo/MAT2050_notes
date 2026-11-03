@@ -1,16 +1,19 @@
 \section{Series, partial sums, and the Cauchy criterion}\label{sec:series-basic}
 \lecturesource{Lecture 5, pp.~1--3; Lecture 6, p.~1}
 \subsection{Convergence and elementary examples}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:series}[Series and partial sums]\index{series!convergence}
 For a real sequence $(a_n)_{n\geq0}$, put $S_N=\sum_{n=0}^N a_n$.
 The series $\sum_{n=0}^\infty a_n$ converges to $S$ if $S_N\to S$;
 otherwise it diverges. The symbol for a series also denotes its sum when
 convergence has been established.
 \end{athm}
+\end{tcolorbox}
 For example, $\sum_{n=1}^Nn=N(N+1)/2\to+\infty$, whereas the partial
 sums of $-1+1-1+1-\cdots$ oscillate between $-1$ and $0$.
 Neither series converges to a real sum; formally regrouping the second
 one does not define a sum for it.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:series-algebra}[Finite changes, linearity, and the term test]
 \proofin{pf:series-basic}
 Deleting or changing finitely many terms does not change convergence.
@@ -18,6 +21,8 @@ If $\sum a_n=A$, $\sum b_n=B$, and $\alpha,\beta\in\R$, then
 $\sum(\alpha a_n+\beta b_n)=\alpha A+\beta B$.
 Convergence of $\sum a_n$ implies $a_n\to0$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:series-cauchy}[Cauchy criterion for series]\index{Cauchy criterion!series}
 \proofin{pf:series-basic}
 A real series converges if and only if
@@ -26,6 +31,7 @@ A real series converges if and only if
  \quad\left|\sum_{n=p}^q a_n\right|<\varepsilon.
 \]
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{example}{ex:standard-series}[Geometric, telescoping, and harmonic series]
 \proofin{pf:series-basic}
 For $|r|<1$, $\sum_{n=0}^\infty r^n=1/(1-r)$;
@@ -34,10 +40,13 @@ Also $\sum_{n=1}^\infty1/[n(n+1)]=1$, whereas
 $\sum_{n=1}^\infty1/n$ diverges to $+\infty$.
 \end{athm}
 \subsection{Absolute convergence and nonnegative terms}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:absolute-series}[Absolute and conditional convergence]\index{absolute convergence}\index{conditional convergence}
 A series is absolutely convergent if $\sum|a_n|$ converges.
 It is conditionally convergent if $\sum a_n$ converges and $\sum|a_n|$ diverges.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:absolute-series}[Absolute convergence implies convergence]
 \proofin{pf:series-basic}
 If $\sum|a_n|<\infty$, then $\sum a_n$ converges and
@@ -46,11 +55,14 @@ If $\sum a_n$ and $\sum b_n$ are both absolutely convergent, then
 $\sum(\alpha a_n+\beta b_n)$ is absolutely convergent for every
 $\alpha,\beta\in\R$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:positive-series}[Bounded partial sums]
 \proofin{pf:series-basic}
 For $a_n\geq0$, $\sum a_n$ converges if and only if its partial sums
 are bounded above. If unbounded, the partial sums tend to $+\infty$.
 \end{athm}
+\end{tcolorbox}
 \proofs{pf:series-basic}
 \prooflabel{prop:series-algebra}\begin{aproof}
 Changing finitely many terms adds a constant to all sufficiently late

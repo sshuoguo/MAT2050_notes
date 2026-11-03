@@ -1,6 +1,7 @@
 \section{Uniform continuity and continuous extension}\label{sec:uniform}
 \lecturesource{Lecture 11, pp.~4--5, including Think 2; Lecture 12, pp.~1--3}
 \subsection{One radius for every pair}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:uniform-continuity}[Uniform continuity]\index{uniform continuity}
 A function $f:E\to Y$ is uniformly continuous if
 \[
@@ -8,43 +9,54 @@ A function $f:E\to Y$ is uniformly continuous if
  \quad d_X(x,y)<\delta\ \Longrightarrow\ d_Y(f(x),f(y))<\varepsilon.
 \]
 \end{athm}
+\end{tcolorbox}
 The radius depends on $\varepsilon$ but not on either input point.
 Fixing $y=p$ shows that uniform continuity implies continuity.
 Its negation is
 $\exists\varepsilon_0>0\ \forall\delta>0\ \exists x,y\in E:
 d_X(x,y)<\delta,\ d_Y(f(x),f(y))\geq\varepsilon_0$.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:nonuniform-sequences}[Sequential test for failure of uniform continuity]
 \proofin{pf:uniform}
 A function fails to be uniformly continuous if and only if there are
 $\varepsilon_0>0$ and sequences $x_n,y_n\in E$ such that
 $d_X(x_n,y_n)\to0$ but $d_Y(f(x_n),f(y_n))\geq\varepsilon_0$ for every $n$.
 \end{athm}
+\end{tcolorbox}
 For $f(x)=1/x$ on $(0,1)$, use $x_n=1/(n+1)$ and $y_n=1/(n+2)$.
 Their distances tend to zero, but the output differences equal $1$.
 \subsection{Compactness makes continuity uniform}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:heine-cantor}[Heine--Cantor theorem]\index{Heine--Cantor theorem}
 \proofin{pf:uniform}
 Every continuous function from a compact metric space $K$ into a metric
 space $Y$ is uniformly continuous.
 \end{athm}
+\end{tcolorbox}
 \subsection{Cauchy sequences and endpoint extension}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-cauchy}[Cauchy sequences and completeness]
 A sequence in a metric space is Cauchy if
 $\forall\varepsilon>0\ \exists N\ \forall m,n\geq N:
 d(x_m,x_n)<\varepsilon$.
 A metric space is complete if every Cauchy sequence converges in it.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:uniform-cauchy}[Uniform continuity preserves Cauchy sequences]
 \proofin{pf:uniform}
 If $f:E\to Y$ is uniformly continuous and $(x_n)$ is Cauchy in $E$,
 then $(f(x_n))$ is Cauchy in $Y$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:interval-extension}[Unique continuous extension to the endpoints]\index{continuous extension}
 \proofin{pf:uniform}
 Let $a<b$ be real. Every uniformly continuous $f:(a,b)\to\R$ has
 a unique continuous extension $F:[a,b]\to\R$.
 The extension is uniformly continuous on $[a,b]$.
 \end{athm}
+\end{tcolorbox}
 Completeness of the target supplies the limits used for the new endpoint
 values. The proof also works for a complete metric target.
 \subsection{Uniform continuity without compactness}

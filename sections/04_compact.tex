@@ -1,11 +1,13 @@
 \section{Open covers and compactness}\label{sec:compact}
 \lecturesource{Lecture 8, pp.~4--6}
 \subsection{The open-cover definition}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:compact}[Open cover and compact set]\index{compactness!open covers}
 An open cover of $K\subseteq X$ is a family $(G_\alpha)_{\alpha\in J}$
 of open subsets of $X$ such that $K\subseteq\bigcup_{\alpha\in J}G_\alpha$.
 The set $K$ is compact if every open cover has a finite subcover.
 \end{athm}
+\end{tcolorbox}
 The finite selection is made from the specified cover and may depend on it.
 Every finite set is compact: select one covering member for each point.
 The empty set is covered by the empty subfamily.
@@ -13,25 +15,31 @@ The interval $(0,1)$ is not compact, since
 $\{(1/n,1):n\geq2\}$ covers it but every finite subfamily misses
 sufficiently small positive points.
 \subsection{Closedness, boundedness, and inheritance}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:compact-closed-bounded}[Compact sets are closed and bounded]
 \proofin{pf:compact}
 Every compact subset of a metric space is closed and bounded.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:closed-subset-compact}[Closed subsets of compact sets]
 \proofin{pf:compact}
 If $K\subseteq X$ is compact, $F\subseteq K$, and $F$ is closed in $X$,
 then $F$ is compact.
 \end{athm}
+\end{tcolorbox}
 \subsection{Heine--Borel in the real line}
 \begin{athm}{lemma}{lem:interval-compact}[Compactness of a closed bounded interval]
 \proofin{pf:compact}
 For $a\leq b$ in $\R$, $[a,b]$ is compact.
 \end{athm}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:heine-borel-real}[Heine--Borel in \texorpdfstring{$\R$}{R}]\index{Heine--Borel theorem}
 \proofin{pf:compact}
 A subset of $\R$ with its usual metric is compact if and only if it is
 closed and bounded.
 \end{athm}
+\end{tcolorbox}
 \caution{Closed and bounded is not sufficient in an arbitrary metric
 space. In an infinite set with the discrete metric $d(x,y)=1$ for $x\neq y$,
 the whole space is closed and bounded, but its cover by singleton

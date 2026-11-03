@@ -15,23 +15,10 @@
 \crefname{part}{Part}{Parts}
 \theoremstyle{definition}
 \newtheorem{axiom}[theorem]{Axiom}
-% Wrap the original environments without changing their numbering or fonts.
-% Long statements can continue on the next page.
-\tcbset{notes statement/.style={
-  enhanced,breakable,
-  boxrule=0.5pt,arc=1mm,
-  boxsep=0pt,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
-  before skip=9pt plus 2pt minus 2pt,
-  after skip=9pt plus 2pt minus 2pt,
-  lines before break=4
-}}
-\tcolorboxenvironment{theorem}{notes statement,
-  colback=blue!3!white,colframe=blue!45!black}
-\tcolorboxenvironment{definition}{notes statement,
-  colback=teal!4!white,colframe=teal!60!black}
-\tcolorboxenvironment{prop}{notes statement,
-  colback=orange!5!white,colframe=orange!65!black}
+% Use the same resultbox style as Kolmogrov_1.tex.
+\tcbset{resultbox/.style={colback=white!95!gray,colframe=black,boxrule=0.5pt,sharp corners,enhanced,breakable=false,frame code={\draw[black,line width=0.5pt] (frame.south west) rectangle (frame.north east);}}}
 % Reserve room for section headings, source lines, and their first content.
+\AddToHook{cmd/part/before}{\Needspace{18\baselineskip}}
 \AddToHook{cmd/section/before}{\Needspace{10\baselineskip}}
 \newcommand{\lecturesource}[1]{\par\nopagebreak[4]\noindent{\small\textit{Source: #1.}}\par\nopagebreak[4]\medskip}
 \newcommand{\proofin}[1]{\textnormal{\small (proof in \ref{#1})}\par\smallskip}

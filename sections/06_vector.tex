@@ -1,23 +1,29 @@
 \section{Vector derivatives and the mean value estimate}\label{sec:vector-derivatives}
 \lecturesource{Lecture 13, pp.~6--7, including Think 1}
 \subsection{Differentiation in coordinates}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:vector-derivative}[Vector derivative]\index{derivative!vector-valued}
 For $f:I\to\R^d$, differentiability at $x\in I$ means existence of
 $f'(x)=\lim_{t\to x}(f(t)-f(x))/(t-x)$ in the Euclidean norm.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:vector-derivative}[Componentwise characterization]
 \proofin{pf:vector-derivatives}
 A function $f=(f_1,\ldots,f_d)$ is differentiable at $x$ if and only
 if every $f_i$ is differentiable there, and
 $f'(x)=(f_1'(x),\ldots,f_d'(x))$.
 \end{athm}
+\end{tcolorbox}
 \subsection{A norm estimate at one common point}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:vector-mvt}[Vector mean value estimate]\index{mean value theorem!vector estimate}
 \proofin{pf:vector-derivatives}
 If $a<b$, $f:[a,b]\to\R^d$ is continuous on $[a,b]$ and differentiable
 on $(a,b)$, then there exists $\xi\in(a,b)$ such that
 $\|f(b)-f(a)\|_2\leq(b-a)\|f'(\xi)\|_2$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{example}{ex:vector-mvt-failure}[Failure of a vector mean value equality]
 \proofin{pf:vector-derivatives}
 For $f(t)=(t^2,t^3)$ on $[0,1]$, no $\xi\in(0,1)$ satisfies

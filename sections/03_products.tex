@@ -1,28 +1,36 @@
 \section{Cauchy products and rearrangements}\label{sec:products}
 \lecturesource{Lecture 6, pp.~4--6, including Think 2}
 \subsection{The product rule}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:cauchy-product}[Cauchy product]\index{Cauchy product}
 The Cauchy product of $\sum_{n=0}^\infty a_n$ and $\sum_{n=0}^\infty b_n$
 is $\sum_{n=0}^\infty c_n$, where $c_n=\sum_{j=0}^na_jb_{n-j}$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:cauchy-product}[Product rule]
 \proofin{pf:products}
 If $\sum a_n=A$ converges absolutely and $\sum b_n=B$ converges,
 then their Cauchy product converges to $AB$.
 \end{athm}
+\end{tcolorbox}
 \caution{In a growing sum, convergence of each fixed-index summand is
 insufficient. For example, $\sum_{j=1}^n(1/n)=1$, although every fixed
 summand tends to zero. A cutoff must be fixed before taking $n\to\infty$.}
 \subsection{Reordering terms}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:rearrangement}[Rearrangement]\index{rearrangement}
 A rearrangement of $\sum_{n=1}^\infty a_n$ is
 $\sum_{n=1}^\infty a_{\varphi(n)}$, where $\varphi:\N\to\N$ is a bijection.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:rearrangement}[Invariance under rearrangement]
 \proofin{pf:products}
 Every rearrangement of an absolutely convergent real series converges
 to its original sum.
 \end{athm}
+\end{tcolorbox}
 \begin{remark}[Optional result in the source: Riemann rearrangement theorem]
 If a real series is conditionally convergent, for every prescribed $L\in\R$
 some rearrangement converges to $L$. Lecture 6 states this without proof

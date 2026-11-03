@@ -1,15 +1,18 @@
 \section{Comparison, root and ratio tests; power series}\label{sec:series-tests}
 \lecturesource{Lecture 5, pp.~3--5, including Think 1}
 \subsection{Comparison and the root test}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:comparison}[Comparison test]\index{comparison test}
 \proofin{pf:series-tests}
 Suppose $0\leq a_n\leq b_n$ eventually. Convergence of $\sum b_n$ implies
 convergence of $\sum a_n$. Divergence of $\sum a_n$ implies divergence
 of $\sum b_n$.
 \end{athm}
+\end{tcolorbox}
 For $0<p\leq1$, $n^{-p}\geq n^{-1}$, so $\sum n^{-p}$ diverges.
 For real $p$, the inequality follows by approximating $p$ by rational
 exponents and using the construction in \cref{sec:powers}.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:root-test}[Root test]\index{root test}
 \proofin{pf:series-tests}
 Put $\alpha=\limsup_{n\to\infty}|a_n|^{1/n}\in[0,+\infty]$.
@@ -17,12 +20,15 @@ If $\alpha<1$, the series converges absolutely.
 If $\alpha>1$, including $\alpha=+\infty$, its terms fail to tend to
 zero and the series diverges. For $\alpha=1$ the test is inconclusive.
 \end{athm}
+\end{tcolorbox}
 \subsection{Ratio test and its asymmetry}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:ratio-test}[Ratio test]\index{ratio test}
 \proofin{pf:series-tests}
 Suppose $a_n\neq0$ eventually. If
 $\limsup_{n\to\infty}|a_{n+1}/a_n|<1$, then $\sum a_n$ converges absolutely.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{example}{ex:ratio-limsup}[A large ratio limsup does not imply divergence]
 \proofin{pf:series-tests}
 If $a_{2k-1}=4^{-k}$ and $a_{2k}=2\cdot4^{-k}$, then
@@ -32,10 +38,13 @@ $\sum_{n=1}^\infty a_n=1$, but $\limsup|a_{n+1}/a_n|=2$.
 limsup. An eventual ratio bounded below by a number greater than $1$
 would imply divergence; occasional increases do not.}
 \subsection{Radius of convergence}\label{sec:power-series}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:power-series}[Power series]\index{power series}
 A power series with real coefficients is $\sum_{n=0}^\infty c_nz^n$.
 At $z=0$ its value is $c_0$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:radius}[Radius of convergence]\index{radius of convergence}
 \proofin{pf:series-tests}
 Let $\ell=\limsup_{n\to\infty}|c_n|^{1/n}$ and set
@@ -44,6 +53,7 @@ Then the power series converges absolutely when $|z|<R$ and diverges
 when $|z|>R$. If $0<R<+\infty$, the endpoints $z=\pm R$ must be checked
 separately.
 \end{athm}
+\end{tcolorbox}
 \proofs{pf:series-tests}
 \prooflabel{prop:comparison}\begin{aproof}
 After discarding the finite initial segment, partial sums satisfy

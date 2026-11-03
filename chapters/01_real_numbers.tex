@@ -10,24 +10,31 @@ Positive means $x>0$; nonnegative means $x\geq0$. A statement $A\subseteq B$
 means $\forall a\in A,\ a\in B$; its negation is
 $\exists a\in A$ with $a\notin B$.
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:order}[Elementary order rules]
 \proofin{pf:order}
 Addition preserves order. Multiplication by a positive number preserves order;
 multiplication by a negative number reverses it. In particular, if $0<x<y$,
 then $x^2<y^2$ and $1/x>1/y$.
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sqrt2-irrational}[No rational square root of two]
 \proofin{pf:order}
 There is no $x\in\Q$ with $x^2=2$.
 \end{athm}
+\end{tcolorbox}
 
 \subsection{Absolute values and triangle inequalities}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:absolute}[Absolute value]\index{absolute value}
 For $x\in\R$, $|x|=x$ if $x\geq0$ and $|x|=-x$ otherwise.
 The distance between $x$ and $y$ is $|x-y|$.
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:absolute-rules}[Absolute-value inequalities]
 \proofin{pf:order}
 For $r>0$ and $x,c,k\in\R$,
@@ -39,11 +46,14 @@ For $r>0$ and $x,c,k\in\R$,
 \end{align*}
 Moreover, $|kx|=|k||x|$.
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:triangle}[Triangle inequality]\index{triangle inequality}
 \proofin{pf:order}
 For every $x,y\in\R$, $|x+y|\leq |x|+|y|$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:reverse-triangle}[Reverse triangle inequality]\index{reverse triangle inequality}
 \proofin{pf:order}
 For every $x,y\in\R$,
@@ -90,21 +100,25 @@ from \cref{thm:triangle}.
 \section{Bounds, suprema, and the completeness axiom}\label{sec:completeness}
 \lecturesource{Lecture 1, pp.~3--4, including Think 1}
 \subsection{Bounds versus extrema}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:bounds}[Upper and lower bounds]\index{bounded set!in the real line}
 A real number $M$ is an upper bound of $A\subseteq\R$ if $a\leq M$ for every
 $a\in A$. A lower bound is defined by $m\leq a$ for every $a\in A$.
 Boundedness means existence of both kinds of real bound.
 \end{athm}
+\end{tcolorbox}
 The quantifiers for an upper bound are
 $\exists M\in\R\ \forall a\in A:\ a\leq M$. Unboundedness above means
 $\forall M\in\R\ \exists a\in A:\ a>M$.
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:sup-inf}[Supremum, infimum, maximum, minimum]\index{supremum}\index{infimum}\index{maximum}\index{minimum}
 For nonempty $A\subseteq\R$, $\sup A$ is its least upper bound and $\inf A$
 is its greatest lower bound, whenever these exist in $\R$.
 A maximum is an upper bound belonging to $A$; a minimum is a lower bound
 belonging to $A$. Hence $\max A=\sup A$ exactly when $\sup A\in A$.
 \end{athm}
+\end{tcolorbox}
 Uniqueness follows from antisymmetry: two least upper bounds are each at most
 the other. Existence is a different question.
 \begin{center}
@@ -129,6 +143,7 @@ real upper bound at all. Both hypotheses of the axiom matter.
 Every nonempty real set bounded below has an infimum, and
 $\inf A=-\sup(-A)$, where $-A=\{-a:a\in A\}$.
 \end{athm}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sup-approx}[Approximation property of suprema and infima]
 \proofin{pf:completeness}
 For a nonempty $A\subseteq\R$, $s=\sup A$ if and only if $s$ is an upper
@@ -141,12 +156,15 @@ Likewise $t=\inf A$ if and only if $t$ is a lower bound and, for every
 $\varepsilon>0$, some $b_\varepsilon\in A$ satisfies
 $t\leq b_\varepsilon<t+\varepsilon$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sup-maximum}[A single approximating element]
 \proofin{pf:completeness}
 If $s=\sup A\in\R$, then
 $\exists a\in A\ \forall\varepsilon>0:\ s-\varepsilon<a\leq s$
 holds if and only if $A$ has a maximum.
 \end{athm}
+\end{tcolorbox}
 \caution{In \cref{prop:sup-approx} the element depends on $\varepsilon$.
 Neither $s\in A$ nor $(s-\varepsilon,s)\subseteq A$ is asserted.}
 
@@ -176,11 +194,14 @@ Conversely, the choice $a=\max A=s$ works for every $\varepsilon>0$.
 \section{Constructing positive roots}\label{sec:roots}
 \lecturesource{Lecture 1, pp.~5--6, including Think 2}
 \subsection{Square root and integer roots}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sqrt2}[Existence of the positive square root of two]\index{square root of two}
 \proofin{pf:roots}
 There is exactly one positive real number $m$ with $m^2=2$. It is
 $m=\sup\{x\in\R:x^2<2\}$ and is denoted by $\sqrt2$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:integer-roots}[Positive integer roots]\index{roots!positive integer}
 \proofin{pf:roots}
 For $c>0$ and $k\in\N$, there is exactly one $u>0$ with $u^k=c$, and
@@ -189,6 +210,7 @@ For $c>0$ and $k\in\N$, there is exactly one $u>0$ with $u^k=c$, and
 \]
 For $c,d>0$, $\sqrt[k]{cd}=\sqrt[k]{c}\sqrt[k]{d}$.
 \end{athm}
+\end{tcolorbox}
 \strategy{Use completeness to produce a candidate. If its power is too
 small, perturb to the right; if too large, perturb to the left.
 Only algebra and order are used, so continuity is not assumed in constructing
@@ -232,21 +254,27 @@ uniqueness identifies it with $\sqrt[k]{cd}$.
 \section{Archimedean property, integer part, and density}\label{sec:density}
 \lecturesource{Lecture 1, pp.~6--7, including Think 3; Lecture 4, p.~6}
 \subsection{Archimedean property and the floor function}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:archimedean}[Archimedean property]\index{Archimedean property}
 \proofin{pf:density}
 For $x>0$ and $y\in\R$, some $n\in\N$ satisfies $nx>y$.
 In particular, $\N$ is unbounded above in $\R$.
 \end{athm}
+\end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:floor}[Integer part]\index{floor function}
 \proofin{pf:density}
 For each $a\in\R$, there is a unique $m\in\Z$ with $m\leq a<m+1$.
 This integer is denoted by $\lfloor a\rfloor$.
 \end{athm}
+\end{tcolorbox}
 \subsection{Rational and irrational approximation}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:rational-density}[Density of the rational numbers]\index{density!of rational numbers}
 \proofin{pf:density}
 Every interval $(a,b)$ with $a<b$ contains a rational number.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:irrational-density}[Density of the irrational numbers]
 \proofin{pf:density}
 Every nonempty open real interval contains an irrational number.

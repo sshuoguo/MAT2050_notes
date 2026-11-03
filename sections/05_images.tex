@@ -1,29 +1,35 @@
 \section{Continuous images, extrema, and intermediate values}\label{sec:continuous-images}
 \lecturesource{Lecture 11, pp.~2--4, including Think 1}
 \subsection{Compact images and extreme values}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:compact-image}[Continuous image of a compact set]
 \proofin{pf:continuous-images}
 If $K$ is compact and $f:K\to Y$ is continuous, then $f(K)$ is compact.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:bounded-continuous}[Boundedness on a compact domain]
 \proofin{pf:continuous-images}
 Every continuous real-valued function on a compact set is bounded.
 \end{athm}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:evt}[Extreme value theorem]\index{extreme value theorem}
 \proofin{pf:continuous-images}
 If $K$ is nonempty and compact and $f:K\to\R$ is continuous, then
 there exist $p,q\in K$ with
 $f(p)=\inf_{x\in K}f(x)$ and $f(q)=\sup_{x\in K}f(x)$.
 \end{athm}
+\end{tcolorbox}
 The domain $(0,1)$ is bounded but not compact.
 On it, $1/x$ is continuous and unbounded, while $x$ is bounded and
 continuous but attains neither its infimum nor its supremum.
 The extreme value theorem asserts existence, not uniqueness, of optimizers.
 \subsection{Connected images and intermediate values}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:connected-image}[Continuous image of a connected set]
 \proofin{pf:continuous-images}
 If $E$ is connected and $f:E\to Y$ is continuous, then $f(E)$ is connected.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:ivt}[Intermediate value theorem]\index{intermediate value theorem}
 \proofin{pf:continuous-images}
 If $E$ is connected, $f:E\to\R$ is continuous, and $c$ lies between

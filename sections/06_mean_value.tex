@@ -6,6 +6,7 @@
 If $a<b$, $h:[a,b]\to\R$ is continuous on $[a,b]$, differentiable on
 $(a,b)$, and $h(a)=h(b)$, then $h'(\xi)=0$ for some $\xi\in(a,b)$.
 \end{athm}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:cauchy-mvt}[Cauchy mean value theorem]\index{mean value theorem!Cauchy}
 \proofin{pf:mean-value}
 If $a<b$ and $f,g:[a,b]\to\R$ are continuous on $[a,b]$ and
@@ -14,6 +15,7 @@ differentiable on $(a,b)$, then some $\xi\in(a,b)$ satisfies
  (f(b)-f(a))g'(\xi)=(g(b)-g(a))f'(\xi).
 \]
 \end{athm}
+\end{tcolorbox}
 This identity requires no division.
 If $g'$ is nonzero everywhere on $(a,b)$, Rolle's theorem implies
 $g(a)\neq g(b)$, and it is then valid to write
@@ -33,10 +35,12 @@ then $f-g$ is constant.
 \end{athm}
 If the functions extend continuously to finite endpoints, the constant
 difference extends to those endpoints as well.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:lipschitz}[Lipschitz continuity]\index{Lipschitz continuity}
 A function $f:I\to\R$ is Lipschitz if there is $M\geq0$ such that
 $|f(s)-f(t)|\leq M|s-t|$ for all $s,t\in I$.
 \end{athm}
+\end{tcolorbox}
 \begin{athm}{cor}{cor:bounded-derivative}[Bounded derivative implies Lipschitz continuity]
 \proofin{pf:mean-value}
 If $f$ is differentiable on an open interval $I$ and $|f'|\leq M$
