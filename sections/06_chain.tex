@@ -1,5 +1,4 @@
 \section{Chain rule and local extrema}\label{sec:chain}
-\lecturesource{Lecture 13, pp.~3--4}
 \subsection{Composition and zero inner increments}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:chain-rule}[Chain rule]\index{chain rule}
@@ -13,18 +12,21 @@ Let $y=f(x)$, let $A=f'(x)$, let $B=g'(y)$, and let $\varepsilon>0$.
 {that for all $t$ sufficiently close to $x$ it holds that
 \begin{equation}\llabel{eq:inner}
  |f(t)-y-A(t-x)|\leq \frac{\varepsilon}{2(1+|B|)}|t-x|,
- \qquad |f(t)-y|\leq (1+|A|)|t-x|.
+\end{equation}
+and
+\begin{equation}\llabel{eq:inner-size}
+ |f(t)-y|\leq (1+|A|)|t-x|.
 \end{equation}}
-\argument{\cref{lem:linear-approximation} for $g$ at accuracy $\varepsilon/[2(1+|A|)]$;\lref{eq:inner}}
+\argument{\cref{lem:linear-approximation} for $g$ at accuracy $\varepsilon/[2(1+|A|)]$;\lref{eq:inner,eq:inner-size}}
 {that for all $t$ sufficiently close to $x$ it holds that
 \begin{equation}
-\begin{aligned}
+\begin{split}
  |g(f(t))-g(y)-BA(t-x)|
  &\leq |g(f(t))-g(y)-B(f(t)-y)|+|B||f(t)-y-A(t-x)|\\
  &\leq \frac{\varepsilon}{2}|t-x|+
        \frac{|B|\varepsilon}{2(1+|B|)}|t-x|
  \leq\varepsilon|t-x|.
-\end{aligned}
+\end{split}
 \end{equation}}
 \argument{\cref{lem:linear-approximation}}{that $(g\circ f)'(x)=BA$.}
 \end{aproof}

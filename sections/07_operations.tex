@@ -1,10 +1,9 @@
 \section{Algebra and bounds for the integral}\label{sec:stieltjes-operations}
-\lecturesource{Lecture 17, pp.~1--4}
 
 \subsection{Linearity in the integrand}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-linearity}[Linearity in the integrand]\index{Riemann--Stieltjes integral!linearity}
-Assume \cref{set:stieltjes}, let $f,g\in\mathcal R_\alpha[a,b]$, and let $r,s\in\R$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f,g\in\mathcal R_\alpha[a,b]$, and let $r,s\in\R$.
 Then $rf+sg\in\mathcal R_\alpha[a,b]$ and
 \begin{equation}
  \int_a^b(rf+sg)\,d\alpha=r\int_a^b f\,d\alpha+s\int_a^b g\,d\alpha.
@@ -20,7 +19,7 @@ Then $rf+sg\in\mathcal R_\alpha[a,b]$ and
 
 \subsection{Order, constant bounds, and absolute values}
 \begin{athm}{prop}{prop:stieltjes-order}[Order and constant bounds]
-Assume \cref{set:stieltjes}, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that $m\leq f(t)\leq g(t)\leq M$ for all $t\in[a,b]$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that $m\leq f(t)\leq g(t)\leq M$ for all $t\in[a,b]$.
 Then it holds that
 \begin{equation}
  m(\alpha(b)-\alpha(a))\leq \int_a^b f\,d\alpha
@@ -36,7 +35,7 @@ Then it holds that
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-products}[Products and absolute values]\index{Riemann--Stieltjes integral!products}
-Assume \cref{set:stieltjes} and let $f,g\in\mathcal R_\alpha[a,b]$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, and let $f,g\in\mathcal R_\alpha[a,b]$.
 Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\alpha\right|\leq\int_a^b |f|\,d\alpha$.
 \end{athm}
 \end{tcolorbox}
@@ -52,7 +51,7 @@ Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\
 \subsection{Restriction and additivity over adjacent intervals}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-interval-additivity}[Additivity over adjacent intervals]\index{Riemann--Stieltjes integral!additivity over intervals}
-Assume \cref{set:stieltjes}, let $c\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $c\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
 Then $f\in\mathcal R_\alpha[a,b]$ if and only if $f|_{[a,c]}\in\mathcal R_{\alpha|_{[a,c]}}[a,c]$ and $f|_{[c,b]}\in\mathcal R_{\alpha|_{[c,b]}}[c,b]$, and in that case it holds that
 \begin{equation}
  \int_a^b f\,d\alpha=\int_a^c f\,d\alpha+\int_c^b f\,d\alpha.
@@ -71,7 +70,7 @@ Then $f\in\mathcal R_\alpha[a,b]$ if and only if $f|_{[a,c]}\in\mathcal R_{\alph
 \subsection{Nonnegative linear combinations of integrators}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-integrator-linearity}[Linearity in nondecreasing integrators]\index{Riemann--Stieltjes integral!linearity in the integrator}
-Assume \cref{set:stieltjes}, let $\beta\colon[a,b]\to\R$ be nondecreasing, let $f\in\mathcal R_\alpha[a,b]\cap\mathcal R_\beta[a,b]$, and let $r,s\in[0,\infty)$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\beta\colon[a,b]\to\R$ be nondecreasing, let $f\in\mathcal R_\alpha[a,b]\cap\mathcal R_\beta[a,b]$, and let $r,s\in[0,\infty)$.
 Then $f\in\mathcal R_{r\alpha+s\beta}[a,b]$ and
 \begin{equation}
  \int_a^b f\,d(r\alpha+s\beta)=r\int_a^b f\,d\alpha+s\int_a^b f\,d\beta.

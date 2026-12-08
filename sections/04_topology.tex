@@ -1,5 +1,4 @@
 \section{Metrics, neighbourhoods, and points of a set}\label{sec:metric-topology}
-\lecturesource{Lecture 7, pp.~5--8, including Think 1--2; Lecture 8, pp.~1, 4--5}
 \subsection{Metrics and open balls}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric}[Metric space]\index{metric space}\index{open ball}
@@ -12,7 +11,10 @@ Then we call $d$ a metric and $(X,d)$ a metric space if for all $x,y,z\in X$ it 
 Let $m\in\N$, let $\langle u,v\rangle=\sum_{i=1}^{m}u_iv_i$ for all $u,v\in\R^m$, and let $\|u\|_2=\langle u,u\rangle^{1/2}$ for all $u\in\R^m$.
 Then $(u,v)\mapsto\|u-v\|_2$ is a metric on $\R^m$ and for all $u,v\in\R^m$ it holds that
 \begin{equation}
- |\langle u,v\rangle|\leq\|u\|_2\|v\|_2,\qquad
+ |\langle u,v\rangle|\leq\|u\|_2\|v\|_2,
+\end{equation}
+and
+\begin{equation}
  \|u+v\|_2\leq\|u\|_2+\|v\|_2.
 \end{equation}
 \end{athm}

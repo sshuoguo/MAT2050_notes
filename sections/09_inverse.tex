@@ -1,5 +1,4 @@
 \section{Contractions and local inversion}\label{sec:local-inversion}
-\lecturesource{Lecture 25, pp.~1--3}
 
 \subsection{Contraction mappings on complete metric spaces}
 \begin{athm}{prop}{prop:euclidean-completeness}[Completeness of closed Euclidean subsets]\index{completeness!Euclidean space}
@@ -74,13 +73,14 @@ Let $U=B_r(a)\cap F^{-1}(V)$.
 {that $U$ is open, contains $a$, and $F|_U$ is a bijection onto $V$ with inverse $G$.}
 \argument{the fixed-point identities for $G(y)$ and $G(y')$;the $1/2$-Lipschitz bound for $T_{y'}$}
 {that for all $y,y'\in V$ it holds that
+\begin{equation}
+ \|G(y')-G(y)\|_2
+ \leq \tfrac12\|G(y')-G(y)\|_2+\|A^{-1}(y'-y)\|_2,
+\end{equation}
+and
 \begin{equation}\llabel{eq:inverse-lipschitz}
-\begin{aligned}
  \|G(y')-G(y)\|_2
- &\leq \tfrac12\|G(y')-G(y)\|_2+\|A^{-1}(y'-y)\|_2,\\
- \|G(y')-G(y)\|_2
- &\leq 2\|A^{-1}\|_{\mathrm{op}}\|y'-y\|_2.
-\end{aligned}
+ \leq 2\|A^{-1}\|_{\mathrm{op}}\|y'-y\|_2.
 \end{equation}}
 
 \medskip

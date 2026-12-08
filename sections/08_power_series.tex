@@ -1,8 +1,7 @@
 \section{Differentiation and integration of power series}\label{sec:power-series-calculus}
-\lecturesource{Lecture 21, pp.~4--5 and Lecture 22, pp.~1--2}
 
 \subsection{The radius is preserved by differentiation}
-The radius in \cref{thm:radius} is also $\sup\{t\in[0,\infty)\colon\sum_{k=0}^\infty|c_k|t^k<\infty\}$.
+Let $(c_k)_{k\geq0}$ be a real sequence and let $R\in[0,\infty]$ be the radius of convergence of $\sum_{k=0}^{\infty}c_kx^k$. Then $R=\sup\{t\in[0,\infty)\colon\sum_{k=0}^\infty|c_k|t^k<\infty\}$.
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:power-series-calculus}[Termwise calculus inside the radius]\index{power series!differentiation and integration}
@@ -33,12 +32,15 @@ For $u>0$ we write $\log u=\int_1^u (1/t)\,dt$.
 Let $x\in(-1,1)$ and let $N\in\N$.
 Then it holds that
 \begin{equation}
-\begin{aligned}
- \frac{1}{(1-x)^2}&=\sum_{k=1}^\infty kx^{k-1},
- &-\log(1-x)&=\sum_{k=1}^\infty\frac{x^k}{k},\\
- 0&<\log 2-\sum_{k=1}^N\frac{1}{k2^k}
+ \frac{1}{(1-x)^2}=\sum_{k=1}^\infty kx^{k-1},
+\end{equation}
+\begin{equation}
+ -\log(1-x)=\sum_{k=1}^\infty\frac{x^k}{k},
+\end{equation}
+and
+\begin{equation}
+ 0<\log 2-\sum_{k=1}^N\frac{1}{k2^k}
  \leq\frac{2^{-N}}{N+1}.
-\end{aligned}
 \end{equation}
 \end{athm}
 \begin{aproof}

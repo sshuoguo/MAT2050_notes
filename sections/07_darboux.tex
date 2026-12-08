@@ -1,9 +1,4 @@
 \section{Darboux sums and Riemann--Stieltjes integrability}\label{sec:stieltjes-criteria}
-\lecturesource{Lecture 15, pp.~4--6 and Lecture 16, pp.~1--6}
-
-\begin{athm}{setting}{set:stieltjes}[Interval and integrator]
-Let $a,b\in\R$ with $a<b$ and let $\alpha\colon[a,b]\to\R$ be nondecreasing.
-\end{athm}
 
 \subsection{Partitions, mesh, and weighted upper and lower sums}
 \begin{tcolorbox}[resultbox]
@@ -15,14 +10,17 @@ Then we call $P=\{t_0,\ldots,t_n\}$ a partition of $[a,b]$ and denote its mesh b
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:darboux-sums}[Lower sum, upper sum, and gap]\index{Darboux sums}
-Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$, and let $\Delta_i\alpha=\alpha(t_i)-\alpha(t_{i-1})$ for all $i\in\{1,\ldots,n\}$.
-Then we denote the lower sum, upper sum, and gap by
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, let $n\in\N$, let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$ with $a=t_0<\cdots<t_n=b$, and let $\Delta_i\alpha=\alpha(t_i)-\alpha(t_{i-1})$ for all $i\in\{1,\ldots,n\}$.
+Then we define the lower sum $L(P,f,\alpha)$, the upper sum $U(P,f,\alpha)$, and the gap $D(P,f,\alpha)$ by requiring that
 \begin{equation}
-\begin{aligned}
- L(P,f,\alpha)&=\sum_{i=1}^n\left(\inf_{t\in[t_{i-1},t_i]}f(t)\right)\Delta_i\alpha,\\
- U(P,f,\alpha)&=\sum_{i=1}^n\left(\sup_{t\in[t_{i-1},t_i]}f(t)\right)\Delta_i\alpha,\\
- D(P,f,\alpha)&=U(P,f,\alpha)-L(P,f,\alpha).
-\end{aligned}
+ L(P,f,\alpha)=\sum_{i=1}^n\left(\inf_{t\in[t_{i-1},t_i]}f(t)\right)\Delta_i\alpha,
+\end{equation}
+\begin{equation}
+ U(P,f,\alpha)=\sum_{i=1}^n\left(\sup_{t\in[t_{i-1},t_i]}f(t)\right)\Delta_i\alpha,
+\end{equation}
+and
+\begin{equation}
+ D(P,f,\alpha)=U(P,f,\alpha)-L(P,f,\alpha).
 \end{equation}
 \end{athm}
 \end{tcolorbox}
@@ -30,13 +28,13 @@ Then we denote the lower sum, upper sum, and gap by
 \subsection{Lower and upper integrals}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:stieltjes-integrability}[Riemann--Stieltjes and Riemann integrability]\index{Riemann--Stieltjes integral}\index{Riemann integral}
-Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be bounded.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, and let $f\colon[a,b]\to\R$ be bounded.
 Then we denote the supremum of all lower sums and the infimum of all upper sums by $\underline I_\alpha(f)$ and $\overline I_\alpha(f)$, respectively, write $f\in\mathcal R_\alpha[a,b]$ if they agree and denote the common value by $\int_a^b f\,d\alpha$, and for $\alpha=\mathrm{id}_{[a,b]}$ write $\mathcal R[a,b]$ and $\int_a^b f(t)\,dt$.
 \end{athm}
 \end{tcolorbox}
 
 \begin{athm}{example}{ex:constant-dirichlet-integrals}[Constants and the Dirichlet function]
-Assume \cref{set:stieltjes}, let $c\in\R$, and let $f\colon[a,b]\to\R$ be the indicator function of $[a,b]\cap\Q$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $c\in\R$, and let $f\colon[a,b]\to\R$ be the indicator function of $[a,b]\cap\Q$.
 Then the constant function $c$ is integrable with $\int_a^b c\,d\alpha=c(\alpha(b)-\alpha(a))$, and $\underline I_\alpha(f)=0$ and $\overline I_\alpha(f)=\alpha(b)-\alpha(a)$.
 \end{athm}
 \begin{aproof}
@@ -53,7 +51,7 @@ Then we call $Q$ a refinement of $P$ if $P\subseteq Q$.
 \end{athm}
 
 \begin{athm}{lemma}{lem:refinement-inequality}[Monotonicity under refinement]
-Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, let $P$ be a partition of $[a,b]$, and let $Q$ be a refinement of $P$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, let $P$ be a partition of $[a,b]$, and let $Q$ be a refinement of $P$.
 Then it holds that
 \begin{equation}
  L(P,f,\alpha)\leq L(Q,f,\alpha)\leq U(Q,f,\alpha)\leq U(P,f,\alpha).
@@ -70,7 +68,7 @@ Let $u<s<v$ with $[u,v]$ a partition subinterval and consider inserting $s$.
 \end{aproof}
 
 \begin{athm}{prop}{prop:darboux-bounds}[Comparison across arbitrary partitions]
-Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be bounded.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, and let $f\colon[a,b]\to\R$ be bounded.
 Then for all partitions $P,Q$ of $[a,b]$ it holds that
 \begin{equation}
  L(P,f,\alpha)\leq\underline I_\alpha(f)\leq\overline I_\alpha(f)\leq U(Q,f,\alpha).
@@ -86,7 +84,7 @@ Then for all partitions $P,Q$ of $[a,b]$ it holds that
 \subsection{The Darboux criterion}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:darboux-criterion}[Darboux criterion]\index{Darboux criterion}
-Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be bounded.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, and let $f\colon[a,b]\to\R$ be bounded.
 Then $f\in\mathcal R_\alpha[a,b]$ if and only if for all $\varepsilon>0$ there is a partition $P$ of $[a,b]$ such that $D(P,f,\alpha)<\varepsilon$.
 \end{athm}
 \end{tcolorbox}
@@ -101,15 +99,15 @@ Assume first that $I=\underline I_\alpha(f)=\overline I_\alpha(f)$ and let $\var
 
 \subsection{Tagged sums and a common sequence of partitions}
 \begin{athm}{definition}{def:tagged-sum}[Tagged sum]\index{tagged sum}
-Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, let $P=\{t_0,\ldots,t_n\}$ be a partition, and let $\xi_i\in[t_{i-1},t_i]$ for all $i\in\{1,\ldots,n\}$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, let $n\in\N$, let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$ with $a=t_0<\cdots<t_n=b$, and let $\xi_i\in[t_{i-1},t_i]$ for all $i\in\{1,\ldots,n\}$.
 Then we call $\xi=(\xi_1,\ldots,\xi_n)$ a choice of tags and denote the tagged sum by
 \begin{equation}
- S(P,f,\alpha;\xi)=\sum_{i=1}^n f(\xi_i)\Delta_i\alpha.
+ S(P,f,\alpha;\xi)=\sum_{i=1}^n f(\xi_i)\bigl(\alpha(t_i)-\alpha(t_{i-1})\bigr).
 \end{equation}
 \end{athm}
 
 \begin{athm}{prop}{prop:tagged-approximation}[Uniform approximation over refinements and tags]
-Assume \cref{set:stieltjes} and let $f\in\mathcal R_\alpha[a,b]$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, and let $f\in\mathcal R_\alpha[a,b]$.
 Then for all $\varepsilon>0$ there exists a partition $P$ such that for every refinement $Q$ of $P$ and every choice of tags $\xi$ on $Q$ it holds that
 \begin{equation}
  \left|S(Q,f,\alpha;\xi)-\int_a^b f\,d\alpha\right|<\varepsilon.
@@ -122,7 +120,7 @@ Let $\varepsilon>0$ and let $P$ have Darboux gap less than $\varepsilon$.
 \end{aproof}
 
 \begin{athm}{cor}{cor:tagged-criterion}[Integrability via all tags on one partition sequence]
-Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, and let $J\in\R$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, and let $J\in\R$.
 Then $f\in\mathcal R_\alpha[a,b]$ with $\int_a^b f\,d\alpha=J$ if and only if there exists a sequence $(P_n)_{n\in\N}$ of partitions of $[a,b]$ such that for every sequence of choices of tags $(\xi^{(n)})_{n\in\N}$ with $\xi^{(n)}$ on $P_n$ for each $n$ it holds that $S(P_n,f,\alpha;\xi^{(n)})\to J$.
 \end{athm}
 \begin{aproof}
@@ -135,13 +133,13 @@ Conversely, let $(P_n)$ satisfy the convergence property and let $A=\alpha(b)-\a
 {that $\underline I_\alpha(f)=\overline I_\alpha(f)=J$.}
 \end{aproof}
 
-When $\alpha(b)>\alpha(a)$, the Dirichlet function in \cref{ex:constant-dirichlet-integrals} has tagged sums identically $0$ for irrational tags and identically $\alpha(b)-\alpha(a)$ for rational tags.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing with $\alpha(b)>\alpha(a)$, and let $f=\mathbf{1}_{[a,b]\cap\Q}$ on $[a,b]$. Then on every partition of $[a,b]$ the tagged sum of $f$ is $0$ if all tags are irrational and $\alpha(b)-\alpha(a)$ if all tags are rational.
 
 \subsection{Continuous functions and continuous compositions}
 \subsubsection{Uniform continuity and the mesh}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:continuous-integrable}[Integrability of continuous functions]
-Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be continuous.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, and let $f\colon[a,b]\to\R$ be continuous.
 Then $f\in\mathcal R_\alpha[a,b]$.
 \end{athm}
 \end{tcolorbox}
@@ -156,7 +154,7 @@ Let $\varepsilon>0$ and let $A=\alpha(b)-\alpha(a)$.
 \subsubsection{Oscillation estimates for compositions}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-composition}[Continuous composition]
-Assume \cref{set:stieltjes}, let $f\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$ with $m\leq M$, assume that $f(t)\in[m,M]$ for all $t\in[a,b]$, and let $\varphi\colon[m,M]\to\R$ be continuous.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$ with $m\leq M$, assume that $f(t)\in[m,M]$ for all $t\in[a,b]$, and let $\varphi\colon[m,M]\to\R$ be continuous.
 Then $\varphi\circ f\in\mathcal R_\alpha[a,b]$.
 \end{athm}
 \end{tcolorbox}

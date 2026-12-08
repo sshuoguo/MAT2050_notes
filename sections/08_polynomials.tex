@@ -1,5 +1,4 @@
 \section{Uniform approximation by polynomials}\label{sec:weierstrass-approximation}
-\lecturesource{Lecture 22, pp.~4--5 and Lecture 23, pp.~2--3}
 
 \subsection{Normalized polynomial kernels and concentration}
 \begin{athm}{lemma}{lem:polynomial-kernel}[Concentration of normalized powers]
@@ -32,10 +31,10 @@ Then there exists a sequence $(P_n)_{n\in\N}$ of real polynomials such that $\|P
 \begin{aproof}
 \argument{the affine map $u\mapsto a+(b-a)u$;preservation of polynomials under affine substitution}
 {that it suffices to prove the assertion for $[0,1]$.}
-Let $\ell(x)=(1-x)f(0)+xf(1)$ for $x\in[0,1]$, and let $g\colon\R\to\R$ equal $f-\ell$ on $[0,1]$ and zero elsewhere.
+Let $\ell(x)=(1-x)f(0)+xf(1)$ for all $x\in\R$ and let $g\colon\R\to\R$ equal $f-\ell$ on $[0,1]$ and zero elsewhere.
 \argument{$g(0)=g(1)=0$;\cref{thm:heine-cantor} for $g$ on $[-1,2]$}
 {that $g$ is continuous on $\R$ and uniformly continuous on $[-1,2]$.}
-Let $Q_n$ be the polynomial in \cref{lem:polynomial-kernel}, interpreted on $\R$ by its polynomial formula, and set $P_n(x)=\ell(x)+\int_0^1 g(u)Q_n(u-x)\,du$.
+For every $n\in\N$ let $c_n=(\int_{-1}^1(1-t^2)^n\,dt)^{-1}$, let $Q_n(t)=c_n(1-t^2)^n$ for all $t\in\R$, and let $P_n(x)=\ell(x)+\int_0^1 g(u)Q_n(u-x)\,du$ for all $x\in\R$.
 \argument{the polynomial expansion of $Q_n(u-x)$ in $x$;linearity of integration}
 {that $P_n$ is a polynomial of degree at most $2n$.}
 \argument{the substitution $u=x+t$;the support of $g$ in $[0,1]$;the unit integral of $Q_n$}

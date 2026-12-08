@@ -1,5 +1,4 @@
 \section{Pointwise and uniform convergence}\label{sec:uniform-convergence}
-\lecturesource{Lecture 19, pp.~4--6 and Lecture 20, pp.~1--2, 4}
 
 \subsection{Quantifier order and the supremum of the error}
 \subsubsection{Pointwise and uniform definitions}
@@ -70,7 +69,7 @@ Let $\varepsilon>0$ and fix $n$ such that $\|f-f_n\|_{\infty,E}<\varepsilon/3$ a
 {that $|f(x)-A|\leq |f(x)-f_n(x)|+|f_n(x)-A_n|+|A_n-A|<\varepsilon$ for all $x\in E$ sufficiently close to $p$ with $x\neq p$.}
 \end{aproof}
 
-For the sequence in \cref{ex:exp-moving-point}, $\lim_n\lim_{x\downarrow0}e^{-nx}=1$ and $\lim_{x\downarrow0}\lim_n e^{-nx}=0$.
+Let $f_n(x)=e^{-nx}$ for all $n\in\N$ and $x\in(0,\infty)$. Then $\lim_{n\to\infty}\lim_{x\downarrow0}f_n(x)=1$ and $\lim_{x\downarrow0}\lim_{n\to\infty}f_n(x)=0$.
 
 \subsubsection{Uniform limits of continuous functions}
 \begin{athm}{cor}{cor:uniform-continuity-limit}[Continuity of a uniform limit]

@@ -1,10 +1,9 @@
 \section{Integrating and differentiating uniform limits}\label{sec:uniform-calculus}
-\lecturesource{Lecture 21, pp.~1--4}
 
 \subsection{Uniform limits under a Riemann--Stieltjes integral}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:uniform-integral}[Uniform convergence and integration]\index{convergence!under the integral sign}
-Assume \cref{set:stieltjes}, let $(f_n)_{n\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, let $f\colon[a,b]\to\R$, and assume that $f_n\rightrightarrows f$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $(f_n)_{n\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, let $f\colon[a,b]\to\R$, and assume that $f_n\rightrightarrows f$.
 Then $f\in\mathcal R_\alpha[a,b]$ and for all $n\in\N$ it holds that
 \begin{equation}
  \left|\int_a^b f_n\,d\alpha-\int_a^b f\,d\alpha\right|
@@ -25,7 +24,7 @@ Let $A=\alpha(b)-\alpha(a)$ and let $e_n=\|f_n-f\|_{\infty,[a,b]}$ for all $n\in
 \end{aproof}
 
 \begin{athm}{cor}{cor:integrate-series}[Termwise integration of a uniformly convergent series]
-Assume \cref{set:stieltjes}, let $(u_k)_{k\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, and assume that $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to $S$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $(u_k)_{k\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, let $S\colon[a,b]\to\R$, and assume that $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to $S$.
 Then $S\in\mathcal R_\alpha[a,b]$ and $\int_a^b S\,d\alpha=\sum_{k=1}^\infty\int_a^b u_k\,d\alpha$.
 \end{athm}
 \begin{aproof}

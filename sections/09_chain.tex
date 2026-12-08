@@ -1,5 +1,4 @@
 \section{The multivariable chain rule and the mean value inequality}\label{sec:multivariate-rules}
-\lecturesource{Lecture 23, p.~5 and Lecture 24, pp.~3--5}
 
 \subsection{Composition of derivatives and pullback of a gradient}
 \begin{tcolorbox}[resultbox]
@@ -34,7 +33,10 @@ Then for all $(r,\theta)\in(0,\infty)\times\R$ it holds that
 \begin{equation}
  DF(r,\theta)=
  \begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},
- \qquad D(G\circ F)(r,\theta)=\begin{pmatrix}2r&0\end{pmatrix}.
+\end{equation}
+and
+\begin{equation}
+ D(G\circ F)(r,\theta)=\begin{pmatrix}2r&0\end{pmatrix}.
 \end{equation}
 \end{athm}
 \begin{aproof}
@@ -61,9 +63,12 @@ Let $H(x)=(f(x),g(x))$ and let $p(s,t)=st$ for $(s,t)\in\R^2$.
 \subsubsection{Divergence of a scalar multiple}
 \begin{athm}{definition}{def:divergence}[Divergence and Laplacian]\index{divergence!vector fields}\index{Laplacian}
 Let $n\in\N$, let $U\subseteq\R^n$ be open, let $X\colon U\to\R^n$ be differentiable, and let $g\colon U\to\R$ be twice continuously differentiable.
-Then we denote the divergence and Laplacian by
+Then we define the divergence of $X$ and the Laplacian of $g$ by requiring that
 \begin{equation}
- \operatorname{div}X=\sum_{j=1}^n\partial_jX_j,\qquad
+ \operatorname{div}X=\sum_{j=1}^n\partial_jX_j,
+\end{equation}
+and
+\begin{equation}
  \Delta g=\operatorname{div}(\nabla g)=\sum_{j=1}^n\partial_j^2g.
 \end{equation}
 \end{athm}
@@ -84,7 +89,9 @@ Let $n\in\N$, let $U\subseteq\R^n$ be open, and let $f,g\colon U\to\R$ be twice 
 Then it holds on $U$ that
 \begin{equation}
  \operatorname{div}(f\nabla g)=\nabla f\cdot\nabla g+f\Delta g,
- \qquad
+\end{equation}
+and
+\begin{equation}
  \Delta(fg)=g\Delta f+2\nabla f\cdot\nabla g+f\Delta g.
 \end{equation}
 \end{athm}
