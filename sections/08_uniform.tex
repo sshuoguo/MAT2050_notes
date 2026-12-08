@@ -1,0 +1,107 @@
+\section{Pointwise and uniform convergence}\label{sec:uniform-convergence}
+\lecturesource{Lecture 19, pp.~4--6 and Lecture 20, pp.~1--2, 4}
+
+\subsection{Quantifier order and the supremum of the error}
+\subsubsection{Pointwise and uniform definitions}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:function-convergence}[Pointwise and uniform convergence]\index{convergence!pointwise}\index{convergence!uniform}
+Let $E$ be a nonempty set, let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$, and let $f\colon E\to\R$.
+Then we say that $f_n$ converges pointwise to $f$ if for all $x\in E$ and $\varepsilon>0$ there exists $N\in\N$ such that $|f_n(x)-f(x)|<\varepsilon$ for all $n\geq N$, and write $f_n\rightrightarrows f$ if for all $\varepsilon>0$ there exists $N\in\N$ such that $|f_n(x)-f(x)|<\varepsilon$ for all $n\geq N$ and $x\in E$.
+\end{athm}
+\end{tcolorbox}
+
+\subsubsection{The supremum criterion and a moving evaluation point}
+\begin{athm}{prop}{prop:sup-error}[Supremum criterion]\index{supremum norm}
+Let $E$ be a nonempty set, let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$, let $f\colon E\to\R$, and let $\|h\|_{\infty,E}=\sup_{x\in E}|h(x)|$ for functions $h\colon E\to\R$, with values in $[0,\infty]$.
+Then $f_n\rightrightarrows f$ if and only if $\|f_n-f\|_{\infty,E}\to0$, and uniform convergence fails if and only if there are $\varepsilon_0>0$, a strictly increasing sequence $(n_j)_{j\in\N}$ in $\N$, and $(x_j)_{j\in\N}$ in $E$ such that $|f_{n_j}(x_j)-f(x_j)|\geq\varepsilon_0$ for all $j\in\N$.
+\end{athm}
+\begin{aproof}
+\argument{the uniform estimate at accuracy $\varepsilon/2$;taking the supremum over $E$}
+{that uniform convergence implies $\|f_n-f\|_{\infty,E}\leq\varepsilon/2$ for all sufficiently large $n$.}
+\argument{the inequality $|f_n(x)-f(x)|\leq\|f_n-f\|_{\infty,E}$}
+{that convergence of the supremum to zero implies uniform convergence.}
+\argument{negation of the uniform estimate;successive choices $n_j>n_{j-1}$}
+{that failure is equivalent to the claimed fixed error along a sequence of evaluation points.}
+\end{aproof}
+
+\begin{athm}{example}{ex:exp-moving-point}[Exponential decay and a moving evaluation point]
+Let $f_n(x)=e^{-nx}$ for all $n\in\N$ and $x\in[0,\infty)$, and let $f=\mathbf{1}_{\{0\}}$ on $[0,\infty)$.
+Then $f_n$ converges pointwise to $f$, the convergence is nonuniform on $[0,\infty)$ and on $(0,\infty)$, and for all $\delta>0$ it is uniform on $[\delta,\infty)$.
+\end{athm}
+\begin{aproof}
+\argument{the identities $f_n(0)=1$ and $f_n(x)=(e^{-x})^n$ for $x>0$ with $0<e^{-x}<1$}[plural]
+{that the pointwise limit is $f$.}
+\argument{the value $f_n(1/n)=e^{-1}$;\cref{prop:sup-error}}
+{that neither of the domains reaching arbitrarily close to zero has uniform convergence.}
+\argument{the bound $e^{-nx}\leq e^{-n\delta}$ for all $x\geq\delta>0$}
+{that convergence on $[\delta,\infty)$ is uniform.}
+\end{aproof}
+
+\subsection{Uniform Cauchy criterion}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:uniform-cauchy}[Uniform Cauchy criterion]\index{Cauchy criterion!uniform convergence}
+Let $E$ be a nonempty set and let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$.
+Then there exists $f\colon E\to\R$ with $f_n\rightrightarrows f$ if and only if for all $\varepsilon>0$ there exists $N\in\N$ such that for all $m,n\geq N$ and $x\in E$ it holds that $|f_m(x)-f_n(x)|<\varepsilon$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{the triangle inequality and the uniform bounds for $f_m-f$ and $f_n-f$}[plural]
+{that uniform convergence implies the stated Cauchy condition.}
+Assume conversely that the Cauchy condition holds.
+\argument{\cref{thm:cauchy} at each $x\in E$}{that $f(x)=\lim_{m\to\infty}f_m(x)$ exists in $\R$.}
+\argument{a common Cauchy threshold $N$ at accuracy $\varepsilon/2$;passage to the limit in $m$}
+{that for every $n\geq N$ and every $x\in E$ it holds that $|f_n(x)-f(x)|\leq\varepsilon/2<\varepsilon$.}
+\end{aproof}
+
+\subsection{Interchanging limits and preserving continuity}
+\subsubsection{The limit at an accumulation point}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:uniform-exchange}[Interchange with a limit at a point]\index{interchange of limits}
+Let $(X,d)$ be a metric space, let $E\subseteq X$, let $p\in E'$, let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$, let $f\colon E\to\R$, assume that $f_n\rightrightarrows f$, and assume that for all $n\in\N$ there exists $A_n=\lim_{x\to p,\,x\in E}f_n(x)\in\R$.
+Then there exists $A\in\R$ such that $A_n\to A$ and $\lim_{x\to p,\,x\in E}f(x)=A$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{the bound $|f_n(x)-f_m(x)|\leq\|f_n-f_m\|_{\infty,E}$ for all $x\in E$;the limits at $p$}
+{that $|A_n-A_m|\leq\|f_n-f_m\|_{\infty,E}$ whenever the right-hand side is finite.}
+\argument{\cref{thm:uniform-cauchy,thm:cauchy}}[plural]{that $(A_n)$ is Cauchy and converges to some $A\in\R$.}
+Let $\varepsilon>0$ and fix $n$ such that $\|f-f_n\|_{\infty,E}<\varepsilon/3$ and $|A_n-A|<\varepsilon/3$.
+\argument{the limit of the chosen $f_n$ at $p$;the triangle inequality}
+{that $|f(x)-A|\leq |f(x)-f_n(x)|+|f_n(x)-A_n|+|A_n-A|<\varepsilon$ for all $x\in E$ sufficiently close to $p$ with $x\neq p$.}
+\end{aproof}
+
+For the sequence in \cref{ex:exp-moving-point}, $\lim_n\lim_{x\downarrow0}e^{-nx}=1$ and $\lim_{x\downarrow0}\lim_n e^{-nx}=0$.
+
+\subsubsection{Uniform limits of continuous functions}
+\begin{athm}{cor}{cor:uniform-continuity-limit}[Continuity of a uniform limit]
+Let $(X,d)$ be a metric space, let $E\subseteq X$, let $p\in E$, let $f\colon E\to\R$, and let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$ continuous at $p$ with $f_n\rightrightarrows f$.
+Then $f$ is continuous at $p$.
+\end{athm}
+\begin{aproof}
+Let $\varepsilon>0$ and let $n$ satisfy $\|f_n-f\|_{\infty,E}<\varepsilon/3$.
+\argument{continuity of this $f_n$ at $p$;the two uniform error bounds}
+{that $|f(x)-f(p)|\leq |f(x)-f_n(x)|+|f_n(x)-f_n(p)|+|f_n(p)-f(p)|<\varepsilon$ for $x$ sufficiently close to $p$.}
+\end{aproof}
+
+\begin{athm}{example}{ex:continuous-pointwise}[A continuous pointwise limit with nonuniform convergence]
+Let $g_n(x)=x^n(1-x^n)$ for all $n\in\N$ and $x\in[0,1]$.
+Then $g_n\to0$ pointwise on $[0,1]$ and $\|g_n\|_{\infty,[0,1]}=1/4$ for all $n\in\N$.
+\end{athm}
+\begin{aproof}
+\argument{$x^n\to0$ for $0\leq x<1$;$g_n(1)=0$}
+{that the pointwise limit is zero.}
+\argument{the equality $t(1-t)=1/4-(t-1/2)^2$ for $t=x^n$;the choice $x=2^{-1/n}$}
+{that the supremum is $1/4$ for every $n$.}
+\end{aproof}
+
+\subsubsection{Completeness of the space of continuous functions}
+\begin{athm}{cor}{cor:complete-continuous}[Completeness of \texorpdfstring{$C(K)$}{C(K)} under the supremum metric]
+Let $K$ be a nonempty compact metric space and let $C(K)$ be the set of continuous functions $K\to\R$.
+Then $d_\infty(f,g)=\|f-g\|_{\infty,K}$ for $f,g\in C(K)$ is a metric and $(C(K),d_\infty)$ is complete.
+\end{athm}
+\begin{aproof}
+\argument{\cref{cor:bounded-continuous};the pointwise triangle inequality}
+{that the supremum distances are finite and satisfy the metric axioms.}
+\argument{\cref{thm:uniform-cauchy,cor:uniform-continuity-limit}}[plural]
+{that every Cauchy sequence for this metric has a uniform limit which again belongs to $C(K)$.}
+\end{aproof}

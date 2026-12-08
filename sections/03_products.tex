@@ -1,71 +1,74 @@
 \section{Cauchy products and rearrangements}\label{sec:products}
 \lecturesource{Lecture 6, pp.~4--6, including Think 2}
-\subsection{The product rule}
+\subsection{Cauchy products and absolute convergence of one factor}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:cauchy-product}[Cauchy product]\index{Cauchy product}
-The Cauchy product of $\sum_{n=0}^\infty a_n$ and $\sum_{n=0}^\infty b_n$
-is $\sum_{n=0}^\infty c_n$, where $c_n=\sum_{j=0}^na_jb_{n-j}$.
+Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences.
+Then we call $\sum_{n=0}^\infty c_n$ their Cauchy product, with $c_n=\sum_{j=0}^n a_jb_{n-j}$ for all integers $n\geq0$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:cauchy-product}[Product rule]
-\proofin{pf:products}
-If $\sum a_n=A$ converges absolutely and $\sum b_n=B$ converges,
-then their Cauchy product converges to $AB$.
+Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, let $A,B\in\R$, assume that $\sum_{n=0}^\infty a_n=A$ converges absolutely, and assume that $\sum_{n=0}^\infty b_n=B$.
+Then their Cauchy product converges to $AB$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $A_n=\sum_{j=0}^n a_j$ and $B_n=\sum_{j=0}^n b_j$.
+\argument{regrouping the finite triangular sum}{that the $n$th partial sum $C_n$ of the Cauchy product satisfies
+\begin{equation}\llabel{eq:product-error}
+ C_n=A_nB+\sum_{j=0}^n a_j(B_{n-j}-B).
+\end{equation}}
+Let $M>0$ bound all $|B_n|$ and $|B|$, let $\varepsilon>0$, and let $J$ satisfy $2M\sum_{j>J}|a_j|<\varepsilon/2$.
+\argument{the choice of $J$;$B_{n-j}\to B$ for each of the finitely many $j\leq J$}
+{that for all sufficiently large $n$ the parts of the sum in \lref{eq:product-error} with $j>J$ and with $j\leq J$ each have absolute value below $\varepsilon/2$.}
+\argument{\lref{eq:product-error};the limit $A_n\to A$}{that $C_n\to AB$.}
+\end{aproof}
 \caution{In a growing sum, convergence of each fixed-index summand is
 insufficient. For example, $\sum_{j=1}^n(1/n)=1$, although every fixed
 summand tends to zero. A cutoff must be fixed before taking $n\to\infty$.}
-\subsection{Reordering terms}
+\subsection{Rearrangement of absolutely convergent series}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:rearrangement}[Rearrangement]\index{rearrangement}
-A rearrangement of $\sum_{n=1}^\infty a_n$ is
-$\sum_{n=1}^\infty a_{\varphi(n)}$, where $\varphi:\N\to\N$ is a bijection.
+Let $(a_n)_{n\in\N}$ be a real sequence and let $\varphi\colon\N\to\N$ be a bijection.
+Then we call $\sum_{n=1}^\infty a_{\varphi(n)}$ a rearrangement of $\sum_{n=1}^\infty a_n$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:rearrangement}[Invariance under rearrangement]
-\proofin{pf:products}
-Every rearrangement of an absolutely convergent real series converges
-to its original sum.
+Let $(a_n)_{n\in\N}$ be a real sequence, assume that $\sum_{n=1}^\infty a_n$ converges absolutely, and let $\varphi\colon\N\to\N$ be a bijection.
+Then $\sum_{n=1}^\infty a_{\varphi(n)}=\sum_{n=1}^\infty a_n$.
 \end{athm}
 \end{tcolorbox}
-\begin{remark}[Optional result in the source: Riemann rearrangement theorem]
-If a real series is conditionally convergent, for every prescribed $L\in\R$
-some rearrangement converges to $L$. Lecture 6 states this without proof
-and marks the proof optional; these notes retain that status.
-\end{remark}
-\proofs{pf:products}
-\prooflabel{thm:cauchy-product}\begin{aproof}
-Write $A_n=\sum_{j=0}^na_j\to A$ and $B_n=\sum_{j=0}^nb_j\to B$.
-Regrouping a finite triangular sum gives
-\[
- C_n:=\sum_{k=0}^nc_k
- =\sum_{j=0}^na_jB_{n-j}
- =A_nB+\gamma_n,\qquad
- \gamma_n=\sum_{j=0}^na_j(B_{n-j}-B).
-\]
-Choose $M>0$ bounding all $|B_n|$ and $|B|$.
-Given $\varepsilon>0$, choose a fixed $J$ so that
-$2M\sum_{j>J}|a_j|<\varepsilon/2$.
-For $n>J$, the part of $\gamma_n$ with $j>J$ has absolute value below
-$\varepsilon/2$. The remaining finite sum tends to zero as $n\to\infty$,
-so it is eventually below $\varepsilon/2$ as well.
-Thus $\gamma_n\to0$ and $C_n\to AB$.
+\begin{aproof}
+Let $\varepsilon>0$ and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon/2$.
+Let $M$ be the largest of the indices $\varphi^{-1}(1),\ldots,\varphi^{-1}(N)$.
+\argument{bijectivity of $\varphi$;the choice of $M$}
+{that for all $n\geq M$ the first $n$ rearranged terms contain each of $a_1,\ldots,a_N$ at its original index and a finite subset of tail terms.}
+\argument{\cref{thm:triangle};the tail bound}{that for all $n\geq M$ it holds that
+\begin{equation}
+ \left|\sum_{j=1}^n a_{\varphi(j)}-\sum_{k=1}^\infty a_k\right|
+ \leq 2\sum_{k>N}|a_k|<\varepsilon.
+\end{equation}}
 \end{aproof}
-\prooflabel{thm:rearrangement}\begin{aproof}
-Let $A=\sum a_n$ and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon/2$.
-Set
-\[
- M=\max\{\varphi^{-1}(1),\ldots,\varphi^{-1}(N)\}.
-\]
-For $n\geq M$, the rearranged partial sum contains $a_1,\ldots,a_N$
-and some distinct terms of the absolute tail. Consequently
-\[
- \left|\sum_{j=1}^na_{\varphi(j)}-A\right|
- \leq\left|\sum_{j=1}^na_{\varphi(j)}-\sum_{k=1}^Na_k\right|
-       +\left|\sum_{k=1}^Na_k-A\right|
- <\varepsilon/2+\varepsilon/2.
-\]
+
+\subsection{Conditionally convergent series and prescribed sums}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:riemann-rearrangement}[Riemann rearrangement theorem]\index{rearrangement!Riemann theorem}
+Let $(a_n)_{n\in\N}$ be a real sequence, let $L\in\R$, and assume that $\sum_{n=1}^\infty a_n$ converges conditionally.
+Then there exists a bijection $\varphi\colon\N\to\N$ such that $\sum_{n=1}^\infty a_{\varphi(n)}=L$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $a_n^+=\max\{a_n,0\}$ and let $a_n^-=\max\{-a_n,0\}$ for all $n\in\N$.
+\argument{$2a_n^+=|a_n|+a_n$ and $2a_n^-=|a_n|-a_n$;convergence of $\sum_n a_n$ and divergence of $\sum_n|a_n|$}
+{that the partial sums of both $\sum_n a_n^+$ and $\sum_n a_n^-$ tend to $+\infty$.}
+Starting with sum zero, take unused nonnegative terms in original order until the total is strictly above $L$, and then take unused negative terms in original order until it is strictly below $L$.
+Repeat, taking at least one unused term in every block.
+\argument{divergence of the two one-sign sums}
+{that every block terminates after finitely many terms and the construction exhausts both index lists, yielding a bijection $\varphi$.}
+\argument{the first crossing in each block after the first cycle}
+{that the excess or deficit of the block endpoint over $L$ is bounded in absolute value by the absolute value of the last term of that block.}
+\argument{$a_n\to0$;\cref{prop:series-algebra};monotonicity of the partial sums within each block}
+{that the block endpoints and every intermediate partial sum converge to $L$.}
 \end{aproof}

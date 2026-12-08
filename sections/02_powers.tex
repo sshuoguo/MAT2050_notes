@@ -3,81 +3,69 @@
 \subsection{Rational exponents and estimates near zero}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:rational-powers}[Rational powers]\index{powers!rational}
-For $a>0$, integer powers are defined by multiplication, $a^0=1$ and
-$a^{-m}=1/a^m$. For $r=m/n\in\Q$, $m\in\Z$, $n\in\N$, define
-$a^r=\sqrt[n]{a^m}$ using the positive root.
+Let $a\in(0,\infty)$, let $m\in\Z$, and let $n\in\N$.
+Then we denote the corresponding rational power by $a^{m/n}=\sqrt[n]{a^m}$, with integer powers given by $a^0=1$, $a^m=\prod_{j=1}^m a$ for $m\in\N$, and $a^m=1/a^{-m}$ for $m<0$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:rational-powers}[Well-definedness and exponent laws]
-\proofin{pf:powers}
-Rational powers are independent of the fraction representing the exponent.
-For $r,s\in\Q$, $a^{r+s}=a^ra^s$, $a^{-r}=1/a^r$ and
-$a^{r-s}=a^r/a^s$. If $a>1$ and $r>s$, then $a^r>a^s$.
+Let $a\in(0,\infty)$.
+Then $a^{m/n}=a^{p/q}$ for all $m,p\in\Z$ and $n,q\in\N$ with $mq=np$, and for all $r,s\in\Q$ it holds that $a^{r+s}=a^ra^s$, $a^{-r}=1/a^r$, $a^{r-s}=a^r/a^s$, and $a^r>a^s$ if $a>1$ and $r>s$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the equality $(a^{m/n})^{nq}=a^{mq}=a^{np}=(a^{p/q})^{nq}$;\cref{prop:integer-roots}}
+{that the positive numbers $a^{m/n}$ and $a^{p/q}$ agree.}
+\argument{a common denominator $d$ for $r$ and $s$;uniqueness of the positive $d$th root}
+{that $a^ra^s=a^{r+s}$.}
+\argument{the addition law at $s=-r$ and at $(r,-s)$}
+{that $a^{-r}=1/a^r$ and $a^{r-s}=a^r/a^s$.}
+\argument{the inequality $a^m>1$ for $a>1$ and $m\in\N$}
+{that $a^{r-s}>1$ if $a>1$ and $r>s$, and hence that $a^r>a^s$.}
+\end{aproof}
 \begin{athm}{lemma}{lem:small-powers}[Small exponents and Cauchy estimates]
-\proofin{pf:powers}
-If $a>1$, then $a^{1/n}\to1$. If $(r_n)$ is a rational Cauchy sequence,
-then $(a^{r_n})$ is a Cauchy sequence in $\R$.
+Let $a\in(1,\infty)$ and let $(r_n)_{n\in\N}$ be a Cauchy sequence in $\Q$.
+Then $a^{1/n}\to1$ and $(a^{r_n})_{n\in\N}$ is Cauchy in $\R$.
 \end{athm}
+\begin{aproof}
+\argument{the inequality $(1+\varepsilon)^n\geq1+n\varepsilon$}
+{that for all $\varepsilon>0$ and $n>(a-1)/\varepsilon$ it holds that $1<a^{1/n}<1+\varepsilon$.}
+Let $M\in\N$ satisfy $|r_n|\leq M$ for all $n$, let $\varepsilon>0$, and choose $K\in\N$ with $a^{1/K}-1<\varepsilon/a^M$.
+\argument{\cref{prop:rational-powers};the Cauchy property at accuracy $1/K$}
+{that for $m,n$ on a common tail, with $r=\min\{r_m,r_n\}$ and $s=\max\{r_m,r_n\}$, it holds that
+\begin{equation}
+ |a^{r_m}-a^{r_n}|=a^r(a^{s-r}-1)\leq a^M(a^{1/K}-1)<\varepsilon.
+\end{equation}}
+\end{aproof}
 \subsection{Real exponents and independence of approximation}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:real-powers}[Extension to real exponents]\index{powers!real}\index{exponential function}
-\proofin{pf:powers}
-Fix $a>1$ and $x\in\R$. For every rational sequence $r_n\to x$,
-the limit $\lim_n a^{r_n}$ exists, is positive, and depends only on $x$.
-It agrees with the existing rational power when $x\in\Q$.
+Let $a\in(1,\infty)$ and let $x\in\R$.
+Then there exists a unique $L\in(0,\infty)$ such that for every sequence $(r_n)_{n\in\N}$ in $\Q$ with $r_n\to x$ it holds that $a^{r_n}\to L$, and if $x\in\Q$, then $L=a^x$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $(r_n)$ be any rational sequence converging to $x$ and let $M\in\N$ bound $|r_n|$.
+\argument{\cref{lem:small-powers,thm:cauchy};the bound $a^{r_n}\geq a^{-M}$}
+{that $(a^{r_n})$ has a limit $L\geq a^{-M}>0$.}
+Let $(s_n)$ be another rational sequence tending to $x$ and let $t_{2n-1}=r_n$ and $t_{2n}=s_n$ for all $n\in\N$.
+\argument{$t_j\to x$;\cref{lem:small-powers,thm:cauchy,prop:subsequence-limit}}
+{that $(a^{t_j})$ converges and its odd and even subsequences have the common limit $L$.}
+\argument{the choice $r_n=x$ for all $n$ if $x\in\Q$}{that $L=a^x$ when $x$ is rational.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:real-powers}[Real powers]
-For $a>1$, put $a^x=\lim_n a^{r_n}$ with any rational sequence $r_n\to x$.
-For the remaining positive bases set $1^x=1$ and
-$a^x=1/(1/a)^x$ when $0<a<1$.
-The function $x\mapsto a^x$ is the exponential function with base $a$.
+Let $a\in(0,\infty)$, let $x\in\R$, and let $(r_n)_{n\in\N}$ be a sequence in $\Q$ with $r_n\to x$.
+Then we denote the real power by
+\begin{equation}
+ a^x=\begin{cases}
+ \lim_{n\to\infty}a^{r_n} & \colon a>1,\\
+ 1 & \colon a=1,\\
+ 1/(1/a)^x & \colon a<1.
+ \end{cases}
+\end{equation}
 \end{athm}
 \end{tcolorbox}
 The construction has three distinct obligations: existence of the limit,
 independence of the approximating sequence, and agreement with the old
 definition. Positivity is needed before defining reciprocal powers.
-
-\proofs{pf:powers}
-\prooflabel{prop:rational-powers}\begin{aproof}
-If $m/n=p/q$, then $mq=pn$. The two proposed positive roots have the same
-$(nq)$th power, so uniqueness of positive roots makes them equal.
-Writing $r=m/d$, $s=\ell/d$, the positive product $a^ra^s$ has $d$th
-power $a^{m+\ell}$; uniqueness gives the addition law.
-Taking $s=-r$ gives the reciprocal and quotient laws.
-If $a>1$ and $r-s=m/n>0$, then $a^m>1$, so its positive $n$th root
-is greater than $1$. Thus $a^r/a^s>1$.
-\end{aproof}
-\prooflabel{lem:small-powers}\begin{aproof}
-Induction gives $(1+t)^n\geq1+nt$ for $t\geq0$.
-For $\varepsilon>0$, take $N>(a-1)/\varepsilon$. For $n\geq N$,
-$(1+\varepsilon)^n>a$, so $1<a^{1/n}<1+\varepsilon$.
-For the second assertion choose an integer $M$ with $|r_n|\leq M$ for all $n$.
-Given $\varepsilon>0$, choose $K$ so that
-$a^{1/K}-1<\varepsilon/a^M$, and then choose $N$ with
-$|r_m-r_n|<1/K$ for $m,n\geq N$.
-Writing $r=\min\{r_m,r_n\}$ and $s=\max\{r_m,r_n\}$ gives
-\[
- |a^{r_m}-a^{r_n}|=a^r(a^{s-r}-1)
- \leq a^M(a^{1/K}-1)<\varepsilon.
-\]
-All exponents used in this estimate are rational; real powers are not
-presupposed.
-\end{aproof}
-\prooflabel{thm:real-powers}\begin{aproof}
-By \cref{lem:small-powers,thm:cauchy}, $(a^{r_n})$ has a finite limit $L$.
-Choose an integer $M$ with $|r_n|\leq M$. The bound
-$a^{r_n}\geq a^{-M}>0$ implies $L\geq a^{-M}>0$.
-If also $s_n\in\Q$ and $s_n\to x$, interleave
-$t_{2n-1}=r_n$, $t_{2n}=s_n$. Directly from the definition, $t_j\to x$.
-Consequently $(a^{t_j})$ converges. Its odd and even subsequences have
-the same limit, proving independence of approximation.
-For rational $x$ take $r_n=x$ for every $n$.
-For $0<a<1$, uniqueness of positive roots gives
-$(1/a)^r=1/a^r$ for rational $r$, so the reciprocal construction also
-agrees with the old rational powers.
-\end{aproof}

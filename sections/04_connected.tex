@@ -3,19 +3,28 @@
 \subsection{Relative openness and compactness}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:relative-open}[Open sets in a subspace]\index{relative topology}
-\proofin{pf:connected}
-For $U\subseteq A\subseteq X$, $U$ is open in the subspace $A$
-if and only if $U=A\cap V$ for some open $V\subseteq X$.
-The subspace balls are $B_r^A(p)=A\cap B_r^X(p)$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$ have the restricted metric, and let $U\subseteq A$.
+Then $U$ is open in $A$ if and only if there exists an open $V\subseteq X$ such that $U=A\cap V$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the identity $B_r^A(p)=A\cap B_r^X(p)$}
+{that if $U$ is open in $A$, for each $p\in U$ there is $r_p>0$ such that $A\cap B_{r_p}^X(p)\subseteq U$.}
+\argument{the open union $V=\bigcup_{p\in U}B_{r_p}^X(p)$}{that $A\cap V=U$.}
+\argument{the same ball identity;open balls within $V$ about points of $A\cap V$}
+{that $A\cap V$ is open in $A$ for every open $V\subseteq X$.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:relative-compact}[Compactness is independent of the ambient subspace]
-\proofin{pf:connected}
-If $K\subseteq A\subseteq X$, then $K$ is compact in $A$ if and only
-if it is compact in $X$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$ have the restricted metric, and let $K\subseteq A$.
+Then $K$ is compact in $A$ if and only if it is compact in $X$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{\cref{prop:relative-open}}{that restriction takes each ambient open cover to a relative open cover and yields every relative open cover of $K$.}
+\argument{the fact that each cover and its restriction meet the same points of $K$}
+{that a finite selection covers $K$ in either representation if it does in the other.}
+\end{aproof}
 For $A=[0,1)$, the set $[0,1/2)=A\cap(-1,1/2)$ is open in $A$
 but not in $\R$. The set $A$ itself is both open and closed in $A$,
 and neither open nor closed in $\R$.
@@ -24,10 +33,8 @@ relatively open.
 \subsection{Separations and intervals}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:connected}[Connected set]\index{connectedness}
-A subset $A\subseteq X$ is disconnected if it is the union of two
-nonempty, disjoint, relatively open subsets of $A$.
-Such a pair is a separation. If no separation exists, $A$ is connected.
-The empty set and singletons are connected by this definition.
+Let $(X,d)$ be a metric space and let $A\subseteq X$.
+Then we call a pair $(U,V)$ of disjoint nonempty relatively open subsets of $A$ with $A=U\cup V$ a separation, and call $A$ connected if it has no separation.
 \end{athm}
 \end{tcolorbox}
 For $A=(0,1)\cup\{2\}$ the two displayed pieces form a separation:
@@ -35,45 +42,22 @@ they are intersections of $A$ with $(-1,3/2)$ and $(3/2,5/2)$.
 The singleton piece need not be open in the ambient real line.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:interval}[Interval]
-A set $I\subseteq\R$ is an interval if $a,b\in I$, $a<t<b$ imply
-$t\in I$. This convention includes singletons and the empty set.
+Let $I\subseteq\R$.
+Then we call $I$ an interval if for all $a,b\in I$ and all $t\in\R$ with $a<t<b$ it holds that $t\in I$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:connected-real}[Connected subsets of the real line]
-\proofin{pf:connected}
-A subset of $\R$ with its usual metric is connected if and only if
-it is an interval.
+Let $A\subseteq\R$ have the usual metric.
+Then $A$ is connected if and only if it is an interval.
 \end{athm}
 \end{tcolorbox}
-\proofs{pf:connected}
-\prooflabel{prop:relative-open}\begin{aproof}
-If $U$ is open in $A$, for each $p\in U$ choose $r_p>0$ with
-$A\cap B_{r_p}(p)\subseteq U$. Let $V=\bigcup_{p\in U}B_{r_p}(p)$,
-which is open in $X$.
-Every $p\in U$ lies in $A\cap V$; conversely every point of $A\cap V$
-lies in some $A\cap B_{r_p}(p)\subseteq U$. Thus $U=A\cap V$.
-If instead $U=A\cap V$ with $V$ open in $X$, each $p\in U$ has
-$B_r(p)\subseteq V$, so $B_r^A(p)\subseteq U$, proving relative openness.
-\end{aproof}
-\prooflabel{prop:relative-compact}\begin{aproof}
-An ambient open cover restricts to a relatively open cover in $A$.
-Conversely, write each member of a relative cover as $A\cap V_\alpha$
-with $V_\alpha$ open in $X$ by \cref{prop:relative-open}.
-The $V_\alpha$ cover $K$ as well. In either direction the same finite
-selection covers $K$.
-\end{aproof}
-\prooflabel{thm:connected-real}\begin{aproof}
-If $A$ is not an interval, choose $a,b\in A$ and $t\notin A$ with $a<t<b$.
-Then $A\cap(-\infty,t)$ and $A\cap(t,\infty)$ separate $A$.
-Conversely, suppose an interval $I$ has a separation $I=E\cup F$.
-After interchanging the names if necessary choose $a\in E$, $b\in F$,
-$a<b$. Set $s=\sup(E\cap[a,b])$, which belongs to $[a,b]\subseteq I$.
-If $s\in E$, then $s<b$ and relative openness yields some
-$s+h\in E\cap[a,b]$, $h>0$, contrary to its upper-bound property.
-If $s\in F$, then $s>a$. Choose $r>0$ with
-$I\cap(s-r,s+r)\subseteq F$ and $0<h<\min\{r,s-a\}$.
-Supremum approximation supplies $e\in E\cap[a,b]$ with $s-h<e\leq s$.
-This places $e$ in $F$, contrary to disjointness. Both possibilities
-are impossible.
+\begin{aproof}
+\argument{the separation $A\cap(-\infty,t)$ and $A\cap(t,\infty)$ at any missing $t$ between two points of $A$}
+{that connectedness implies the interval property.}
+Assume for contradiction that an interval $A$ has a separation $(U,V)$, choose $a\in U$ and $b\in V$ with $a<b$ after interchanging the sets if necessary, and let $s=\sup(U\cap[a,b])$.
+\argument{relative openness of $U$}{that if $s\in U$, then $s<b$ and some point of $U\cap[a,b]$ strictly exceeds $s$, a contradiction.}
+\argument{relative openness of $V$;\cref{prop:sup-approx}}
+{that if $s\in V$, then a relative ball contained in $V$ around $s$ contains a point of $U\cap[a,b]$, a contradiction.}
+\argument{$s\in[a,b]\subseteq A$;the two contradictions}{that $A$ has no separation.}
 \end{aproof}

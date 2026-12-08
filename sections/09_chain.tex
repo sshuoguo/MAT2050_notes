@@ -1,0 +1,137 @@
+\section{The multivariable chain rule and the mean value inequality}\label{sec:multivariate-rules}
+\lecturesource{Lecture 23, p.~5 and Lecture 24, pp.~3--5}
+
+\subsection{Composition of derivatives and pullback of a gradient}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:multivariable-chain}[Chain rule for linear derivatives]\index{chain rule!in several variables}
+Let $n,m,k\in\N$, let $U\subseteq\R^n$ and $V\subseteq\R^m$ be open, let $F\colon U\to V$, let $G\colon V\to\R^k$, let $a\in U$, and assume that $F$ is differentiable at $a$ and $G$ is differentiable at $F(a)$.
+Then $G\circ F$ is differentiable at $a$ and $D(G\circ F)(a)=DG(F(a))\,DF(a)$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $b=F(a)$, let $A=DF(a)$, let $B=DG(b)$, and write $F(a+h)=b+Ah+R_F(h)$ and $G(b+v)=G(b)+Bv+R_G(v)$.
+Let $v_h=Ah+R_F(h)$.
+\argument{\cref{def:frechet-derivative,prop:operator-norm}}[plural]
+{that $v_h\to0$ and $\|v_h\|_2\leq(\|A\|_{\mathrm{op}}+1)\|h\|_2$ for all sufficiently small $h$.}
+\argument{substitution of the two expansions}
+{that $G(F(a+h))-G(F(a))-BAh=B R_F(h)+R_G(v_h)$.}
+\argument{the derivative remainder bounds;the estimate on $\|v_h\|_2$ and $R_G(0)=0$}
+{that both terms on the right, divided in norm by $\|h\|_2$, tend to zero.}
+\end{aproof}
+
+\begin{athm}{cor}{cor:gradient-chain}[Chain rule for a scalar outer function]
+Let $n,m\in\N$, let $U\subseteq\R^n$ and $V\subseteq\R^m$ be open, let $F\colon U\to V$ and $\varphi\colon V\to\R$ be differentiable, and let $x\in U$.
+Then $\nabla(\varphi\circ F)(x)=DF(x)^{\mathsf T}\nabla\varphi(F(x))$ in the standard bases.
+\end{athm}
+\begin{aproof}
+\argument{\cref{thm:multivariable-chain,prop:jacobian-components};transposition}
+{that the row identity for the derivative is the asserted column identity for the gradient.}
+\end{aproof}
+
+\begin{athm}{example}{ex:polar-chain}[Jacobian of polar coordinates]
+Let $F(r,\theta)=(r\cos\theta,r\sin\theta)$ for all $(r,\theta)\in(0,\infty)\times\R$ and let $G(x,y)=x^2+y^2$ for all $(x,y)\in\R^2$.
+Then for all $(r,\theta)\in(0,\infty)\times\R$ it holds that
+\begin{equation}
+ DF(r,\theta)=
+ \begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},
+ \qquad D(G\circ F)(r,\theta)=\begin{pmatrix}2r&0\end{pmatrix}.
+\end{equation}
+\end{athm}
+\begin{aproof}
+\argument{the coordinate partial derivatives;\cref{prop:jacobian-components,thm:continuous-partials}}
+{that the matrix for $DF(r,\theta)$ holds.}
+\argument{the identity $G(F(r,\theta))=r^2$;\cref{thm:multivariable-chain}}
+{that $D(G\circ F)(r,\theta)$ has zero angular coordinate and radial coordinate $2r$.}
+\end{aproof}
+
+\subsection{Product rules for gradients, divergence, and the Laplacian}
+\subsubsection{The scalar Leibniz rule}
+\begin{athm}{prop}{prop:gradient-product}[Product rule for gradients]
+Let $n\in\N$, let $U\subseteq\R^n$ be open, let $f,g\colon U\to\R$ be differentiable, and let $x\in U$.
+Then $fg$ is differentiable at $x$ and $\nabla(fg)(x)=g(x)\nabla f(x)+f(x)\nabla g(x)$.
+\end{athm}
+\begin{aproof}
+Let $H(x)=(f(x),g(x))$ and let $p(s,t)=st$ for $(s,t)\in\R^2$.
+\argument{\cref{prop:jacobian-components,thm:continuous-partials}}[plural]
+{that the rows of $DH$ are $Df,Dg$, and $Dp(s,t)=\begin{pmatrix}t&s\end{pmatrix}$.}
+\argument{\cref{thm:multivariable-chain} for $p\circ H$;transposition}
+{that the gradient has the stated product rule.}
+\end{aproof}
+
+\subsubsection{Divergence of a scalar multiple}
+\begin{athm}{definition}{def:divergence}[Divergence and Laplacian]\index{divergence!vector fields}\index{Laplacian}
+Let $n\in\N$, let $U\subseteq\R^n$ be open, let $X\colon U\to\R^n$ be differentiable, and let $g\colon U\to\R$ be twice continuously differentiable.
+Then we denote the divergence and Laplacian by
+\begin{equation}
+ \operatorname{div}X=\sum_{j=1}^n\partial_jX_j,\qquad
+ \Delta g=\operatorname{div}(\nabla g)=\sum_{j=1}^n\partial_j^2g.
+\end{equation}
+\end{athm}
+
+\begin{athm}{prop}{prop:divergence-product}[Product rule for divergence]
+Let $n\in\N$, let $U\subseteq\R^n$ be open, and let $f\colon U\to\R$ and $X\colon U\to\R^n$ be differentiable.
+Then it holds on $U$ that $\operatorname{div}(fX)=\nabla f\cdot X+f\,\operatorname{div}X$.
+\end{athm}
+\begin{aproof}
+\argument{\cref{prop:gradient-product} for each component $fX_j$}
+{that $\partial_j(fX_j)=(\partial_j f)X_j+f\partial_jX_j$ for every $j$.}
+\argument{summation over $j$}{that $\operatorname{div}(fX)=\nabla f\cdot X+f\,\operatorname{div}X$.}
+\end{aproof}
+
+\subsubsection{Laplacian of a product and higher partial derivatives}
+\begin{athm}{cor}{cor:laplacian-product}[Product rule for the Laplacian]
+Let $n\in\N$, let $U\subseteq\R^n$ be open, and let $f,g\colon U\to\R$ be twice continuously differentiable.
+Then it holds on $U$ that
+\begin{equation}
+ \operatorname{div}(f\nabla g)=\nabla f\cdot\nabla g+f\Delta g,
+ \qquad
+ \Delta(fg)=g\Delta f+2\nabla f\cdot\nabla g+f\Delta g.
+\end{equation}
+\end{athm}
+\begin{aproof}
+\argument{\cref{prop:divergence-product} with $X=\nabla g$}{that the first identity holds.}
+\argument{linearity of divergence;\cref{prop:gradient-product,prop:divergence-product}}
+{that the divergence of $g\nabla f+f\nabla g$ yields the second identity.}
+\end{aproof}
+
+\begin{athm}{prop}{prop:multiindex-product}[Higher-order Leibniz rule]
+Let $n\in\N$, let $U\subseteq\R^n$ be open, let $\alpha=(\alpha_1,\ldots,\alpha_n)\in(\N\cup\{0\})^n$, let $f,g\colon U\to\R$ have continuous partial derivatives through order $|\alpha|=\sum_{j=1}^n\alpha_j$, and let $\partial^\gamma=\partial_1^{\gamma_1}\cdots\partial_n^{\gamma_n}$ for every multi-index $\gamma$.
+Then it holds on $U$ that
+\begin{equation}
+ \partial^\alpha(fg)=
+ \sum_{0\leq\beta\leq\alpha}
+  \left(\prod_{j=1}^n\binom{\alpha_j}{\beta_j}\right)
+  (\partial^\beta f)(\partial^{\alpha-\beta}g),
+\end{equation}
+with the inequalities on the summation index interpreted coordinatewise.
+\end{athm}
+\begin{aproof}
+\argument{\cref{prop:gradient-product} at each application of a coordinate derivative}
+{that each term is obtained by assigning every successive derivative to one of the two factors, in the order of application.}
+\argument{the $\binom{\alpha_j}{\beta_j}$ choices of the $\beta_j$ derivatives falling on $f$ in coordinate $j$}[plural]
+{that the coefficient of $(\partial^\beta f)(\partial^{\alpha-\beta}g)$ is the product of those binomial coefficients.}
+\end{aproof}
+
+\subsection{Operator norm bounds along line segments}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:multivariable-mvt}[Mean value inequality]\index{mean value theorem!several variables}
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $F\colon U\to\R^m$ be differentiable, let $p,q\in U$ with $[p,q]\subseteq U$, let $M\in[0,\infty)$, and assume that $\|DF(x)\|_{\mathrm{op}}\leq M$ for all $x\in[p,q]$.
+Then $\|F(q)-F(p)\|_2\leq M\|q-p\|_2$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $\gamma(t)=p+t(q-p)$ and let $g(t)=F(\gamma(t))$ for $t\in[0,1]$.
+\argument{\cref{prop:frechet-unique-continuous,thm:multivariable-chain}}[plural]
+{that $g$ is continuous on $[0,1]$, differentiable on $(0,1)$, and $g'(t)=DF(\gamma(t))(q-p)$ there.}
+\argument{\cref{thm:vector-mvt,prop:operator-norm};the bound on $DF$}
+{that $\|F(q)-F(p)\|_2\leq\|g'(t_*)\|_2\leq M\|q-p\|_2$ for some $t_*\in(0,1)$.}
+\end{aproof}
+
+\begin{athm}{cor}{cor:multivariable-lipschitz}[Derivative bounds on convex sets]
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $C\subseteq U$ be convex, let $F\colon U\to\R^m$ be differentiable, let $M\in[0,\infty)$, and assume that $\|DF(z)\|_{\mathrm{op}}\leq M$ for every $z\in C$.
+Then $F|_C$ is Lipschitz with constant $M$.
+\end{athm}
+\begin{aproof}
+\argument{the inclusion $[p,q]\subseteq C$ for all $p,q\in C$;\cref{thm:multivariable-mvt}}
+{that $\|F(q)-F(p)\|_2\leq M\|q-p\|_2$ for all such pairs.}
+\end{aproof}

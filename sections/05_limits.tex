@@ -3,13 +3,11 @@
 Throughout this part $(X,d_X)$ and $(Y,d_Y)$ are metric spaces,
 $E\subseteq X$, and $f:E\to Y$, unless another domain or codomain is specified.
 \subsection{Punctured limits and continuity at a point}
+\subsubsection{Limits on a punctured domain and uniqueness}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:function-limit}[Limit at a limit point]\index{limits!functions}
-For $p\in E'$ and $\ell\in Y$, $\lim_{x\to p,\ x\in E}f(x)=\ell$ means
-\[
- \forall\varepsilon>0\ \exists\delta>0\ \forall x\in E:
- \quad 0<d_X(x,p)<\delta\ \Longrightarrow\ d_Y(f(x),\ell)<\varepsilon.
-\]
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $f\colon E\to Y$, let $p\in E'$, and let $\ell\in Y$.
+Then we write $\lim_{x\to p,\,x\in E}f(x)=\ell$ if for all $\varepsilon>0$ there exists $\delta>0$ such that for all $x\in E$ with $0<d_X(x,p)<\delta$ it holds that $d_Y(f(x),\ell)<\varepsilon$.
 \end{athm}
 \end{tcolorbox}
 The point $p$ need not belong to $E$, and the value $f(p)$, if defined,
@@ -17,18 +15,21 @@ is excluded from the test. The assumption $p\in E'$ prevents a vacuous
 condition that would accept every proposed limit.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:function-limit-unique}[Uniqueness of a function limit]
-\proofin{pf:function-limits}
-If $p\in E'$, a limit of $f$ at $p$ is unique.
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $f\colon E\to Y$, let $p\in E'$, and assume that $f$ has a limit at $p$.
+Then there exists a unique $\ell\in Y$ such that $\lim_{x\to p,\,x\in E}f(x)=\ell$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Assume for contradiction that there are distinct limits $\ell_1,\ell_2\in Y$ and let $\varepsilon=d_Y(\ell_1,\ell_2)/3$.
+\argument{the two limit estimates;$p\in E'$}
+{that there exists $x\in E\setminus\{p\}$ such that $d_Y(f(x),\ell_i)<\varepsilon$ for $i\in\{1,2\}$.}
+\argument{the triangle inequality}{that $d_Y(\ell_1,\ell_2)<2d_Y(\ell_1,\ell_2)/3$, a contradiction.}
+\end{aproof}
+\subsubsection{Continuity at isolated points and limit points}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:continuity}[Continuity at a point]\index{continuity!pointwise}
-For $p\in E$, $f$ is continuous at $p$ if
-\[
- \forall\varepsilon>0\ \exists\delta>0\ \forall x\in E:
- \quad d_X(x,p)<\delta\ \Longrightarrow\ d_Y(f(x),f(p))<\varepsilon.
-\]
-It is continuous on $E$ if continuous at every $p\in E$.
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, and let $f\colon E\to Y$.
+Then we call $f$ continuous at $p\in E$ if for all $\varepsilon>0$ there exists $\delta>0$ such that for all $x\in E$ with $d_X(x,p)<\delta$ it holds that $d_Y(f(x),f(p))<\varepsilon$, and call $f$ continuous on $E$ if it is continuous at every $p\in E$.
 \end{athm}
 \end{tcolorbox}
 At $p\in E\cap E'$, this is equivalent to $\lim_{x\to p}f(x)=f(p)$.
@@ -36,68 +37,41 @@ At an isolated point of $E$, every function on $E$ is continuous.
 \subsection{Sequential criteria}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-function-limit}[Sequential criterion for a limit]
-\proofin{pf:function-limits}
-For $p\in E'$ and $\ell\in Y$, the limit of $f$ at $p$ is $\ell$
-if and only if every sequence $x_n\in E\setminus\{p\}$ with $x_n\to p$
-satisfies $f(x_n)\to\ell$.
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $f\colon E\to Y$, let $p\in E'$, and let $\ell\in Y$.
+Then $\lim_{x\to p,\,x\in E}f(x)=\ell$ if and only if for every sequence $(x_n)_{n\in\N}$ in $E\setminus\{p\}$ with $x_n\to p$ it holds that $f(x_n)\to\ell$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the limit estimate at radius $\delta$ for a given accuracy $\varepsilon$;the eventual inclusion of any approaching sequence in $B_\delta(p)$}
+{that the function limit implies the sequential condition.}
+\argument{the negation of the limit condition at radii $1/n$}
+{that if the function limit fails, there exist $\varepsilon_0>0$ and a sequence $(x_n)$ with $0<d_X(x_n,p)<1/n$ and $d_Y(f(x_n),\ell)\geq\varepsilon_0$ for every $n\in\N$.}
+\argument{the two inequalities}[plural]{that $x_n\to p$ but $f(x_n)$ does not converge to $\ell$, proving the converse.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-continuity}[Sequential criterion for continuity]
-\proofin{pf:function-limits}
-For $p\in E$, $f$ is continuous at $p$ if and only if every sequence
-$x_n\in E$ with $x_n\to p$ satisfies $f(x_n)\to f(p)$.
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $f\colon E\to Y$, and let $p\in E$.
+Then $f$ is continuous at $p$ if and only if for every sequence $(x_n)_{n\in\N}$ in $E$ with $x_n\to p$ it holds that $f(x_n)\to f(p)$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the continuity estimate;eventual inclusion in every ball about $p$}
+{that for every sequence $x_n\to p$ in $E$ the images tend to $f(p)$ if $f$ is continuous at $p$.}
+\argument{the negation of continuity at radii $1/n$}
+{that otherwise some $\varepsilon_0>0$ and some sequence in $E$ satisfy $d_X(x_n,p)<1/n$ and $d_Y(f(x_n),f(p))\geq\varepsilon_0$ for all $n\in\N$.}
+\end{aproof}
 \subsection{Examples and the role of the domain}
 \begin{athm}{example}{ex:function-limits}[Elementary limits and path tests]
-\proofin{pf:function-limits}
-The function $x\mapsto x^2$ is continuous on $\R$.
-Changing its value at $0$ to $1$ preserves its limit $0$ there but
-destroys continuity.
-The function $h(u,v)=uv/(u^2+v^2)$ away from $(0,0)$, with $h(0,0)=0$,
-is not continuous at the origin, despite vanishing on both coordinate axes.
+Let $f(t)=t^2$ for all $t\in\R$, let $g$ equal $f$ on $\R\setminus\{0\}$ with $g(0)=1$, and let $h\colon\R^2\to\R$ satisfy $h(0,0)=0$ and $h(u,v)=uv/(u^2+v^2)$ for all $(u,v)\neq(0,0)$.
+Then $f$ is continuous, $\lim_{t\to0}g(t)=0\neq g(0)$, and $h$ vanishes on the coordinate axes and is discontinuous at $(0,0)$.
 \end{athm}
-For a real-valued function, the assertion $f(x)\to+\infty$ as $x\to p$
-through $E$ means
-$\forall M>0\ \exists\delta>0\ \forall x\in E:
-0<d_X(x,p)<\delta\Rightarrow f(x)>M$.
-For $1/x$ at $0$ through $(0,\infty)$, $\delta=1/M$ works.
-On $\R\setminus\{0\}$ it fails because negative approaching points
-give negative values.
-\proofs{pf:function-limits}
-\prooflabel{prop:function-limit-unique}\begin{aproof}
-If $\ell_1\neq\ell_2$ were both limits, take
-$\varepsilon=d_Y(\ell_1,\ell_2)/3$ and the two corresponding radii.
-Since $p\in E'$, choose $x\in E$ with
-$0<d_X(x,p)<\min\{\delta_1,\delta_2\}$.
-Then $d_Y(\ell_1,\ell_2)\leq d_Y(\ell_1,f(x))+d_Y(f(x),\ell_2)
-<2d_Y(\ell_1,\ell_2)/3$, a contradiction.
+\begin{aproof}
+\argument{the estimate $|t^2-p^2|\leq |t-p|(2|p|+1)$ for $|t-p|<1$}
+{that $f$ is continuous at each $p\in\R$.}
+\argument{$g=f$ on $\R\setminus\{0\}$;$g(0)=1$}
+{that $\lim_{t\to0}g(t)=0\neq g(0)$.}
+\argument{$h(1/n,1/n)=1/2$ for all $n\in\N$;$h(0,0)=0$;\cref{thm:sequential-continuity}}
+{that $h$ is discontinuous at the origin although its formula vanishes on both axes.}
 \end{aproof}
-\prooflabel{thm:sequential-function-limit}\begin{aproof}
-If the function limit holds, choose its $\delta$ for a given
-$\varepsilon$. Eventually every term of any approaching sequence lies
-in the required punctured ball, so its images lie within $\varepsilon$
-of $\ell$.
-Conversely, failure gives a fixed $\varepsilon_0>0$ such that every
-$\delta>0$ admits $x\in E$ with
-$0<d_X(x,p)<\delta$ and $d_Y(f(x),\ell)\geq\varepsilon_0$.
-Choosing such a point at $\delta=1/n$ gives $x_n\to p$ whose images
-do not tend to $\ell$, contradicting the sequential condition.
-\end{aproof}
-\prooflabel{thm:sequential-continuity}\begin{aproof}
-Apply the same argument with target $f(p)$ and with terms $x_n=p$
-allowed. Failure of continuity yields one $\varepsilon_0>0$ and
-$x_n\in E$ satisfying $d_X(x_n,p)<1/n$ but
-$d_Y(f(x_n),f(p))\geq\varepsilon_0$, again a contradiction.
-\end{aproof}
-\prooflabel{ex:function-limits}\begin{aproof}
-At fixed $p$, if $|x-p|<1$ then
-$|x^2-p^2|\leq|x-p|(2|p|+1)$.
-Choose $\delta=\min\{1,\varepsilon/(2|p|+1)\}$.
-The modified function agrees with $x^2$ at every punctured point near $0$,
-so has limit $0$ there, different from its value $1$.
-Finally $(u_n,v_n)=(1/n,1/n)\to(0,0)$ but
-$h(u_n,v_n)=1/2$ for every $n$.
-\argument{\cref{thm:sequential-continuity}}{that $h$ is not continuous at the origin.}
-\end{aproof}
+For $x\mapsto 1/x$, the one-sided limits at $0$ are $+\infty$ on the right and $-\infty$ on the left in the sense of \cref{def:infinite-function-limit}.
+The right-hand inequality $1/x>M$ holds for $0<x<1/M$.

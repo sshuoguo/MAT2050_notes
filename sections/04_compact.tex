@@ -3,9 +3,8 @@
 \subsection{The open-cover definition}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:compact}[Open cover and compact set]\index{compactness!open covers}
-An open cover of $K\subseteq X$ is a family $(G_\alpha)_{\alpha\in J}$
-of open subsets of $X$ such that $K\subseteq\bigcup_{\alpha\in J}G_\alpha$.
-The set $K$ is compact if every open cover has a finite subcover.
+Let $(X,d)$ be a metric space and let $K\subseteq X$.
+Then we call any family $(G_j)_{j\in J}$ of open sets with $K\subseteq\bigcup_{j\in J}G_j$ an open cover of $K$, and call $K$ compact if for every such cover there exists a finite $J_0\subseteq J$ with $K\subseteq\bigcup_{j\in J_0}G_j$.
 \end{athm}
 \end{tcolorbox}
 The finite selection is made from the specified cover and may depend on it.
@@ -17,67 +16,57 @@ sufficiently small positive points.
 \subsection{Closedness, boundedness, and inheritance}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:compact-closed-bounded}[Compact sets are closed and bounded]
-\proofin{pf:compact}
-Every compact subset of a metric space is closed and bounded.
+Let $(X,d)$ be a metric space and let $K\subseteq X$ be compact.
+Then $K$ is closed and bounded in $X$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the open cover $\{B_1(q)\colon q\in K\}$;compactness;\cref{prop:bounded-union}}
+{that $K$ is bounded.}
+Assume that $K$ is nonempty, let $p\in X\setminus K$, and let $r_q=d(p,q)/2$ for $q\in K$.
+\argument{compactness}{that $K$ is covered by finitely many balls $B_{r_{q_i}}(q_i)$ with centres $q_i\in K$.}
+Let $r$ be the minimum of the selected radii.
+\argument{the triangle inequality}{that for $x\in B_r(p)$ and every selected $q_i$ it holds that $d(x,q_i)\geq d(p,q_i)-d(p,x)>2r_{q_i}-r\geq r_{q_i}$.}
+\argument{the finite cover;arbitrariness of $p$}{that $X\setminus K$ is open.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:closed-subset-compact}[Closed subsets of compact sets]
-\proofin{pf:compact}
-If $K\subseteq X$ is compact, $F\subseteq K$, and $F$ is closed in $X$,
-then $F$ is compact.
+Let $(X,d)$ be a metric space, let $K\subseteq X$ be compact, and let $F\subseteq K$ be closed in $X$.
+Then $F$ is compact.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{addition of $X\setminus F$ to an open cover of $F$;compactness of $K$}
+{that finitely many members of the enlarged cover cover $K$.}
+\argument{the fact that $X\setminus F$ misses $F$}
+{that the selected members of the original cover still cover $F$.}
+\end{aproof}
 \subsection{Heine--Borel in the real line}
 \begin{athm}{lemma}{lem:interval-compact}[Compactness of a closed bounded interval]
-\proofin{pf:compact}
-For $a\leq b$ in $\R$, $[a,b]$ is compact.
+Let $a,b\in\R$ and assume that $a\leq b$.
+Then $[a,b]$ is compact in $\R$ with its usual metric.
 \end{athm}
+\begin{aproof}
+Assume for contradiction that an open cover of $[a,b]$ has no finite subcover.
+\argument{the fact that any two finite subcovers of the two closed halves would give a finite subcover of the whole interval}
+{that one can successively choose nested closed intervals $I_n$ of length $(b-a)/2^n$, each without a finite subcover from the given family.}
+\argument{\cref{thm:nested}}{that some $x$ belongs to all $I_n$.}
+Let $G$ be a covering member containing $x$ and let $r>0$ satisfy $(x-r,x+r)\subseteq G$.
+\argument{the lengths of $I_n$ tending to zero;$x\in I_n$}
+{that for some $n$ it holds that $I_n\subseteq G$, a contradiction.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:heine-borel-real}[Heine--Borel in \texorpdfstring{$\R$}{R}]\index{Heine--Borel theorem}
-\proofin{pf:compact}
-A subset of $\R$ with its usual metric is compact if and only if it is
-closed and bounded.
+Let $A\subseteq\R$.
+Then $A$ is compact in the usual metric if and only if it is closed and bounded.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{\cref{thm:compact-closed-bounded}}{that compactness implies closedness and boundedness.}
+\argument{inclusion of any bounded $A$ in $[-M,M]$ for some $M>0$;\cref{lem:interval-compact,thm:closed-subset-compact}}
+{that a closed and bounded $A$ is compact.}
+\end{aproof}
 \caution{Closed and bounded is not sufficient in an arbitrary metric
 space. In an infinite set with the discrete metric $d(x,y)=1$ for $x\neq y$,
 the whole space is closed and bounded, but its cover by singleton
 open sets has no finite subcover.}
-\proofs{pf:compact}
-\prooflabel{thm:compact-closed-bounded}\begin{aproof}
-The empty case is immediate. Cover nonempty $K$ by $B_1(q)$, $q\in K$.
-A finite subcover bounds $K$ by \cref{prop:bounded-union}.
-For closedness fix $p\notin K$. For each $q\in K$, put
-$r_q=d(p,q)/2>0$. Compactness gives a finite cover
-$K\subseteq\bigcup_{i=1}^mB_{r_{q_i}}(q_i)$.
-Set $r=\min_i r_{q_i}>0$.
-If $x\in B_r(p)$, then for every $i$,
-\[
- d(x,q_i)\geq d(p,q_i)-d(p,x)>2r_{q_i}-r\geq r_{q_i}.
-\]
-Thus $x$ belongs to none of the covering balls and is outside $K$.
-The complement of $K$ is open, proving closedness.
-\end{aproof}
-\prooflabel{thm:closed-subset-compact}\begin{aproof}
-Add the open set $X\setminus F$ to an arbitrary open cover of $F$.
-This covers $K$, so choose a finite subcover of $K$.
-Discard $X\setminus F$ if selected. It covers no point of $F$,
-so the remaining members still cover $F$.
-\end{aproof}
-\prooflabel{lem:interval-compact}\begin{aproof}
-Singletons are already handled. For $a<b$, suppose an open cover of
-$[a,b]$ has no finite subcover. At least one closed half also lacks a
-finite subcover; otherwise combine the two finite selections.
-Iterate to obtain nested closed intervals $I_n$ of lengths
-$(b-a)/2^n$, none finitely covered by the given family.
-By \cref{thm:nested}, some $x$ belongs to all $I_n$.
-A covering member containing $x$ contains $(x-r,x+r)$ for some $r>0$.
-For large $n$, $I_n\subseteq(x-r,x+r)$ because it contains $x$ and has
-length less than $r$. One member then covers $I_n$, a contradiction.
-\end{aproof}
-\prooflabel{thm:heine-borel-real}\begin{aproof}
-Necessity is \cref{thm:compact-closed-bounded}.
-If $A$ is closed and bounded, choose $M>0$ with $A\subseteq[-M,M]$.
-Apply \cref{lem:interval-compact,thm:closed-subset-compact}.
-\end{aproof}

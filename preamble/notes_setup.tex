@@ -5,10 +5,10 @@
 \usepackage{booktabs,longtable,array,needspace}
 \makeindex[title={Subject index},intoc,columns=3]
 \usepackage{bookmark}
-\setcounter{tocdepth}{2}
-\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
 \setlength{\emergencystretch}{2em}
-\hypersetup{pdftitle={MAT2050 Notes: Lectures 1--13},pdfauthor={Shuo Guo},
+\hypersetup{pdftitle={MAT2050 Notes, Lectures 1--25},pdfauthor={Shuo Guo},
   bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
 \crefname{prop}{Proposition}{Propositions}
 \crefname{cor}{Corollary}{Corollaries}
@@ -21,8 +21,6 @@
 \AddToHook{cmd/part/before}{\Needspace{18\baselineskip}}
 \AddToHook{cmd/section/before}{\Needspace{10\baselineskip}}
 \newcommand{\lecturesource}[1]{\par\nopagebreak[4]\noindent{\small\textit{Source: #1.}}\par\nopagebreak[4]\medskip}
-\newcommand{\proofin}[1]{\textnormal{\small (proof in \ref{#1})}\par\smallskip}
-\newcommand{\proofs}[1]{\Needspace{9\baselineskip}\subsection{Proofs}\label{#1}}
 \newcommand{\strategy}[1]{\par\noindent\textbf{Idea.} #1\par}
 \newcommand{\caution}[1]{\par\noindent\textbf{Keep in mind.} #1\par}
 \newcommand{\Rbar}{\overline{\mathbb R}}
@@ -30,20 +28,20 @@
 \newcommand{\ball}[2]{B_{#1}(#2)}
 \DeclareMathOperator{\interior}{int}
 \DeclareMathOperator{\exterior}{ext}
-% Benno Kuckuck's named aproof convention, adapted to deferred proofs.
-% The underlying argument/llabel/lref commands and blue colouring are unchanged.
+% The immediately preceding athm sets \loc for the heading and local equation labels.
+% The argument package leaves the following word flush against its punctuation.
+\NewCommandCopy{\notesargument}{\argument}
+\RenewDocumentCommand{\argument}{m o m}{%
+  \IfNoValueTF{#2}{\notesargument{#1}{#3}}{\notesargument{#1}[#2]{#3}}%
+  \relax\space\ignorespaces
+}
 \ExplSyntaxOn
-\NewDocumentCommand{\prooflabel}{m}{
-  \par\Needspace{5\baselineskip}
-  \def\loc{#1}
-  \bool_gset_false:N \g_example_bool
+\RenewDocumentEnvironment{aproof}{}{
+  \par\nopagebreak[3]
   \bool_gset_true:N \g_arg_start_bool
   \tl_gclear:N \g_label_tl
   \cfclear
-}
-\RenewDocumentEnvironment{aproof}{}{
   \begin{proof}[Proof~of~\cref{\loc}]
-  \phantomsection\label{proof:\loc}
   \bool_gset_false:N \g_finishproof_bool
 }{
   \bool_if:NF \g_finishproof_bool {\finishproofthus}
@@ -51,7 +49,7 @@
 }
 \RenewDocumentCommand{\finishproofthus}{}{
   \bool_gset_true:N \g_finishproof_bool
-  The~proof~of~\cref{\loc}~is~thus~complete.
+  The~proof~of~\cref{\loc}~is~thus~completed.
 }
 \RenewDocumentCommand{\finishproofthis}{}{
   \bool_gset_true:N \g_finishproof_bool

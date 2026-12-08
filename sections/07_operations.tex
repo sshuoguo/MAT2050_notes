@@ -1,0 +1,87 @@
+\section{Algebra and bounds for the integral}\label{sec:stieltjes-operations}
+\lecturesource{Lecture 17, pp.~1--4}
+
+\subsection{Linearity in the integrand}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:stieltjes-linearity}[Linearity in the integrand]\index{Riemann--Stieltjes integral!linearity}
+Assume \cref{set:stieltjes}, let $f,g\in\mathcal R_\alpha[a,b]$, and let $r,s\in\R$.
+Then $rf+sg\in\mathcal R_\alpha[a,b]$ and
+\begin{equation}
+ \int_a^b(rf+sg)\,d\alpha=r\int_a^b f\,d\alpha+s\int_a^b g\,d\alpha.
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{\cref{prop:tagged-approximation};common refinement}
+{that there are partitions $P_n$ on which every tagged sum of $f$ and every tagged sum of $g$ approximate the respective integrals to within $1/n$.}
+\argument{linearity of the tagged sum on simultaneous tags;\cref{cor:tagged-criterion}}
+{that $rf+sg$ is integrable with the asserted value.}
+\end{aproof}
+
+\subsection{Order, constant bounds, and absolute values}
+\begin{athm}{prop}{prop:stieltjes-order}[Order and constant bounds]
+Assume \cref{set:stieltjes}, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that $m\leq f(t)\leq g(t)\leq M$ for all $t\in[a,b]$.
+Then it holds that
+\begin{equation}
+ m(\alpha(b)-\alpha(a))\leq \int_a^b f\,d\alpha
+ \leq\int_a^b g\,d\alpha\leq M(\alpha(b)-\alpha(a)).
+\end{equation}
+\end{athm}
+\begin{aproof}
+\argument{monotonicity of the lower sums with respect to the integrand;nonnegative weights}
+{that for each partition the lower sums of $m,f,g,M$ occur in this order.}
+\argument{the suprema over all partitions;\cref{ex:constant-dirichlet-integrals}}
+{that the integral bounds hold.}
+\end{aproof}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:stieltjes-products}[Products and absolute values]\index{Riemann--Stieltjes integral!products}
+Assume \cref{set:stieltjes} and let $f,g\in\mathcal R_\alpha[a,b]$.
+Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\alpha\right|\leq\int_a^b |f|\,d\alpha$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{\cref{thm:stieltjes-linearity,thm:stieltjes-composition}}[plural]
+{that $(f+g)^2$, $(f-g)^2$, and $|f|$ are integrable.}
+\argument{the identity $4fg=(f+g)^2-(f-g)^2$;\cref{thm:stieltjes-linearity}}
+{that $fg$ is integrable.}
+\argument{the bounds $-|f|\leq f\leq |f|$;\cref{prop:stieltjes-order,thm:stieltjes-linearity}}
+{that the asserted absolute-value bound holds.}
+\end{aproof}
+
+\subsection{Restriction and additivity over adjacent intervals}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:stieltjes-interval-additivity}[Additivity over adjacent intervals]\index{Riemann--Stieltjes integral!additivity over intervals}
+Assume \cref{set:stieltjes}, let $c\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
+Then $f\in\mathcal R_\alpha[a,b]$ if and only if $f|_{[a,c]}\in\mathcal R_{\alpha|_{[a,c]}}[a,c]$ and $f|_{[c,b]}\in\mathcal R_{\alpha|_{[c,b]}}[c,b]$, and in that case it holds that
+\begin{equation}
+ \int_a^b f\,d\alpha=\int_a^c f\,d\alpha+\int_c^b f\,d\alpha.
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{\cref{lem:refinement-inequality} with $c$ inserted}
+{that the lower and upper integrals can be computed over the partitions of $[a,b]$ containing $c$.}
+\argument{the independent partitions on $[a,c]$ and $[c,b]$;additivity of both sums upon taking their union}
+{that the lower integral on $[a,b]$ is the sum of the two lower integrals and the upper integral is the sum of the two upper integrals.}
+\argument{nonnegativity of both subinterval gaps}
+{that the gap on $[a,b]$ vanishes precisely when both subinterval gaps vanish, in which case the values add.}
+\end{aproof}
+
+\subsection{Nonnegative linear combinations of integrators}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:stieltjes-integrator-linearity}[Linearity in nondecreasing integrators]\index{Riemann--Stieltjes integral!linearity in the integrator}
+Assume \cref{set:stieltjes}, let $\beta\colon[a,b]\to\R$ be nondecreasing, let $f\in\mathcal R_\alpha[a,b]\cap\mathcal R_\beta[a,b]$, and let $r,s\in[0,\infty)$.
+Then $f\in\mathcal R_{r\alpha+s\beta}[a,b]$ and
+\begin{equation}
+ \int_a^b f\,d(r\alpha+s\beta)=r\int_a^b f\,d\alpha+s\int_a^b f\,d\beta.
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $\gamma=r\alpha+s\beta$, which is nondecreasing.
+\argument{\cref{prop:tagged-approximation};common refinement}
+{that there are partitions $P_n$ on which every tagged sum for $\alpha$ and every tagged sum for $\beta$ approximate the respective integrals to within $1/n$.}
+\argument{the identity $\Delta_i\gamma=r\Delta_i\alpha+s\Delta_i\beta$;\cref{cor:tagged-criterion}}
+{that $f$ is integrable with respect to $\gamma$ and has the asserted integral.}
+\end{aproof}

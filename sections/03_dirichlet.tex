@@ -3,57 +3,48 @@
 \subsection{A finite identity controlling every tail}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:abel-summation}[Summation by parts]\index{summation by parts}
-\proofin{pf:dirichlet}
-Let $A_n=\sum_{k=0}^n a_k$ and $A_{-1}=0$.
-For integers $0\leq p\leq q$,
-\[
- \sum_{n=p}^q a_nb_n
- =\sum_{n=p}^{q-1}A_n(b_n-b_{n+1})+A_qb_q-A_{p-1}b_p.
-\]
+Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, and let $A_{-1}=0$ and $A_n=\sum_{k=0}^n a_k$ for all integers $n\geq0$.
+Then for all integers $p,q$ with $0\leq p\leq q$ it holds that
+\begin{equation}
+ \sum_{n=p}^q a_nb_n=\sum_{n=p}^{q-1}A_n(b_n-b_{n+1})+A_qb_q-A_{p-1}b_p.
+\end{equation}
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the substitution $a_n=A_n-A_{n-1}$;an index shift}
+{that for $0\leq p\leq q$ it holds that
+\begin{equation}
+ \sum_{n=p}^q a_nb_n=\sum_{n=p}^q A_nb_n-\sum_{n=p-1}^{q-1}A_nb_{n+1}.
+\end{equation}}
+\argument{separation of the two endpoint terms}{that the asserted finite identity holds.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:dirichlet}[Dirichlet test]\index{Dirichlet test}
-\proofin{pf:dirichlet}
-If the partial sums $A_n=\sum_{k=0}^n a_k$ are bounded and
-$b_n\downarrow0$, then $\sum_{n=0}^\infty a_nb_n$ converges.
-If $|A_n|\leq M$ and $M>0$, every finite tail satisfies
-$|\sum_{n=p}^q a_nb_n|\leq2Mb_p$.
+Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, let $M\in(0,\infty)$, assume that for all integers $n\geq0$ it holds that $|\sum_{k=0}^n a_k|\leq M$, and assume that $(b_n)_{n\geq0}$ is nonincreasing with $b_n\to0$.
+Then $\sum_{n=0}^\infty a_nb_n$ converges and for all integers $p,q$ with $0\leq p\leq q$ it holds that $|\sum_{n=p}^q a_nb_n|\leq2Mb_p$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{\cref{prop:abel-summation};the inequalities $b_n\geq b_{n+1}\geq0$}
+{that for all integers $p,q$ with $0\leq p\leq q$ it holds that
+\begin{equation}
+ \left|\sum_{n=p}^q a_nb_n\right|
+ \leq M\left(\sum_{n=p}^{q-1}(b_n-b_{n+1})+b_q+b_p\right)=2Mb_p.
+\end{equation}}
+\argument{$b_p\to0$;\cref{thm:series-cauchy}}{that the series converges.}
+\end{aproof}
 \subsection{Alternating series and failure without monotonicity}
 \begin{athm}{cor}{cor:alternating}[Alternating series test]\index{alternating series}
-\proofin{pf:dirichlet}
-If $u_n\downarrow0$, then $\sum_{n=1}^\infty(-1)^nu_n$ converges.
-In particular, the alternating harmonic series converges conditionally.
+Let $(u_n)_{n\in\N}$ be a nonincreasing sequence in $\R$ with $u_n\to0$.
+Then $\sum_{n=1}^\infty (-1)^nu_n$ converges and it converges conditionally if $\sum_{n=1}^\infty u_n$ diverges.
 \end{athm}
+\begin{aproof}
+\argument{the partial sums of $((-1)^n)$ in $\{-1,0\}$;\cref{thm:dirichlet}}
+{that the alternating series converges.}
+\argument{the equality $|(-1)^nu_n|=u_n$;\cref{def:absolute-series}}
+{that divergence of $\sum_{n=1}^\infty u_n$ makes the convergence conditional, in particular when $u_n=1/n$.}
+\end{aproof}
 Nonnegativity and $b_n\to0$ alone do not suffice:
 take $b_{2k}=1/k$, $b_{2k-1}=0$. Then
 $\sum_{n=1}^{2K}(-1)^nb_n=\sum_{k=1}^K1/k\to+\infty$.
 This completes Lecture 6, Think 1; the missing hypothesis is monotonicity.
-\proofs{pf:dirichlet}
-\prooflabel{prop:abel-summation}\begin{aproof}
-Substitute $a_n=A_n-A_{n-1}$, then shift the second sum:
-\[
- \sum_{n=p}^q(A_n-A_{n-1})b_n
- =\sum_{n=p}^qA_nb_n-\sum_{n=p-1}^{q-1}A_nb_{n+1}.
-\]
-Separate the endpoint terms and combine the others.
-\end{aproof}
-\prooflabel{thm:dirichlet}\begin{aproof}
-A decreasing sequence tending to zero is nonnegative.
-Using \cref{prop:abel-summation} and $b_n-b_{n+1}\geq0$ gives
-\[
- \left|\sum_{n=p}^q a_nb_n\right|
- \leq M\left(\sum_{n=p}^{q-1}(b_n-b_{n+1})+b_q+b_p\right)=2Mb_p.
-\]
-Given $\varepsilon>0$, choose $N$ such that $2Mb_p<\varepsilon$
-for $p\geq N$. This controls every $q\geq p$, so
-\cref{thm:series-cauchy} proves convergence.
-\end{aproof}
-\prooflabel{cor:alternating}\begin{aproof}
-The partial sums of $(-1)^n$, $n\geq1$, lie in $\{-1,0\}$.
-Apply \cref{thm:dirichlet}, shifting the starting index if necessary.
-For $u_n=1/n$ the absolute-value series is the divergent harmonic series,
-which proves conditional convergence.
-\end{aproof}

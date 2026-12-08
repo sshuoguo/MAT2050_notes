@@ -2,123 +2,115 @@
 
 \section{Order, absolute value, and distance}\label{sec:order}
 \subsection{Number systems and order}
-We use $\N\subsetneq\Z\subsetneq\Q\subsetneq\R$, where
-$\Q=\{p/q:p\in\Z,\ q\in\N\}$. The ordered-field axioms of $\R$ are assumed.
+We use $\N\subsetneq\Z\subsetneq\Q\subsetneq\R$ and $\Q=\{p/q\colon p\in\Z,\ q\in\N\}$.
+The ordered-field axioms of $\R$ are assumed.
 For $x,y\in\R$, exactly one of $x<y$, $x=y$, $x>y$ holds.
-Positive means $x>0$; nonnegative means $x\geq0$. A statement $A\subseteq B$
-means $\forall a\in A,\ a\in B$; its negation is
-$\exists a\in A$ with $a\notin B$.
+Positive means $x>0$ and nonnegative means $x\geq0$.
+The statement $A\subseteq B$ means $\forall\,a\in A\colon a\in B$.
+Its negation is $\exists\,a\in A\colon a\notin B$.
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:order}[Elementary order rules]
-\proofin{pf:order}
-Addition preserves order. Multiplication by a positive number preserves order;
-multiplication by a negative number reverses it. In particular, if $0<x<y$,
-then $x^2<y^2$ and $1/x>1/y$.
+Let $x,y,a,k\in\R$ and assume that $x<y$.
+Then $x+a<y+a$, $kx<ky$ if $k>0$, $kx>ky$ if $k<0$, and $x^2<y^2$ and $1/x>1/y$ if $0<x$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the ordered-field axioms}[plural]{that $x+a<y+a$ and $kx<ky$ if $k>0$.}
+\argument{the inequality $y-x>0$}{that $kx-ky=(-k)(y-x)>0$ if $k<0$.}
+\argument{the inequalities $0<x<y$}[plural]{that $y^2-x^2=(y-x)(y+x)>0$ and $1/x-1/y=(y-x)/(xy)>0$.}
+\end{aproof}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sqrt2-irrational}[No rational square root of two]
-\proofin{pf:order}
-There is no $x\in\Q$ with $x^2=2$.
+Let $x\in\Q$.
+Then $x^2\neq2$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Assume for contradiction that $x^2=2$, and let $p,q\in\N$ be coprime integers such that $|x|=p/q$.
+\argument{the equality $p^2=2q^2$}{that $p$ is even.}
+\argument{the equality $(p/2)^2=q^2/2$}{that $q$ is even, in contradiction to coprimality.}
+\end{aproof}
 
 \subsection{Absolute values and triangle inequalities}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:absolute}[Absolute value]\index{absolute value}
-Let $x\in\R$. Then it holds that $|x|=x$ if $x\geq0$ and $|x|=-x$ if $x<0$.
-
-Moreover, the distance between $x$ and $y$ is $|x-y|$.
+Let $x\in\R$.
+Then we denote by $|x|$ the real number given by
+\begin{equation}
+ |x|=\begin{cases}
+ x & \colon x\geq0,\\
+ -x & \colon x<0.
+ \end{cases}
+\end{equation}
 \end{athm}
 \end{tcolorbox}
+The distance between $x,y\in\R$ is $|x-y|$.
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:absolute-rules}[Absolute-value inequalities]
-\proofin{pf:order}
-Let $r,x,c,k\in\R$ satisfy that $r>0$. Then it holds that
-\begin{align*}
+Let $r\in(0,\infty)$ and let $x,c,k\in\R$.
+Then $|kx|=|k||x|$ and it holds that
+\begin{equation}
+\begin{aligned}
  |x-c|<r &\iff c-r<x<c+r,\\
  |x-c|\leq r &\iff c-r\leq x\leq c+r,\\
- |x-c|>r &\iff x<c-r\ \text{or}\ x>c+r,\\
- |x-c|\geq r &\iff x\leq c-r\ \text{or}\ x\geq c+r.
-\end{align*}
-Moreover, $|kx|=|k||x|$.
+ |x-c|>r &\iff (x<c-r\text{ or }x>c+r),\\
+ |x-c|\geq r &\iff (x\leq c-r\text{ or }x\geq c+r).
+\end{aligned}
+\end{equation}
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{\cref{def:absolute}}{that $|x-c|<r$ is equivalent to $-r<x-c<r$, with the analogous equivalence for non-strict inequalities.}
+\argument{translation by $c$;negation of the two equivalences}{that the four displayed equivalences hold.}
+\argument{the signs of $k$ and $x$ in \cref{def:absolute}}[plural]{that $|kx|=|k||x|$.}
+\end{aproof}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:triangle}[Triangle inequality]\index{triangle inequality}
-\proofin{pf:order}
-For all $x,y\in\R$ it holds that $|x+y|\leq |x|+|y|$.
+Let $x,y\in\R$.
+Then $|x+y|\leq |x|+|y|$.
 \end{athm}
 \end{tcolorbox}
-\begin{athm}{cor}{cor:reverse-triangle}[Reverse triangle inequality]\index{reverse triangle inequality}
-\proofin{pf:order}
-For all $x,y\in\R$ it holds that
-$\bigl||x|-|y|\bigr|\leq |x\pm y|\leq |x|+|y|$.
-\end{athm}
-
-\proofs{pf:order}
-\prooflabel{prop:order}\begin{aproof}
-The addition and positive multiplication assertions are ordered-field axioms.
-From $x\leq y$ one has $-x\geq-y$ by adding $-x-y$; multiplying this
-inequality by $-k>0$ proves the rule for $k<0$. If $0<x<y$, then
-$y^2-x^2=(y-x)(y+x)>0$ and
-$1/x-1/y=(y-x)/(xy)>0$. The strict variants follow in the same way.
-\end{aproof}
-\prooflabel{prop:sqrt2-irrational}\begin{aproof}
-Suppose $x^2=2$ with $x\in\Q$. Write $|x|=p/q$ with coprime $p,q\in\N$.
-Then $p^2=2q^2$. An odd integer has odd square, so $p=2k$ for some integer
-$k$. Substitution gives $q^2=2k^2$, making $q$ even as well.
-\argument{coprimality of $p$ and $q$}{that this is impossible.}
-\end{aproof}
-\prooflabel{prop:absolute-rules}\begin{aproof}
-For $r>0$, the definition gives $|u|<r$ exactly when $-r<u<r$;
-the non-strict version is identical. Put $u=x-c$ and add $c$.
-Negating the non-strict and strict versions gives the last two equivalences.
-Checking the signs of $k$ and $x$ proves $|kx|=|k||x|$; if either is zero,
-both sides vanish.
-\end{aproof}
-\prooflabel{thm:triangle}\begin{aproof}
-Add $-|x|\leq x\leq|x|$ and $-|y|\leq y\leq|y|$ to obtain
+\begin{aproof}
+\argument{\cref{def:absolute};addition of the bounds on $x$ and $y$}{that
 \begin{equation}\llabel{eq:bounds}
  -(|x|+|y|)\leq x+y\leq |x|+|y|.
-\end{equation}
-\argument{\lref{eq:bounds};the definition of absolute value}
-{that $|x+y|\leq|x|+|y|$.}
+\end{equation}}
+\argument{\lref{eq:bounds};\cref{def:absolute}}{that $|x+y|\leq|x|+|y|$.}
 \end{aproof}
-\prooflabel{cor:reverse-triangle}\begin{aproof}
-Since $x=(x-y)+y$, \cref{thm:triangle} gives $|x|-|y|\leq|x-y|$.
-Interchanging $x$ and $y$ gives $|y|-|x|\leq|x-y|$.
-Together these inequalities prove the lower bound for $|x-y|$.
-Replace $y$ by $-y$ for the other sign. The upper bounds follow directly
-from \cref{thm:triangle}.
+\begin{athm}{cor}{cor:reverse-triangle}[Reverse triangle inequality]\index{reverse triangle inequality}
+Let $x,y\in\R$.
+Then it holds for all $\sigma\in\{-1,1\}$ that $\bigl||x|-|y|\bigr|\leq |x+\sigma y|\leq |x|+|y|$.
+\end{athm}
+\begin{aproof}
+\argument{\cref{thm:triangle};the identities $x=(x-y)+y$ and $y=(y-x)+x$}
+{that $|x|-|y|\leq|x-y|$ and $|y|-|x|\leq|x-y|$.}
+\argument{these inequalities;\cref{thm:triangle}}{that $\bigl||x|-|y|\bigr|\leq|x-y|\leq|x|+|y|$.}
+\argument{the same inequalities with $-y$ in place of $y$;the identity $|-y|=|y|$}
+{that the bounds also hold with $|x+y|$.}
 \end{aproof}
+
 %\clearpage
 \section{Bounds, suprema, and the completeness axiom}\label{sec:completeness}
 \subsection{Bounds versus extrema}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:bounds}[Upper and lower bounds]\index{bounded set!in the real line}
-Let $A\subseteq\R$, $M, m \in\R$.
-Then $M$ is an upper bound of $A$ if for all $a\in A$ it holds that $M\geq a$,
-$m$ is a lower bound of $A$ if for all $a\in A$ it holds that $m\leq a$. 
+Let $A\subseteq\R$ and let $M,m\in\R$.
+Then we call $M$ an upper bound of $A$ if for all $a\in A$ it holds that $a\leq M$, call $m$ a lower bound of $A$ if for all $a\in A$ it holds that $m\leq a$, and call $A$ bounded above or below if it has an upper or lower bound, respectively.
 \end{athm}
 \end{tcolorbox}
-The quantifiers for an upper bound are
-$\exists M\in\R\ \forall a\in A:\ a\leq M$. Unboundedness above means
-$\forall M\in\R\ \exists a\in A:\ a>M$.
+Boundedness above means $\exists\,M\in\R\ \forall\,a\in A\colon a\leq M$.
+Unboundedness above means $\forall\,M\in\R\ \exists\,a\in A\colon a>M$.
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:sup-inf}[Supremum, infimum, maximum, minimum]\index{supremum}\index{infimum}\index{maximum}\index{minimum}
-For nonempty $A\subseteq\R$, $\sup A$ is its least upper bound and $\inf A$
-is its greatest lower bound, whenever these exist in $\R$.
-A maximum is an upper bound belonging to $A$; a minimum is a lower bound
-belonging to $A$. Hence $\max A=\sup A$ exactly when $\sup A\in A$.
+Let $A\subseteq\R$ be nonempty.
+Then we denote its least real upper bound, when it exists, by $\sup A$, its greatest real lower bound, when it exists, by $\inf A$, its upper bound belonging to $A$, when it exists, by $\max A$, and its lower bound belonging to $A$, when it exists, by $\min A$.
 \end{athm}
 \end{tcolorbox}
-Here we give an example to show the relationship between suprema, infima, maxima, and minima clearly.
 \begin{center}
 \begin{tabular}{@{}ccccc@{}}\toprule
 $A$ & $\inf A$ & $\min A$ & $\sup A$ & $\max A$\\ \midrule
@@ -131,183 +123,158 @@ $(-\infty,0]$ & none in $\R$ & none & $0$ & $0$\\ \bottomrule
 
 \subsection{Completeness and approximation from inside}
 \begin{axiom}[Least-upper-bound property]\label{ax:complete}\index{completeness!least-upper-bound property}
-Every nonempty subset of $\R$ that is bounded above has a supremum in $\R$.
+Let $A\subseteq\R$ be nonempty and bounded above.
+Then there exists $s\in\R$ such that $s=\sup A$.
 \end{axiom}
 The empty set has no least real upper bound. A set unbounded above has no
 real upper bound at all. Both hypotheses of the axiom matter.
 
 \begin{athm}{cor}{cor:inf-exists}[Existence of infima]
-\proofin{pf:completeness}
-Every nonempty real set bounded below has an infimum, and
-$\inf A=-\sup(-A)$, where $-A=\{-a:a\in A\}$.
+Let $A\subseteq\R$ be nonempty and bounded below, and let $-A$ be the set given by $-A=\{-a\colon a\in A\}$.
+Then $\inf A$ exists in $\R$ and $\inf A=-\sup(-A)$.
 \end{athm}
+\begin{aproof}
+\argument{\cref{ax:complete};the fact that $-A$ is nonempty and bounded above}
+{that $u=\sup(-A)$ exists in $\R$.}
+\argument{the upper-bound property of $u$}{that for all $a\in A$ it holds that $-a\leq u$ and hence $-u\leq a$.}
+\argument{the minimality of $u$}{that for every lower bound $m$ of $A$ it holds that $u\leq -m$, hence $m\leq-u$.}
+\argument{\cref{def:sup-inf}}{that $\inf A=-u$.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sup-approx}[Approximation property of suprema and infima]
-\proofin{pf:completeness}
-Let $A\subseteq\R$ to be nonempty. Then $s=\sup A$ if and only if
-for all $\varepsilon>0$ there exists $a_\varepsilon\in A$ such that
-\[s-\varepsilon<a_\varepsilon\leq s,\]
-$t=\inf A$ if and only if
-for all $\varepsilon>0$ there exists $a_\varepsilon\in A$ such that
-\[t\leq a_\varepsilon<t+\varepsilon.\]
+Let $A\subseteq\R$ be nonempty and let $s,t\in\R$.
+Then $s=\sup A$ if and only if $s$ is an upper bound of $A$ and for all $\varepsilon>0$ there exists $a\in A$ such that $s-\varepsilon<a$, and $t=\inf A$ if and only if $t$ is a lower bound of $A$ and for all $\varepsilon>0$ there exists $a\in A$ such that $a<t+\varepsilon$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the least-upper-bound property of $s=\sup A$}
+{that for all $\varepsilon>0$ the number $s-\varepsilon$ fails to bound $A$ above.}
+Conversely, assume that $s$ bounds $A$ above and assume the approximation condition.
+\argument{the approximation condition at $\varepsilon=s-M$ for any upper bound $M<s$}
+{that there would exist $a\in A$ with $a>M$, in contradiction to the upper bound.}
+\argument{the upper-bound property of $s$;the exclusion of every smaller upper bound}
+{that $s=\sup A$.}
+\argument{the upper-bound equivalence for $-A$;\cref{cor:inf-exists}}{that the lower-bound equivalence holds.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sup-maximum}[A single approximating element]
-\proofin{pf:completeness}
-Let $A\subseteq\R$ to be nonempty and bounded above,
-let $s=\sup A$.
-Then the following statements are equivalent:
-\begin{enumerate}
-\item there exists $a\in A$ such that for all $\varepsilon>0$ it holds that $s-\varepsilon<a\leq s$;
-\item $A$ has a maximum.
-\end{enumerate}
+Let $A\subseteq\R$ be nonempty and bounded above, and let $s=\sup A$.
+Then $A$ has a maximum if and only if there exists $a\in A$ such that for all $\varepsilon>0$ it holds that $s-\varepsilon<a\leq s$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the choice $\varepsilon=(s-a)/2$ if $a<s$}
+{that a single element $a$ satisfying the inequalities for all $\varepsilon>0$ must satisfy $a=s$.}
+\argument{\cref{def:sup-inf}}{that $a=s\in A$ is equivalent to $a=\max A$.}
+\argument{the equality $a=s$}{that a maximum satisfies the stated inequalities for all $\varepsilon>0$.}
+\end{aproof}
 
-\proofs{pf:completeness}
-\prooflabel{cor:inf-exists}\begin{aproof}
-The set $-A$ is nonempty and bounded above. Let $u=\sup(-A)$.
-For every $a\in A$, $-a\leq u$, so $-u\leq a$. If $m$ is any lower
-bound of $A$, then $-m$ is an upper bound of $-A$, hence $u\leq-m$.
-Thus $m\leq-u$, proving that $-u$ is the greatest lower bound.
-\end{aproof}
-\prooflabel{prop:sup-approx}\begin{aproof}
-If $s=\sup A$, a failure of approximation would make $s-\varepsilon$
-an upper bound for some $\varepsilon>0$, contradicting minimality.
-Conversely, suppose both stated conditions hold and let $M$ be an upper
-bound. If $M<s$, take $\varepsilon=s-M$ and choose
-$a_\varepsilon>s-\varepsilon=M$, a contradiction.
-\argument{the upper-bound condition;the inequality $s\leq M$ for every upper bound $M$}
-{that $s=\sup A$.}
-Apply this equivalence to $-A$ and use \cref{cor:inf-exists} for the infimum.
-\end{aproof}
-\prooflabel{prop:sup-maximum}\begin{aproof}
-If a single $a$ works and $a<s$, then $\varepsilon=(s-a)/2$ makes
-$s-\varepsilon>a$, a contradiction. Thus $a=s\in A$, so $a=\max A$.
-Conversely, the choice $a=\max A=s$ works for every $\varepsilon>0$.
-\end{aproof}
 
 \section{Constructing positive roots}\label{sec:roots}
-%\lecturesource{Lecture 1, pp.~5--6, including Think 2}
-\subsection{Square root and integer roots}
+\lecturesource{Lecture 1, pp.~5--6}
+\subsection{Existence of the positive square root of two}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sqrt2}[Existence of the positive square root of two]\index{square root of two}
-\proofin{pf:roots}
-There is exactly one positive real number $m$ with $m^2=2$. It is
-$m=\sup\{x\in\R:x^2<2\}$ and is denoted by $\sqrt2$.
+Let $A$ be the set given by $A=\{x\in[0,\infty)\colon x^2<2\}$.
+Then there exists a unique $s\in(0,\infty)$ such that $s^2=2$, and $s=\sup A$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{membership of $1$ in $A$;the upper bound $2$;\cref{ax:complete}}
+{that $s=\sup A$ exists and $1\leq s\leq2$.}
+Assume first that $s^2<2$ and let $h\in(0,\min\{1,(2-s^2)/(2s+1)\})$.
+\argument{the bound $h^2<h$}{that $(s+h)^2<s^2+(2s+1)h<2$, in contradiction to $s$ being an upper bound.}
+Assume next that $s^2>2$ and let $h\in(0,\min\{s/2,(s^2-2)/(2s)\})$.
+\argument{the choice of $h$;\cref{prop:sup-approx}}
+{that $(s-h)^2>2$ and there exists $a\in A$ with $a>s-h>0$.}
+\argument{\cref{prop:order};the inequalities $a>s-h$ and $(s-h)^2>2$}
+{that $a^2>2$, in contradiction to $a\in A$.}
+\argument{the two contradictions;strict monotonicity of the square on $(0,\infty)$}
+{that $s$ is the unique positive square root of $2$.}
+\end{aproof}
+\subsection{Positive integer roots and the product formula}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:integer-roots}[Positive integer roots]\index{roots!positive integer}
-\proofin{pf:roots}
-Let $c\in\R$, $k\in\N$ satisfy that $c>0$. Then there exists exactly one $u>0$ satisfy that $u^k=c$ and it holds that
-\[
- \sqrt[k]{c}=\sup\{x\in\R:x^k<c\}.
-\]
-Moreover, for $c,d>0$ it holds that $\sqrt[k]{cd}=\sqrt[k]{c}\sqrt[k]{d}$.
+Let $k\in\N$ and let $c,d\in(0,\infty)$.
+Then there exists a unique $u\in(0,\infty)$ such that $u^k=c$, it is given by $u=\sup\{x\in[0,\infty)\colon x^k<c\}$, and the resulting roots satisfy $\sqrt[k]{cd}=\sqrt[k]{c}\sqrt[k]{d}$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $A=\{x\in[0,\infty)\colon x^k<c\}$ and let $r=\min\{1,c/2\}$.
+\argument{membership of $r$ in $A$;the upper bound $1+c$;\cref{ax:complete}}
+{that $u=\sup A$ exists and $u\geq r>0$.}
+\argument{factorization of $x^k-u^k$}{that for all $x\in[0,\infty)$ with $|x-u|<1$ it holds that
+\begin{equation}\llabel{eq:power-bound}
+ |x^k-u^k|
+ =|x-u|\sum_{j=0}^{k-1}x^{k-1-j}u^j
+ \leq k(u+1)^{k-1}|x-u|.
+\end{equation}}
+Let $C=k(u+1)^{k-1}$. If $u^k<c$, let $h\in(0,\min\{1,(c-u^k)/C\})$.
+\argument{\lref{eq:power-bound}}{that $(u+h)^k<c$, in contradiction to $u$ being an upper bound.}
+If $u^k>c$, let $h\in(0,\min\{1,u/2,(u^k-c)/C\})$.
+\argument{\lref{eq:power-bound};\cref{prop:sup-approx}}
+{that $(u-h)^k>c$ and there is $x\in A$ with $x>u-h>0$.}
+\argument{strict monotonicity of positive integer powers}{that $x^k>c$, in contradiction to $x\in A$.}
+\argument{the two contradictions;strict monotonicity}{that $u$ is the unique positive root.}
+\argument{uniqueness;the equality $(\sqrt[k]{c}\sqrt[k]{d})^k=cd$}
+{that $\sqrt[k]{cd}=\sqrt[k]{c}\sqrt[k]{d}$.}
+\end{aproof}
 %\strategy{Use completeness to produce a candidate. If its power is too
 %small, perturb to the right; if too large, perturb to the left.
 %Only algebra and order are used, so continuity is not assumed in constructing
 %these numbers.}
 
-\proofs{pf:roots}
-\prooflabel{thm:sqrt2}\begin{aproof}
-Let $A=\{x:x^2<2\}$. Since $1\in A$ and $2$ is an upper bound,
-completeness gives $m=\sup A$ with $1\leq m\leq2$.
-If $m^2<2$, choose
-$0<h<\min\{1,(2-m^2)/(2m+1)\}$. Then
-$(m+h)^2<m^2+(2m+1)h<2$, so $m+h\in A$, contradicting the upper bound.
-If $m^2>2$, choose
-$0<h<\min\{m/2,(m^2-2)/(2m)\}$. Then $m-h>0$ and
-$(m-h)^2>m^2-2mh>2$. By \cref{prop:sup-approx}, some $a\in A$
-satisfies $a>m-h>0$, implying $a^2>2$, again a contradiction.
-Thus $m^2=2$. If $u,v>0$ and $u^2=v^2=2$, then
-$(u-v)(u+v)=0$ and $u+v>0$, so $u=v$.
-\end{aproof}
-\prooflabel{prop:integer-roots}\begin{aproof}
-The case $k=1$ is immediate. For $k\geq2$, put $A=\{x:x^k<c\}$.
-The positive number $r=\min\{1,c/2\}$ belongs to $A$, and $1+c$ is an
-upper bound: $x\geq1+c$ implies $x^k\geq x>c$.
-Hence $u=\sup A$ exists and $u\geq r>0$. For $x\geq0$ with $|x-u|<1$,
-\begin{equation}\llabel{eq:power-bound}
- |x^k-u^k|
- =|x-u|\sum_{j=0}^{k-1}x^{k-1-j}u^j
- \leq C|x-u|,\qquad C=k(u+1)^{k-1}>0.
-\end{equation}
-If $u^k<c$, choose $0<h<\min\{1,(c-u^k)/C\}$.
-Then \lref{eq:power-bound} gives $(u+h)^k<c$, contradicting $u=\sup A$.
-If $u^k>c$, choose $0<h<\min\{1,u/2,(u^k-c)/C\}$.
-Now $u-h>0$ and $(u-h)^k>c$. An element of $A$ strictly greater
-than $u-h$, supplied by \cref{prop:sup-approx}, contradicts this inequality
-because positive integer powers are strictly increasing on $(0,\infty)$.
-Thus $u^k=c$. Strict increase also proves uniqueness.
-Finally $(\sqrt[k]{c}\sqrt[k]{d})^k=cd$ and the product is positive;
-uniqueness identifies it with $\sqrt[k]{cd}$.
-\end{aproof}
 
 \section{Archimedean property, integer part, and density}\label{sec:density}
 %\lecturesource{Lecture 1, pp.~6--7, including Think 3; Lecture 4, p.~6}
 \subsection{Archimedean property and the floor function}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:archimedean}[Archimedean property]\index{Archimedean property}
-\proofin{pf:density}
-Let $x,y\in\R$ satisfy that $x>0$. Then there exists
-$n\in\N$ such that $nx>y$.
-%In particular, $\N$ is unbounded above in $\R$.
+Let $x\in(0,\infty)$ and let $y\in\R$.
+Then there exists $n\in\N$ such that $nx>y$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Assume for contradiction that $A=\{nx\colon n\in\N\}$ is bounded above by $y$.
+\argument{\cref{ax:complete,prop:sup-approx};$x>0$}
+{that there exists $n\in\N$ such that $\sup A-x<nx\leq\sup A$.}
+\argument{the strict lower inequality}{that $(n+1)x>\sup A$, in contradiction to $(n+1)x\in A$.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:floor}[Integer part]\index{floor function}
-\proofin{pf:density}
-Let $a\in\R$. Then there exists a unique $m\in\Z$ satisfy that $m\leq a<m+1$.
-Moreover, this integer is denoted by $\lfloor a\rfloor$.
+Let $a\in\R$.
+Then there exists a unique $m\in\Z$ such that $m\leq a<m+1$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $N\in\N$ satisfy $N>|a|$, and let $F=\{k\in\Z\colon -N\leq k\leq N,\ k\leq a\}$.
+\argument{finiteness of $F$;$-N\in F$}{that $m=\max F$ exists and $m\leq a$.}
+\argument{the bound $m<N$;the maximality of $m$}
+{that $m+1\leq N$ and $m+1\notin F$, and hence that $a<m+1$.}
+\argument{the separation of distinct integers by at least $1$}
+{that two distinct integers cannot satisfy $m\leq a<m+1$.}
+\end{aproof}
 \subsection{Rational and irrational approximation}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:rational-density}[Density of the rational numbers]\index{density!of rational numbers}
-\proofin{pf:density}
-Every interval $(a,b)$ with $a<b$ contains a rational number.
+Let $a,b\in\R$ and assume that $a<b$.
+Then there exists $q\in\Q$ such that $a<q<b$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $n\in\N$ satisfy $n(b-a)>1$, and let $m=\lfloor na\rfloor+1$.
+\argument{\cref{prop:floor};the choice of $n$}{that $na<m\leq na+1<nb$.}
+\argument{division by $n>0$}{that $m/n\in\Q\cap(a,b)$.}
+\end{aproof}
 \begin{athm}{cor}{cor:irrational-density}[Density of the irrational numbers]
-\proofin{pf:density}
-Every nonempty open real interval contains an irrational number.
+Let $a,b\in\R$ and assume that $a<b$.
+Then there exists $x\in\R\setminus\Q$ such that $a<x<b$.
 \end{athm}
+\begin{aproof}
+Let $q\in\Q\cap(a-\sqrt2,b-\sqrt2)$, whose existence follows from \cref{thm:rational-density}.
+\argument{the choice of $q$;\cref{prop:sqrt2-irrational}}
+{that $q+\sqrt2\in(a,b)\setminus\Q$.}
+\end{aproof}
 Once convergence is defined in \cref{sec:seq-limits}, the rational-density
 statement also gives rational sequences tending to every real number; see
 \cref{prop:rational-approx}.
-
-\proofs{pf:density}
-\prooflabel{prop:archimedean}\begin{aproof}
-If $nx\leq y$ for every $n\in\N$, the set $A=\{nx:n\in\N\}$ has a real
-supremum $s$. Choose $n$ with $s-x<nx\leq s$ by
-\cref{prop:sup-approx}. Then $(n+1)x>s$ but $(n+1)x\in A$, a contradiction.
-Taking $x=1$ proves the last assertion.
-\end{aproof}
-\prooflabel{prop:floor}\begin{aproof}
-Choose $N\in\N$ with $N>|a|$ by \cref{prop:archimedean}.
-The finite nonempty set
-$F=\{k\in\Z:-N\leq k\leq N,\ k\leq a\}$ has a maximum $m$.
-Since $m\leq a<N$, one has $m+1\leq N$. If $a\geq m+1$, then
-$m+1\in F$, contradicting maximality. Thus $m\leq a<m+1$.
-Two distinct such integers, say $m<\ell$, would satisfy
-$m+1\leq\ell\leq a<m+1$, which is impossible.
-\end{aproof}
-\prooflabel{thm:rational-density}\begin{aproof}
-Choose $n\in\N$ with $n(b-a)>1$ and put $m=\lfloor na\rfloor+1$.
-The integer-part inequalities imply
-\[
- na<m\leq na+1<nb.
-\]
-Dividing by $n>0$ gives $a<m/n<b$, and $m/n\in\Q$.
-This argument includes negative $a$ and the case $na\in\Z$.
-\end{aproof}
-\prooflabel{cor:irrational-density}\begin{aproof}
-Choose $q\in\Q\cap(a-\sqrt2,b-\sqrt2)$ by \cref{thm:rational-density}.
-Then $q+\sqrt2\in(a,b)$ is irrational: otherwise subtracting $q$
-would contradict \cref{prop:sqrt2-irrational,thm:sqrt2}.
-\end{aproof}

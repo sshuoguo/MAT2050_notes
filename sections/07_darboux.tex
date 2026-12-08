@@ -1,0 +1,177 @@
+\section{Darboux sums and Riemann--Stieltjes integrability}\label{sec:stieltjes-criteria}
+\lecturesource{Lecture 15, pp.~4--6 and Lecture 16, pp.~1--6}
+
+\begin{athm}{setting}{set:stieltjes}[Interval and integrator]
+Let $a,b\in\R$ with $a<b$ and let $\alpha\colon[a,b]\to\R$ be nondecreasing.
+\end{athm}
+
+\subsection{Partitions, mesh, and weighted upper and lower sums}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:stieltjes-partition}[Partition and mesh]\index{partition!of an interval}\index{mesh of a partition}
+Let $a,b\in\R$ with $a<b$, let $n\in\N$, and let $t_0,\ldots,t_n\in[a,b]$ satisfy $a=t_0<t_1<\cdots<t_n=b$.
+Then we call $P=\{t_0,\ldots,t_n\}$ a partition of $[a,b]$ and denote its mesh by $\|P\|=\max_{1\leq i\leq n}(t_i-t_{i-1})$.
+\end{athm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:darboux-sums}[Lower sum, upper sum, and gap]\index{Darboux sums}
+Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$, and let $\Delta_i\alpha=\alpha(t_i)-\alpha(t_{i-1})$ for all $i\in\{1,\ldots,n\}$.
+Then we denote the lower sum, upper sum, and gap by
+\begin{equation}
+\begin{aligned}
+ L(P,f,\alpha)&=\sum_{i=1}^n\left(\inf_{t\in[t_{i-1},t_i]}f(t)\right)\Delta_i\alpha,\\
+ U(P,f,\alpha)&=\sum_{i=1}^n\left(\sup_{t\in[t_{i-1},t_i]}f(t)\right)\Delta_i\alpha,\\
+ D(P,f,\alpha)&=U(P,f,\alpha)-L(P,f,\alpha).
+\end{aligned}
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+
+\subsection{Lower and upper integrals}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:stieltjes-integrability}[Riemann--Stieltjes and Riemann integrability]\index{Riemann--Stieltjes integral}\index{Riemann integral}
+Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be bounded.
+Then we denote the supremum of all lower sums and the infimum of all upper sums by $\underline I_\alpha(f)$ and $\overline I_\alpha(f)$, respectively, write $f\in\mathcal R_\alpha[a,b]$ if they agree and denote the common value by $\int_a^b f\,d\alpha$, and for $\alpha=\mathrm{id}_{[a,b]}$ write $\mathcal R[a,b]$ and $\int_a^b f(t)\,dt$.
+\end{athm}
+\end{tcolorbox}
+
+\begin{athm}{example}{ex:constant-dirichlet-integrals}[Constants and the Dirichlet function]
+Assume \cref{set:stieltjes}, let $c\in\R$, and let $f\colon[a,b]\to\R$ be the indicator function of $[a,b]\cap\Q$.
+Then the constant function $c$ is integrable with $\int_a^b c\,d\alpha=c(\alpha(b)-\alpha(a))$, and $\underline I_\alpha(f)=0$ and $\overline I_\alpha(f)=\alpha(b)-\alpha(a)$.
+\end{athm}
+\begin{aproof}
+\argument{the equality of both sums to $c\sum_i\Delta_i\alpha$ for constants}
+{that the integral of a constant is $c(\alpha(b)-\alpha(a))$.}
+\argument{\cref{thm:rational-density,cor:irrational-density};the nondegenerate subintervals of a partition}
+{that each infimum of $f$ is $0$ and each supremum is $1$, so every lower sum is $0$ and every upper sum is $\alpha(b)-\alpha(a)$.}
+\end{aproof}
+
+\subsection{Refinement and bounds for the integrals}
+\begin{athm}{definition}{def:refinement}[Refinement of partitions]
+Let $P$ and $Q$ be partitions of the same interval.
+Then we call $Q$ a refinement of $P$ if $P\subseteq Q$.
+\end{athm}
+
+\begin{athm}{lemma}{lem:refinement-inequality}[Monotonicity under refinement]
+Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, let $P$ be a partition of $[a,b]$, and let $Q$ be a refinement of $P$.
+Then it holds that
+\begin{equation}
+ L(P,f,\alpha)\leq L(Q,f,\alpha)\leq U(Q,f,\alpha)\leq U(P,f,\alpha).
+\end{equation}
+\end{athm}
+\begin{aproof}
+Let $u<s<v$ with $[u,v]$ a partition subinterval and consider inserting $s$.
+\argument{restriction to $[u,s]$ and $[s,v]$}
+{that the two new infima are at least the old infimum and the two new suprema are at most the old supremum.}
+\argument{nonnegativity of $\alpha(s)-\alpha(u)$ and $\alpha(v)-\alpha(s)$;their sum being $\alpha(v)-\alpha(u)$}
+{that the new lower contribution is at least the old one and the new upper contribution is at most the old one.}
+\argument{finitely many such insertions;the comparison of infima and suprema}
+{that the entire chain holds.}
+\end{aproof}
+
+\begin{athm}{prop}{prop:darboux-bounds}[Comparison across arbitrary partitions]
+Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be bounded.
+Then for all partitions $P,Q$ of $[a,b]$ it holds that
+\begin{equation}
+ L(P,f,\alpha)\leq\underline I_\alpha(f)\leq\overline I_\alpha(f)\leq U(Q,f,\alpha).
+\end{equation}
+\end{athm}
+\begin{aproof}
+\argument{\cref{lem:refinement-inequality} with $P\cup Q$ as a common refinement}
+{that $L(P,f,\alpha)\leq U(Q,f,\alpha)$ for every pair of partitions.}
+\argument{the supremum over $P$ and then the infimum over $Q$}
+{that $\underline I_\alpha(f)\leq\overline I_\alpha(f)$, with the outer inequalities given by their definitions.}
+\end{aproof}
+
+\subsection{The Darboux criterion}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:darboux-criterion}[Darboux criterion]\index{Darboux criterion}
+Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be bounded.
+Then $f\in\mathcal R_\alpha[a,b]$ if and only if for all $\varepsilon>0$ there is a partition $P$ of $[a,b]$ such that $D(P,f,\alpha)<\varepsilon$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Assume first that $I=\underline I_\alpha(f)=\overline I_\alpha(f)$ and let $\varepsilon>0$.
+\argument{\cref{prop:sup-approx}}{that there are partitions $P_1,P_2$ with $L(P_1,f,\alpha)>I-\varepsilon/2$ and $U(P_2,f,\alpha)<I+\varepsilon/2$.}
+\argument{\cref{lem:refinement-inequality} on $P_1\cup P_2$}
+{that $D(P_1\cup P_2,f,\alpha)<\varepsilon$.}
+\argument{the bound $0\leq\overline I_\alpha(f)-\underline I_\alpha(f)\leq D(P,f,\alpha)$ for every $P$;\cref{lem:arbitrary-error}}
+{that the existence of arbitrarily small gaps implies integrability.}
+\end{aproof}
+
+\subsection{Tagged sums and a common sequence of partitions}
+\begin{athm}{definition}{def:tagged-sum}[Tagged sum]\index{tagged sum}
+Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, let $P=\{t_0,\ldots,t_n\}$ be a partition, and let $\xi_i\in[t_{i-1},t_i]$ for all $i\in\{1,\ldots,n\}$.
+Then we call $\xi=(\xi_1,\ldots,\xi_n)$ a choice of tags and denote the tagged sum by
+\begin{equation}
+ S(P,f,\alpha;\xi)=\sum_{i=1}^n f(\xi_i)\Delta_i\alpha.
+\end{equation}
+\end{athm}
+
+\begin{athm}{prop}{prop:tagged-approximation}[Uniform approximation over refinements and tags]
+Assume \cref{set:stieltjes} and let $f\in\mathcal R_\alpha[a,b]$.
+Then for all $\varepsilon>0$ there exists a partition $P$ such that for every refinement $Q$ of $P$ and every choice of tags $\xi$ on $Q$ it holds that
+\begin{equation}
+ \left|S(Q,f,\alpha;\xi)-\int_a^b f\,d\alpha\right|<\varepsilon.
+\end{equation}
+\end{athm}
+\begin{aproof}
+Let $\varepsilon>0$ and let $P$ have Darboux gap less than $\varepsilon$.
+\argument{nonnegativity of all weights;\cref{prop:darboux-bounds,lem:refinement-inequality}}
+{that on every refinement $Q$ both the integral and all tagged sums lie in $[L(Q,f,\alpha),U(Q,f,\alpha)]$ of length less than $\varepsilon$.}
+\end{aproof}
+
+\begin{athm}{cor}{cor:tagged-criterion}[Integrability via all tags on one partition sequence]
+Assume \cref{set:stieltjes}, let $f\colon[a,b]\to\R$ be bounded, and let $J\in\R$.
+Then $f\in\mathcal R_\alpha[a,b]$ with $\int_a^b f\,d\alpha=J$ if and only if there exists a sequence $(P_n)_{n\in\N}$ of partitions of $[a,b]$ such that for every sequence of choices of tags $(\xi^{(n)})_{n\in\N}$ with $\xi^{(n)}$ on $P_n$ for each $n$ it holds that $S(P_n,f,\alpha;\xi^{(n)})\to J$.
+\end{athm}
+\begin{aproof}
+\argument{\cref{prop:tagged-approximation} at accuracy $1/n$}
+{that integrability with value $J$ yields one sequence of partitions which works for all tags.}
+Conversely, let $(P_n)$ satisfy the convergence property and let $A=\alpha(b)-\alpha(a)$.
+\argument{approximation of each subinterval supremum and infimum within $1/n$}
+{that on $P_n$ there are tagged sums $S_n^+$ and $S_n^-$ with $0\leq U(P_n,f,\alpha)-S_n^+\leq A/n$ and $0\leq S_n^- - L(P_n,f,\alpha)\leq A/n$.}
+\argument{the convergence of both tagged sums to $J$;\cref{prop:darboux-bounds}}
+{that $\underline I_\alpha(f)=\overline I_\alpha(f)=J$.}
+\end{aproof}
+
+When $\alpha(b)>\alpha(a)$, the Dirichlet function in \cref{ex:constant-dirichlet-integrals} has tagged sums identically $0$ for irrational tags and identically $\alpha(b)-\alpha(a)$ for rational tags.
+
+\subsection{Continuous functions and continuous compositions}
+\subsubsection{Uniform continuity and the mesh}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:continuous-integrable}[Integrability of continuous functions]
+Assume \cref{set:stieltjes} and let $f\colon[a,b]\to\R$ be continuous.
+Then $f\in\mathcal R_\alpha[a,b]$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $\varepsilon>0$ and let $A=\alpha(b)-\alpha(a)$.
+\argument{\cref{thm:heine-cantor}}{that for some $\delta>0$ any two values of $f$ at arguments less than $\delta$ apart differ by less than $\varepsilon/(A+1)$.}
+\argument{a partition $P$ with mesh less than $\delta$;\cref{def:darboux-sums}}
+{that $D(P,f,\alpha)\leq \varepsilon A/(A+1)<\varepsilon$.}
+\argument{\cref{thm:darboux-criterion}}{that $f$ is integrable.}
+\end{aproof}
+
+\subsubsection{Oscillation estimates for compositions}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:stieltjes-composition}[Continuous composition]
+Assume \cref{set:stieltjes}, let $f\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$ with $m\leq M$, assume that $f(t)\in[m,M]$ for all $t\in[a,b]$, and let $\varphi\colon[m,M]\to\R$ be continuous.
+Then $\varphi\circ f\in\mathcal R_\alpha[a,b]$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $h=\varphi\circ f$, let $C=\max_{u\in[m,M]}|\varphi(u)|$, let $A=\alpha(b)-\alpha(a)$, and fix $\varepsilon>0$.
+Let $\delta>0$ be a uniform radius for $\varphi$ at accuracy $\varepsilon/[2(A+1)]$.
+For a partition $P$ let $\omega_i^f$ and $\omega_i^h$ be the oscillations of $f$ and $h$ on $[t_{i-1},t_i]$.
+\argument{the choice of $\delta$;the bound $|h|\leq C$}
+{that $\omega_i^h\leq\varepsilon/[2(A+1)]$ if $\omega_i^f<\delta$, and $\omega_i^h\leq2C$ for every $i$.}
+\argument{$\delta\sum_{\omega_i^f\geq\delta}\Delta_i\alpha\leq D(P,f,\alpha)$}
+{that for every partition $P$ it holds that
+\begin{equation}
+ D(P,h,\alpha)
+ \leq \frac{\varepsilon A}{2(A+1)}+\frac{2C}{\delta}D(P,f,\alpha).
+\end{equation}}
+\argument{\cref{thm:darboux-criterion} applied to $f$ at accuracy $\delta\varepsilon/[4(C+1)]$ and then to $h$}
+{that $h$ is integrable.}
+\end{aproof}

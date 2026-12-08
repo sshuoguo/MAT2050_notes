@@ -1,0 +1,63 @@
+\section{Infinite limits and L'Hôpital's rule}\label{sec:lhopital}
+\lecturesource{Lecture 14, pp.~1--3}
+
+\subsection{Infinite limits at finite points}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:infinite-function-limit}[Infinite function limits]\index{infinite limits!functions}
+Let $E\subseteq\R$, let $a\in E'$, let $f\colon E\to\R$, and let $\sigma\in\{-1,1\}$.
+Then we write $\lim_{x\to a,\,x\in E}f(x)=\sigma\infty$ if for all $M>0$ there exists $\delta>0$ such that for all $x\in E$ with $0<|x-a|<\delta$ it holds that $\sigma f(x)>M$, and write an infinite right- or left-hand limit if the same condition holds on $E\cap(a,\infty)$ or $E\cap(-\infty,a)$, respectively, and $a$ is a limit point of the corresponding set.
+\end{athm}
+\end{tcolorbox}
+
+\subsection{The quotient form of the Cauchy mean value theorem}
+\begin{athm}{lemma}{lem:secant-ratio}[Nonvanishing derivative and secant ratios]
+Let $a,b\in\R$ with $a<b$, let $f,g\colon(a,b)\to\R$ be differentiable, and assume that for all $t\in(a,b)$ it holds that $g'(t)\neq0$.
+Then $g$ is injective and for all $x,y\in(a,b)$ with $x<y$ there exists $\xi\in(x,y)$ such that
+\begin{equation}
+ \frac{f(x)-f(y)}{g(x)-g(y)}=\frac{f'(\xi)}{g'(\xi)}.
+\end{equation}
+\end{athm}
+\begin{aproof}
+\argument{\cref{cor:mvt};nonvanishing of $g'$}
+{that $g(x)\neq g(y)$ whenever $x<y$ in $(a,b)$.}
+\argument{\cref{thm:cauchy-mvt} on $[x,y]$;nonvanishing of both denominators}
+{that the stated quotient identity holds.}
+\end{aproof}
+
+\subsection{Vanishing numerators and denominators, and unbounded denominators}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:lhopital}[L'Hôpital's rule]\index{L'Hôpital's rule}
+Let $a,b\in\R$ with $a<b$, let $f,g\colon(a,b)\to\R$ be differentiable, let $L\in\Rbar$, assume that $g'(x)\neq0$ for all $x\in(a,b)$, assume that $\lim_{x\to a+}f'(x)/g'(x)=L$, and assume that either $\lim_{x\to a+}f(x)=\lim_{x\to a+}g(x)=0$ or $\lim_{x\to a+}|g(x)|=+\infty$.
+Then there exists $r\in(0,b-a)$ such that $g(x)\neq0$ for all $x\in(a,a+r)$ and $\lim_{x\to a+} f(x)/g(x)=L$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{injectivity of $g$ in \cref{lem:secant-ratio}}
+{that $g$ has at most one zero and is nonzero on some interval $(a,a+r)$.}
+Let $Q(x,y)=[f(x)-f(y)]/[g(x)-g(y)]$ for distinct $x,y\in(a,a+r)$.
+\argument{\cref{lem:secant-ratio}}{that any bound for $f'/g'$ on a right neighbourhood of $a$ holds for $Q(x,y)$ when both points lie in that neighbourhood.}
+
+\medskip
+\noindent\emph{The two limits are zero.}
+\argument{the limit $Q(x,y)\to f(x)/g(x)$ when $x$ is fixed and $y\to a+$}
+{that a bound $|Q(x,y)-L|<\varepsilon/2$ implies $|f(x)/g(x)-L|\leq\varepsilon/2$ when $L$ is finite, and a bound $Q(x,y)>T+1$ implies $f(x)/g(x)\geq T+1$ when $L=+\infty$.}
+\argument{the preceding bounds and the limit of $f'/g'$}[plural]{that $f/g\to L$ in these two cases.}
+
+\medskip
+\noindent\emph{The denominator has unbounded magnitude in the limit.}
+\argument{rearrangement of the equality $f(x)-f(y)=[g(x)-g(y)]Q(x,y)$}
+{that for all $a<x<y<a+r$ it holds that
+\begin{equation}\llabel{eq:fixed-point}
+ \frac{f(x)}{g(x)}
+ =\left(1-\frac{g(y)}{g(x)}\right)Q(x,y)+\frac{f(y)}{g(x)}.
+\end{equation}}
+For finite $L$ and given $\varepsilon>0$, fix $y$ sufficiently close to $a$ that $|Q(x,y)-L|<\varepsilon/4$ whenever $a<x<y$.
+\argument{\lref{eq:fixed-point};$|g(x)|\to+\infty$}
+{that when $x$ is sufficiently close to $a$, the factor $1-g(y)/g(x)$ has absolute value less than $2$ and the error $|f(y)-Lg(y)|/|g(x)|$ is less than $\varepsilon/2$, so $|f(x)/g(x)-L|<\varepsilon$.}
+For $L=+\infty$ and given $T>0$, fix $y$ such that $Q(x,y)>2(T+1)$ for all $a<x<y$.
+\argument{\lref{eq:fixed-point};$|g(x)|\to+\infty$}
+{that for $x$ sufficiently close to $a$ the factor exceeds $1/2$ and the last term exceeds $-1$, so $f(x)/g(x)>T$.}
+\argument{the result for $-f$ and $g$ when $L=-\infty$}{that the negative infinite case holds in both denominator regimes.}
+\end{aproof}
+
+For a left-hand limit, replace $f(t)$ and $g(t)$ by $f(-t)$ and $g(-t)$ on the reflected interval. A two-sided limit at a finite point follows if the two one-sided results agree.

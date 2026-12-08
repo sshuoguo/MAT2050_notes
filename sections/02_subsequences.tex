@@ -1,17 +1,10 @@
-\section{Lower and upper limits; subsequences}\label{sec:subsequences}
+\section{Lower and upper limits and subsequences}\label{sec:subsequences}
 \lecturesource{Lecture 3, pp.~3--7, including Think 2--3; Lecture 4, p.~3}
 \subsection{Tail infima and suprema}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:limsup}[Liminf and limsup]\index{liminf}\index{limsup}
-Use the extended ordered line $\Rbar=\R\cup\{-\infty,+\infty\}$.
-For a real sequence define
-\[
- a_n=\inf_{k\geq n}u_k,\qquad b_n=\sup_{k\geq n}u_k,\qquad
- \liminf_{n\to\infty}u_n=\sup_n a_n,\quad
- \limsup_{n\to\infty}u_n=\inf_n b_n.
-\]
-Unbounded tails have infimum $-\infty$ or supremum $+\infty$, as appropriate.
-All these quantities exist in the extended order.
+Let $(u_n)_{n\in\N}$ be a real sequence, and let $(a_n)_{n\in\N}$ and $(b_n)_{n\in\N}$ satisfy $a_n=\inf\{u_k\colon k\geq n\}$ and $b_n=\sup\{u_k\colon k\geq n\}$ in $\Rbar=\R\cup\{-\infty,+\infty\}$ for all $n\in\N$.
+Then we denote $\sup\{a_n\colon n\in\N\}$ by $\liminf_{n\to\infty}u_n$ and $\inf\{b_n\colon n\in\N\}$ by $\limsup_{n\to\infty}u_n$.
 \end{athm}
 \end{tcolorbox}
 For $(-1)^n$, the lower and upper limits are $-1,1$; for $u_n=n$, both are
@@ -20,62 +13,92 @@ Finite changes leave all sufficiently late tail sets unchanged.
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:tail-bounds}[Monotone tail bounds and eventual estimates]
-\proofin{pf:subsequences}
-If $(u_n)$ is bounded, then $a_n,b_n$ are real,
-$a_n\uparrow A=\liminf u_n$, $b_n\downarrow B=\limsup u_n$, and $A\leq B$.
-For every $\varepsilon>0$, eventually
-$A-\varepsilon<u_n<B+\varepsilon$.
-If eventually $L\leq u_n\leq U$, then $L\leq A\leq B\leq U$.
+Let $(u_n)_{n\in\N}$ be a bounded real sequence, let $a_n,b_n$ be its tail infimum and supremum for all $n\in\N$, let $A=\liminf_n u_n$ and $B=\limsup_n u_n$, and let $L,U\in\R$.
+Then $a_n$ is nondecreasing with limit $A$, $b_n$ is nonincreasing with limit $B$, $A\leq B$, for all $\varepsilon>0$ there exists $N\in\N$ such that $A-\varepsilon<u_n<B+\varepsilon$ for all $n\geq N$, and if $L\leq u_n\leq U$ on a tail, then $L\leq A\leq B\leq U$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{inclusion of successive tail sets;boundedness of $(u_n)$;\cref{thm:monotone}}
+{that $a_n$ and $b_n$ are monotone in the stated directions and converge to $A$ and $B$.}
+\argument{the inequalities $a_n\leq u_n\leq b_n$;the limits of $(a_n)$ and $(b_n)$}
+{that $A\leq B$ and for all $\varepsilon>0$ the inequalities $A-\varepsilon<a_n\leq u_n\leq b_n<B+\varepsilon$ hold on a common tail.}
+\argument{the eventual bounds $L\leq a_n$ and $b_n\leq U$ when $L\leq u_n\leq U$ eventually;\cref{prop:order-limits}}
+{that $L\leq A\leq B\leq U$ in that case.}
+\end{aproof}
+\subsection{Convergence and equality of the lower and upper limits}
 \begin{tcolorbox}[resultbox]
-\begin{athm}{theorem}{thm:liminf-limsup}[Convergence criterion using lower and upper limits]
-\proofin{pf:subsequences}
-A bounded real sequence converges if and only if its liminf and limsup agree.
-Their common value is its limit.
+\begin{athm}{theorem}{thm:liminf-limsup}[Convergence criterion for the lower and upper limits]
+Let $(u_n)_{n\in\N}$ be a bounded real sequence and let $L\in\R$.
+Then $u_n\to L$ if and only if $\liminf_n u_n=\limsup_n u_n=L$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the eventual estimates of \cref{prop:tail-bounds}}[plural]
+{that $u_n\to L$ if the two tail limits equal $L$.}
+\argument{\cref{prop:tail-bounds};the eventual bounds $L-\varepsilon<u_n<L+\varepsilon$ if $u_n\to L$}
+{that for all $\varepsilon>0$ it holds that $L-\varepsilon\leq\liminf_n u_n\leq\limsup_n u_n\leq L+\varepsilon$.}
+\argument{\cref{lem:arbitrary-error}}{that both tail limits equal $L$ in the converse direction.}
+\end{aproof}
 
-\subsection{Subsequences and Bolzano--Weierstrass}
+\subsection{Subsequences and their limit points}
+\subsubsection{Subsequence indices and inherited limits}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:subsequence}[Subsequence]\index{subsequence}
-A subsequence is $(u_{k_j})_{j\geq1}$ with positive integer indices
-$k_1<k_2<\cdots$. Induction gives $k_j\geq j$.
+Let $(u_n)_{n\in\N}$ be a real sequence, and let $(k_j)_{j\in\N}$ be a sequence in $\N$ such that $k_j<k_{j+1}$ for all $j\in\N$.
+Then we call $(u_{k_j})_{j\in\N}$ a subsequence of $(u_n)_{n\in\N}$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:subsequence-limit}[Limits pass to subsequences]
-\proofin{pf:subsequences}
-If $u_n\to u\in\R$, every subsequence converges to $u$.
+Let $(u_n)_{n\in\N}$ be a real sequence, let $u\in\R$, and assume that $u_n\to u$.
+Then for every strictly increasing sequence $(k_j)_{j\in\N}$ in $\N$ it holds that $u_{k_j}\to u$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $\varepsilon>0$ and let $N$ be a threshold at accuracy $\varepsilon$ for $(u_n)$.
+\argument{the inequality $k_j\geq j$ given by induction}
+{that for all $j\geq N$ it holds that $|u_{k_j}-u|<\varepsilon$.}
+\end{aproof}
+\subsubsection{Subsequences attaining the lower and upper limits}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:attain-limsup}[Subsequences attain the extreme limits]
-\proofin{pf:subsequences}
-For a bounded sequence with lower and upper limits $A,B$, there are
-subsequences satisfying
-\[
- A-\frac1j<u_{k_j}<A+\frac1j,\qquad
- B-\frac1j<u_{p_j}<B+\frac1j.
-\]
-Hence $u_{k_j}\to A$ and $u_{p_j}\to B$.
+Let $(u_n)_{n\in\N}$ be a bounded real sequence, let $A=\liminf_n u_n$, and let $B=\limsup_n u_n$.
+Then there exist strictly increasing sequences $(k_j)_{j\in\N}$ and $(p_j)_{j\in\N}$ in $\N$ such that for all $j\in\N$ it holds that $|u_{k_j}-A|<1/j$ and $|u_{p_j}-B|<1/j$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $k_0=0$.
+\argument{\cref{prop:tail-bounds,prop:sup-approx}}[plural]{that if $k_{j-1}$ has been chosen, there exist $N_j>k_{j-1}$ and $k_j\geq N_j$ such that
+\begin{equation}
+ A-1/j<a_{N_j}\leq u_{k_j}<a_{N_j}+1/j\leq A+1/j.
+\end{equation}}
+\argument{the same construction for $(-u_n)$;the equality $\liminf_n(-u_n)=-B$}
+{that there exists a strictly increasing $(p_j)$ with $|u_{p_j}-B|<1/j$ for all $j\in\N$.}
+\end{aproof}
+\subsubsection{Bolzano--Weierstrass and extremal subsequential limits}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:bw}[Bolzano--Weierstrass theorem]\index{Bolzano--Weierstrass theorem}
-\proofin{pf:subsequences}
-Every bounded real sequence has a convergent subsequence.
+Let $(u_n)_{n\in\N}$ be a bounded real sequence.
+Then there exist a strictly increasing sequence $(k_j)_{j\in\N}$ in $\N$ and a number $\ell\in\R$ such that $u_{k_j}\to\ell$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{\cref{prop:tail-bounds,prop:attain-limsup}}[plural]
+{that some subsequence converges to the real number $\liminf_n u_n$.}
+\end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:cluster-extrema}[Smallest and largest subsequential limits]
-\proofin{pf:subsequences}
-Every finite subsequential limit $\ell$ of a bounded sequence satisfies
-$A\leq\ell\leq B$. Thus $A$ and $B$ are its smallest and largest
-subsequential limits. A bounded sequence with only one possible
-subsequential limit converges to that limit.
+Let $(u_n)_{n\in\N}$ be a bounded real sequence and let $S$ be its set of real subsequential limits.
+Then $\min S=\liminf_n u_n$ and $\max S=\limsup_n u_n$, and if $S=\{\ell\}$ for some $\ell\in\R$, then $u_n\to\ell$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $\ell\in S$, let $A=\liminf_n u_n$, and let $B=\limsup_n u_n$.
+\argument{\cref{prop:tail-bounds,prop:order-limits}}[plural]{that for all $\varepsilon>0$ it holds that $A-\varepsilon\leq\ell\leq B+\varepsilon$, hence $A\leq\ell\leq B$.}
+\argument{\cref{prop:attain-limsup}}{that $A$ and $B$ belong to $S$.}
+\argument{the equality $A=B=\ell$ if $S=\{\ell\}$;\cref{thm:liminf-limsup}}
+{that the whole sequence converges to $\ell$ in that case.}
+\end{aproof}
 \caution{The theorem is about every bounded sequence in $\R$; its values
 need not form a closed set. For $u_n=1/n$ in $(0,1]$, the limit $0$ lies
 outside the value set. Also, points inside $[A,B]$ need not be subsequential
@@ -84,54 +107,3 @@ Choosing a close term for each $j$ does not alone make a subsequence:
 one could select the same zero term repeatedly from a sequence with
 $u_1=0$, $u_{2n}=0$, $u_{2n+1}=1$ for $n\geq1$.
 Strictly increasing indices must be enforced.
-
-\proofs{pf:subsequences}
-\prooflabel{prop:tail-bounds}\begin{aproof}
-If $|u_n|\leq C$, every tail is nonempty and bounded, and
-$-C\leq a_n\leq b_n\leq C$.
-Removing terms can only raise the infimum and lower the supremum.
-\argument{\cref{thm:monotone}}{that $a_n\to A$ and $b_n\to B$.}
-Order preservation gives $A\leq B$. On a common tail,
-$A-\varepsilon<a_n\leq u_n\leq b_n<B+\varepsilon$.
-Finally an eventual upper bound $U$ bounds every sufficiently late $b_n$;
-passing to the limit gives $B\leq U$. The lower-bound assertion is analogous.
-\end{aproof}
-\prooflabel{thm:liminf-limsup}\begin{aproof}
-If $A=B=L$, the eventual estimates in \cref{prop:tail-bounds} are exactly
-the definition of $u_n\to L$.
-Conversely, if $u_n\to L$, for each $\varepsilon>0$ all sufficiently late
-tail bounds satisfy
-$L-\varepsilon\leq a_n\leq b_n\leq L+\varepsilon$.
-Taking limits yields $L-\varepsilon\leq A\leq B\leq L+\varepsilon$.
-Since $\varepsilon$ is arbitrary, $A=B=L$.
-\end{aproof}
-\prooflabel{prop:subsequence-limit}\begin{aproof}
-Given $\varepsilon>0$, choose $N$ with $|u_n-u|<\varepsilon$ for $n\geq N$.
-For every $j\geq N$, $k_j\geq j\geq N$, so $|u_{k_j}-u|<\varepsilon$.
-\end{aproof}
-\prooflabel{prop:attain-limsup}\begin{aproof}
-Put $k_0=0$. Having chosen $k_{j-1}$, choose $N_j>k_{j-1}$ such that
-$a_{N_j}>A-1/j$. Approximation of the infimum supplies $k_j\geq N_j$ with
-\[
- A-\frac1j<a_{N_j}\leq u_{k_j}<a_{N_j}+\frac1j\leq A+\frac1j.
-\]
-The inequality $k_j>k_{j-1}$ verifies the subsequence requirement.
-For the upper endpoint, put $p_0=0$, choose $M_j>p_{j-1}$ with
-$b_{M_j}<B+1/j$, and use the supremum property to choose $p_j\geq M_j$
-such that
-$B-1/j\leq b_{M_j}-1/j<u_{p_j}\leq b_{M_j}<B+1/j$.
-Both errors tend to zero.
-\end{aproof}
-\prooflabel{thm:bw}\begin{aproof}
-Boundedness makes $A$ finite by \cref{prop:tail-bounds};
-\cref{prop:attain-limsup} supplies a subsequence converging to $A$.
-\end{aproof}
-\prooflabel{prop:cluster-extrema}\begin{aproof}
-If $u_{k_j}\to\ell$, the eventual bounds
-$A-\varepsilon<u_n<B+\varepsilon$ also hold along this subsequence.
-Order preservation gives $A-\varepsilon\leq\ell\leq B+\varepsilon$.
-Letting $\varepsilon\downarrow0$ gives $A\leq\ell\leq B$.
-Both endpoints occur by \cref{prop:attain-limsup}. If there is only one
-possible subsequential limit, these endpoints agree, so
-\cref{thm:liminf-limsup} gives convergence of the entire sequence.
-\end{aproof}

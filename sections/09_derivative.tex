@@ -1,0 +1,127 @@
+\section{Differentiability in several variables}\label{sec:multivariate-derivative}
+\lecturesource{Lecture 23, pp.~3--5 and Lecture 24, pp.~1--3}
+
+\subsection{The linear derivative and the operator norm}
+\begin{athm}{definition}{def:operator-norm}[Operator norm]\index{operator norm}
+Let $n,m\in\N$ and let $A\colon\R^n\to\R^m$ be linear.
+Then we denote its Euclidean operator norm by $\|A\|_{\mathrm{op}}=\sup_{\|v\|_2=1}\|Av\|_2$.
+\end{athm}
+
+\begin{athm}{prop}{prop:operator-norm}[Operator norm estimates]
+Let $n,m,k\in\N$, let $A\colon\R^n\to\R^m$ and $B\colon\R^m\to\R^k$ be linear, and let $(a_{ij})$ be the standard matrix of $A$.
+Then for all $v\in\R^n$ it holds that $\|Av\|_2\leq\|A\|_{\mathrm{op}}\|v\|_2$, $\|BA\|_{\mathrm{op}}\leq\|B\|_{\mathrm{op}}\|A\|_{\mathrm{op}}$, and $\|A\|_{\mathrm{op}}\leq(\sum_{i=1}^m\sum_{j=1}^n a_{ij}^2)^{1/2}$.
+\end{athm}
+\begin{aproof}
+\argument{homogeneity at $v/\|v\|_2$ when $v\neq0$}
+{that $\|Av\|_2\leq\|A\|_{\mathrm{op}}\|v\|_2$ for every $v$.}
+\argument{the same bound for $B$ at $Av$;the supremum over unit $v$}
+{that $\|BA\|_{\mathrm{op}}\leq\|B\|_{\mathrm{op}}\|A\|_{\mathrm{op}}$.}
+\argument{Cauchy--Schwarz for every row of $A$;addition of the squared bounds}
+{that $\|Av\|_2^2\leq(\sum_{i,j}a_{ij}^2)\|v\|_2^2$, which proves the final estimate.}
+\end{aproof}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:frechet-derivative}[Differentiability and linear approximation]\index{derivative!in several variables}
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, and let $F\colon U\to\R^m$.
+Then we call $F$ differentiable at $a$ if there exists a linear map $A\colon\R^n\to\R^m$ such that
+\begin{equation}
+ \lim_{\substack{h\to0\\ a+h\in U,\ h\neq0}}
+ \frac{\|F(a+h)-F(a)-Ah\|_2}{\|h\|_2}=0,
+\end{equation}
+and denote the linear derivative by $DF(a)=A$.
+\end{athm}
+\end{tcolorbox}
+
+\begin{athm}{prop}{prop:frechet-unique-continuous}[Uniqueness and continuity]
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, and let $F\colon U\to\R^m$ be differentiable at $a$.
+Then the map $DF(a)$ is unique and $F$ is continuous at $a$.
+\end{athm}
+\begin{aproof}
+Let $A$ and $B$ be two linear derivatives at $a$.
+\argument{the triangle inequality and both remainder estimates at $h=tv$ for a fixed unit vector $v$}[plural]
+{that $\|(A-B)v\|_2\leq [\|F(a+tv)-F(a)-Atv\|_2+\|F(a+tv)-F(a)-Btv\|_2]/|t|\to0$ as $t\to0$.}
+\argument{linearity;arbitrariness of $v$}{that $A=B$.}
+\argument{the estimate $\|F(a+h)-F(a)\|_2\leq\|Ah\|_2+\|F(a+h)-F(a)-Ah\|_2$;\cref{prop:operator-norm}}
+{that $F(a+h)\to F(a)$.}
+\end{aproof}
+
+\subsection{Partial derivatives, gradients, and the Jacobian}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:partial-derivative}[Partial derivatives and the gradient]\index{partial derivative}\index{gradient}
+Let $n\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, let $f\colon U\to\R$, and let $(e_j)_{j=1}^n$ be the standard basis of $\R^n$.
+Then we denote the derivative at zero of $t\mapsto f(a+te_j)$ by $\partial_j f(a)$ if it exists, and denote the column $(\partial_1 f(a),\ldots,\partial_n f(a))^{\mathsf T}$ by $\nabla f(a)$ when all its entries exist.
+\end{athm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{prop}{prop:jacobian-components}[Componentwise derivatives and the Jacobian]\index{Jacobian}
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, and let $F=(F_1,\ldots,F_m)\colon U\to\R^m$.
+Then $F$ is differentiable at $a$ if and only if $F_i$ is differentiable at $a$ for all $i\in\{1,\ldots,m\}$, and in that case the matrix of $DF(a)$ in the standard bases is $(\partial_j F_i(a))_{1\leq i\leq m,\,1\leq j\leq n}$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{bounding each coordinate remainder by the Euclidean remainder}
+{that differentiability of $F$ gives the scalar derivatives of all $F_i$, given by the rows of $DF(a)$.}
+\argument{the bound $\|v\|_2\leq\sqrt m\max_i|v_i|$ for $v\in\R^m$}
+{that scalar remainders tending to zero after division by $\|h\|_2$ give the vector remainder condition for the matrix of scalar derivatives.}
+\argument{the scalar remainder formula at $h=te_j$}
+{that the $j$th entry of each row is $\partial_j F_i(a)$.}
+\end{aproof}
+
+\begin{athm}{example}{ex:tangent-plane}[The tangent plane to a product]
+Let $f\colon\R^2\to\R$ satisfy $f(x,y)=xy$ for all $(x,y)\in\R^2$ and let $a=(1,2)$.
+Then $Df(a)[(h,k)]=2h+k$ for all $(h,k)\in\R^2$, and the tangent plane to the graph at $(1,2,2)$ is given by $z=2+2(x-1)+(y-2)$.
+\end{athm}
+\begin{aproof}
+\argument{the expansion $(1+h)(2+k)=2+2h+k+hk$;the bound $2|hk|\leq h^2+k^2$}
+{that the remainder is of smaller order than $\sqrt{h^2+k^2}$, giving the linear derivative and the plane.}
+\end{aproof}
+
+\begin{athm}{example}{ex:partials-no-differentiability}[Partial derivatives without differentiability]
+Let $f\colon\R^2\to\R$ satisfy $f(0,0)=0$ and $f(x,y)=xy/(x^2+y^2)$ for every $(x,y)\neq(0,0)$.
+Then $\partial_1 f(0,0)=\partial_2 f(0,0)=0$ and $f$ is not differentiable at $(0,0)$.
+\end{athm}
+\begin{aproof}
+\argument{the restriction of $f$ to each coordinate axis}{that both coordinate derivatives at zero vanish.}
+\argument{\cref{ex:function-limits,prop:frechet-unique-continuous}}[plural]
+{that the discontinuity at zero rules out differentiability there.}
+\end{aproof}
+
+\subsection{Continuous partial derivatives and the class \texorpdfstring{$C^1$}{C1}}
+\subsubsection{Coordinate increments and the mean value theorem}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:continuous-partials}[Continuous partial derivatives imply differentiability]\index{differentiability!continuous partial derivatives}
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, let $F=(F_1,\ldots,F_m)\colon U\to\R^m$, and assume that for all $i\in\{1,\ldots,m\}$ and $j\in\{1,\ldots,n\}$ the partial derivative $\partial_jF_i$ exists on a neighbourhood of $a$ and is continuous at $a$.
+Then $F$ is differentiable at $a$ and $DF(a)=(\partial_j F_i(a))_{i,j}$ in the standard bases.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{\cref{prop:jacobian-components}}{that it suffices to prove the scalar assertion for a component $f=F_i$.}
+Let $h=(h_1,\ldots,h_n)$ be sufficiently small, and let $y_j=a+\sum_{k=1}^j h_k e_k$ for $j=0,\ldots,n$.
+\argument{\cref{cor:mvt} along each coordinate segment $[y_{j-1},y_j]$;telescoping}
+{that there are $z_j\in[y_{j-1},y_j]$ such that $f(a+h)-f(a)=\sum_{j=1}^n\partial_j f(z_j)h_j$, with zero contribution whenever $h_j=0$.}
+\argument{the bound $\|z_j-a\|_2\leq\|h\|_2$;continuity of the partial derivatives at $a$}
+{that for all $\varepsilon>0$ and all $h$ sufficiently small it holds that
+\begin{equation}
+ |f(a+h)-f(a)-\nabla f(a)\cdot h|
+ \leq\frac{\varepsilon}{\sqrt n}\sum_{j=1}^n|h_j|
+ \leq\varepsilon\|h\|_2.
+\end{equation}}
+\argument{\cref{def:frechet-derivative}}{that $f$ is differentiable at $a$ with derivative $h\mapsto\nabla f(a)\cdot h$.}
+\end{aproof}
+
+\subsubsection{Continuity of the derivative in operator norm}
+\begin{athm}{definition}{def:c-one}[The class \texorpdfstring{$C^1$}{C1}]
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, and let $F=(F_1,\ldots,F_m)\colon U\to\R^m$.
+Then we write $F\in C^1(U,\R^m)$ if for all $i\in\{1,\ldots,m\}$ and $j\in\{1,\ldots,n\}$ the function $\partial_j F_i$ exists and is continuous on $U$.
+\end{athm}
+
+\begin{athm}{cor}{cor:c-one-operator}[Continuous dependence of the derivative]
+Let $n,m\in\N$, let $U\subseteq\R^n$ be open, and let $F\in C^1(U,\R^m)$.
+Then $F$ is differentiable on $U$ and $x\mapsto DF(x)$ is continuous in the operator norm on $U$.
+\end{athm}
+\begin{aproof}
+\argument{\cref{thm:continuous-partials}}{that $DF(x)$ exists for each $x\in U$ and its entries are the continuous partial derivatives.}
+\argument{\cref{prop:operator-norm} applied to $DF(x)-DF(a)$}
+{that $\|DF(x)-DF(a)\|_{\mathrm{op}}\to0$ as $x\to a$ for each $a\in U$.}
+\end{aproof}

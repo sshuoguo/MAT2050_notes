@@ -1,0 +1,51 @@
+\section{Differentiation and integration of power series}\label{sec:power-series-calculus}
+\lecturesource{Lecture 21, pp.~4--5 and Lecture 22, pp.~1--2}
+
+\subsection{The radius is preserved by differentiation}
+The radius in \cref{thm:radius} is also $\sup\{t\in[0,\infty)\colon\sum_{k=0}^\infty|c_k|t^k<\infty\}$.
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:power-series-calculus}[Termwise calculus inside the radius]\index{power series!differentiation and integration}
+Let $(c_k)_{k\geq0}$ be a sequence in $\R$, let $R\in(0,\infty]$ be the radius of $\sum_{k=0}^\infty c_kx^k$, and let $F(x)=\sum_{k=0}^\infty c_kx^k$ for all $x\in(-R,R)$.
+Then the differentiated series has radius $R$, $F$ is infinitely differentiable with $F'(x)=\sum_{k=1}^\infty k c_k x^{k-1}$ for all $x\in(-R,R)$, and for all $a,b\in(-R,R)$ with $a<b$ it holds that
+\begin{equation}
+ \int_a^b F(t)\,dt=\sum_{k=0}^\infty\frac{c_k}{k+1}
+                   \big(b^{k+1}-a^{k+1}\big).
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $\rho$ be the radius of the differentiated series and choose $0<r<s<R$.
+\argument{the bound $|k c_kx^{k-1}|\leq s^{-1}k(r/s)^{k-1}|c_k|s^k$ for $|x|\leq r$;boundedness of $(k(r/s)^{k-1})$;\cref{thm:m-test}}
+{that the differentiated series converges uniformly on $[-r,r]$ and absolutely at $r$, so $\rho\geq R$.}
+\argument{the comparison $\sum_{k\geq1}|c_k|t^k\leq t\sum_{k\geq1}k|c_k|t^{k-1}$ for any $t$ with $R<t<\rho$}
+{that such a $t$ would contradict \cref{thm:radius}, hence $\rho=R$.}
+\argument{\cref{cor:differentiate-series} on $[-r,r]$ with anchor $x_0=0$;arbitrariness of $r$}
+{that the derivative formula holds throughout $(-R,R)$ and iteration proves infinite differentiability.}
+\argument{\cref{cor:uniform-power-series,cor:integrate-series};integration of each monomial}
+{that the asserted formula holds on every $[a,b]\subseteq(-R,R)$.}
+\end{aproof}
+
+\subsection{The geometric series and a logarithmic error bound}
+For $u>0$ we write $\log u=\int_1^u (1/t)\,dt$.
+
+\begin{athm}{example}{ex:geometric-calculus}[Geometric and logarithmic expansions]
+Let $x\in(-1,1)$ and let $N\in\N$.
+Then it holds that
+\begin{equation}
+\begin{aligned}
+ \frac{1}{(1-x)^2}&=\sum_{k=1}^\infty kx^{k-1},
+ &-\log(1-x)&=\sum_{k=1}^\infty\frac{x^k}{k},\\
+ 0&<\log 2-\sum_{k=1}^N\frac{1}{k2^k}
+ \leq\frac{2^{-N}}{N+1}.
+\end{aligned}
+\end{equation}
+\end{athm}
+\begin{aproof}
+\argument{\cref{thm:power-series-calculus} for $\sum_{k=0}^\infty x^k=(1-x)^{-1}$;\cref{thm:integral-primitive,thm:chain-rule}}
+{that the derivative is the first displayed series and the integral between $0$ and $x$ is $-\log(1-x)$ and equals the second series.}
+\argument{the formula at $x=1/2$;the equality $-\log(1/2)=\log 2$ under the substitution $t=u/2$}
+{that the error after $N$ terms equals $\sum_{k>N}1/(k2^k)$.}
+\argument{$0<1/k\leq1/(N+1)$ for $k>N$;the geometric tail}
+{that the logarithmic error bound holds.}
+\end{aproof}

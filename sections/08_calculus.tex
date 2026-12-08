@@ -1,0 +1,98 @@
+\section{Integrating and differentiating uniform limits}\label{sec:uniform-calculus}
+\lecturesource{Lecture 21, pp.~1--4}
+
+\subsection{Uniform limits under a Riemann--Stieltjes integral}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:uniform-integral}[Uniform convergence and integration]\index{convergence!under the integral sign}
+Assume \cref{set:stieltjes}, let $(f_n)_{n\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, let $f\colon[a,b]\to\R$, and assume that $f_n\rightrightarrows f$.
+Then $f\in\mathcal R_\alpha[a,b]$ and for all $n\in\N$ it holds that
+\begin{equation}
+ \left|\int_a^b f_n\,d\alpha-\int_a^b f\,d\alpha\right|
+ \leq (\alpha(b)-\alpha(a))\|f_n-f\|_{\infty,[a,b]}.
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $A=\alpha(b)-\alpha(a)$ and let $e_n=\|f_n-f\|_{\infty,[a,b]}$ for all $n\in\N$.
+\argument{the bound $|f|\leq |f_n|+e_n$ for one $n$ with finite $e_n$}
+{that $f$ is bounded, so all $e_n$ are finite.}
+\argument{the inequalities $f_n-e_n\leq f\leq f_n+e_n$ on each subinterval}[plural]
+{that for all partitions $P$ it holds that $D(P,f,\alpha)\leq D(P,f_n,\alpha)+2Ae_n$.}
+\argument{the limit $e_n\to0$;\cref{thm:darboux-criterion} first for $f_n$ and then for $f$}
+{that $f$ is integrable.}
+\argument{\cref{thm:stieltjes-linearity,prop:stieltjes-order} applied to $f_n-f$}[plural]
+{that the integral difference has absolute value at most $Ae_n$.}
+\end{aproof}
+
+\begin{athm}{cor}{cor:integrate-series}[Termwise integration of a uniformly convergent series]
+Assume \cref{set:stieltjes}, let $(u_k)_{k\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, and assume that $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to $S$.
+Then $S\in\mathcal R_\alpha[a,b]$ and $\int_a^b S\,d\alpha=\sum_{k=1}^\infty\int_a^b u_k\,d\alpha$.
+\end{athm}
+\begin{aproof}
+\argument{\cref{thm:stieltjes-linearity,thm:uniform-integral} applied to the partial sums}[plural]
+{that the finite integral sums converge to the integral of $S$.}
+\end{aproof}
+
+\subsection{Pointwise convergence and concentrating integrals}
+\begin{athm}{example}{ex:concentrating-integrals}[Pointwise convergence and concentration near zero]
+Let $h_n(x)=nx(1-x^2)^n$ for all $n\in\N$ and $x\in[0,1]$.
+Then $h_n\to0$ pointwise, $\int_0^1 h_n(x)\,dx\to1/2$, and for every $\delta\in(0,1)$ it holds that $\int_\delta^1 h_n(x)\,dx\to0$.
+\end{athm}
+\begin{aproof}
+\argument{geometric decay of $n(1-x^2)^n$ for $0<x<1$;the zero endpoint values}
+{that $h_n\to0$ pointwise.}
+\argument{\cref{thm:fundamental-integral} for the primitive $-n(1-x^2)^{n+1}/[2(n+1)]$}
+{that for all $\delta\in[0,1)$ it holds that
+\begin{equation}
+ \int_\delta^1 h_n(x)\,dx=\frac{n}{2(n+1)}(1-\delta^2)^{n+1}.
+\end{equation}}
+\argument{the last formula}{that the limit is $1/2$ at $\delta=0$ and zero at each positive $\delta$.}
+\end{aproof}
+
+\subsection{Uniform convergence of derivatives}
+\subsubsection{A uniform limit need not be differentiable}
+\begin{athm}{example}{ex:uniform-nondifferentiable}[A uniform limit without a derivative at zero]
+Let $f_n(x)=\sqrt{x^2+n^{-2}}$ for all $n\in\N$ and $x\in[-1,1]$.
+Then $f_n$ converges uniformly to $x\mapsto |x|$ on $[-1,1]$, and $(f_n')$ does not converge uniformly on $(-1,1)$.
+\end{athm}
+\begin{aproof}
+\argument{the inequalities $|x|\leq f_n(x)\leq |x|+1/n$}[plural]
+{that the convergence to $|x|$ is uniform.}
+\argument{the formula $f_n'(x)=x/\sqrt{x^2+n^{-2}}$}
+{that the derivatives are continuous and tend pointwise to $\operatorname{sgn}(x)$ with value zero at $x=0$.}
+\argument{discontinuity of this limit at zero;\cref{cor:uniform-continuity-limit}}
+{that the convergence of derivatives is not uniform.}
+\end{aproof}
+
+\subsubsection{The anchoring value and uniform difference quotients}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:uniform-derivatives}[Uniformly convergent derivatives and convergence at one point]\index{convergence!of derivatives}
+Let $a,b\in\R$ with $a<b$, let $(f_n)_{n\in\N}$ be a sequence of real functions continuous on $[a,b]$ and differentiable on $(a,b)$, let $x_0\in[a,b]$, let $g\colon(a,b)\to\R$, assume that $(f_n(x_0))_{n\in\N}$ converges, and assume that $f_n'\rightrightarrows g$ on $(a,b)$.
+Then there exists $f\colon[a,b]\to\R$ such that $f_n\rightrightarrows f$ on $[a,b]$, and for all $x\in(a,b)$ it holds that $f$ is differentiable at $x$ and $f'(x)=g(x)$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $D_{n,m}=\|f_n'-f_m'\|_{\infty,(a,b)}$.
+\argument{\cref{cor:mvt} for $f_n-f_m$}
+{that whenever $D_{n,m}$ is finite, for every $x,t\in[a,b]$ it holds that
+\begin{equation}\llabel{eq:derivative-control}
+ |(f_n-f_m)(t)-(f_n-f_m)(x)|\leq D_{n,m}|t-x|.
+\end{equation}}
+\argument{\lref{eq:derivative-control} at $x=x_0$;\cref{thm:uniform-cauchy}}
+{that $\|f_n-f_m\|_{\infty,[a,b]}\leq|f_n(x_0)-f_m(x_0)|+(b-a)D_{n,m}\to0$ as $m,n\to\infty$, and hence that there is a uniform limit $f$.}
+Fix $x\in(a,b)$ and let $q_n(t)=[f_n(t)-f_n(x)]/(t-x)$ and $q(t)=[f(t)-f(x)]/(t-x)$ for $t\in[a,b]\setminus\{x\}$.
+\argument{\lref{eq:derivative-control};pointwise convergence of $q_n$ to $q$}
+{that $|q_n(t)-q_m(t)|\leq D_{n,m}$ for all $t\neq x$, and $q_n\rightrightarrows q$ by the uniform Cauchy criterion.}
+\argument{\cref{thm:uniform-exchange};$\lim_{t\to x}q_n(t)=f_n'(x)$}
+{that $\lim_{t\to x}q(t)=\lim_{n\to\infty}f_n'(x)=g(x)$.}
+\end{aproof}
+
+\subsubsection{Termwise differentiation of function series}
+\begin{athm}{cor}{cor:differentiate-series}[Termwise differentiation]
+Let $a,b\in\R$ with $a<b$, let $(u_k)_{k\in\N}$ be a sequence of real functions continuous on $[a,b]$ and differentiable on $(a,b)$, let $x_0\in[a,b]$, assume that $\sum_{k=1}^\infty u_k(x_0)$ converges, and assume that $\sum_{k=1}^\infty u_k'$ converges uniformly on $(a,b)$.
+Then $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to a function $S$ differentiable on $(a,b)$ with $S'(x)=\sum_{k=1}^\infty u_k'(x)$ for all $x\in(a,b)$.
+\end{athm}
+\begin{aproof}
+\argument{\cref{thm:derivative-algebra,thm:uniform-derivatives} for the finite partial sums}[plural]
+{that the sum exists uniformly and its derivative is the limit of their derivatives.}
+\end{aproof}

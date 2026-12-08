@@ -5,83 +5,61 @@ and $f:I\to\R$.
 \subsection{Definition and elementary examples}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:derivative}[Derivative]\index{derivative}
-The function $f$ is differentiable at $x\in I$ if the finite limit
-$f'(x)=\lim_{t\to x}(f(t)-f(x))/(t-x)$ exists.
-Differentiability on $I$ means differentiability at every point.
+Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, and let $x\in I$.
+Then we call $f$ differentiable at $x$ if the finite limit $f'(x)=\lim_{t\to x}(f(t)-f(x))/(t-x)$ exists, and differentiable on $I$ if it is differentiable at each point of $I$.
 \end{athm}
 \end{tcolorbox}
 For $f(t)=ct+d$ the difference quotient equals $c$, so $f'=c$.
 For $f(t)=t^2$ it equals $t+x$, so $f'(x)=2x$.
 \subsection{The affine approximation and continuity}
 \begin{athm}{lemma}{lem:linear-approximation}[Equivalent linear approximation]\index{linear approximation}
-\proofin{pf:derivatives}
-For $x\in I$ and $A\in\R$, the following are equivalent:
-\begin{enumerate}
-\item $f$ is differentiable at $x$ with $f'(x)=A$.
-\item For every $\varepsilon>0$ there is $\delta>0$ such that
-\[
- t\in I,\ |t-x|<\delta\quad\Longrightarrow\quad
- |f(t)-f(x)-A(t-x)|\leq\varepsilon|t-x|.
-\]
-\item For $L(t)=f(x)+A(t-x)$, $\lim_{t\to x}(f(t)-L(t))/(t-x)=0$.
-\end{enumerate}
+Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $x\in I$, and let $A\in\R$.
+Then $f$ is differentiable at $x$ with $f'(x)=A$ if and only if for all $\varepsilon>0$ there is $\delta>0$ such that for all $t\in I$ with $|t-x|<\delta$ it holds that $|f(t)-f(x)-A(t-x)|\leq\varepsilon|t-x|$, equivalently if and only if $\lim_{t\to x}[f(t)-f(x)-A(t-x)]/(t-x)=0$.
 \end{athm}
+\begin{aproof}
+\argument{multiplication of the difference-quotient error by $|t-x|$;the vanishing remainder at $t=x$}
+{that $f'(x)=A$ implies the remainder estimate.}
+\argument{division by $|t-x|$ for $t\neq x$ at accuracy $\varepsilon/2$}
+{that the estimate implies convergence of the error quotient to zero.}
+\argument{the identity $[f(t)-f(x)-A(t-x)]/(t-x)=[f(t)-f(x)]/(t-x)-A$}
+{that the error quotient converges to zero exactly when $f'(x)=A$.}
+\end{aproof}
 The non-strict remainder bound includes $t=x$; this matters in
 compositions where the inner increment can vanish.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:differentiable-continuous}[Differentiability implies continuity]
-\proofin{pf:derivatives}
-If $f$ is differentiable at $x\in I$, it is continuous at $x$.
+Let $I\subseteq\R$ be an open interval, let $x\in I$, and let $f\colon I\to\R$ be differentiable at $x$.
+Then $f$ is continuous at $x$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{\cref{lem:linear-approximation} at accuracy $1$;the triangle inequality}
+{that there exists $r>0$ such that $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|$ for all $t\in I$ with $|t-x|<r$.}
+\argument{the choice $\delta=\min\{r,\varepsilon/(1+|f'(x)|)\}$ for $\varepsilon>0$}
+{that the continuity estimate holds at $x$.}
+\end{aproof}
 The converse fails: $|t|$ is continuous by the reverse triangle
 inequality, but its difference quotient at $0$ is $1$ from the right
 and $-1$ from the left.
 \subsection{Sum, product, and quotient rules}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:derivative-algebra}[Algebraic differentiation rules]
-\proofin{pf:derivatives}
-If $f,g:I\to\R$ are differentiable at $x$ and $c\in\R$, then
-\[
- (cf+g)'(x)=cf'(x)+g'(x),\qquad
- (fg)'(x)=f'(x)g(x)+f(x)g'(x).
-\]
-If $g(x)\neq0$, the quotient is defined on a neighbourhood of $x$ and
-$\displaystyle(f/g)'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}$.
+Let $I\subseteq\R$ be an open interval, let $x\in I$, let $f,g\colon I\to\R$ be differentiable at $x$, and let $c\in\R$.
+Then $cf+g$ and $fg$ are differentiable at $x$ with $(cf+g)'(x)=cf'(x)+g'(x)$ and $(fg)'(x)=f'(x)g(x)+f(x)g'(x)$, and if $g(x)\neq0$, the quotient $f/g$ is defined near $x$ and differentiable at $x$ with $(f/g)'(x)=[f'(x)g(x)-f(x)g'(x)]/g(x)^2$.
 \end{athm}
 \end{tcolorbox}
-\proofs{pf:derivatives}
-\prooflabel{lem:linear-approximation}\begin{aproof}
-Multiply the difference-quotient error by $|t-x|$ when $t\neq x$;
-at $t=x$ both sides of the remainder bound are zero.
-Conversely, apply the remainder bound with $\varepsilon/2$ and divide
-by $|t-x|>0$. The quotient error is then less than $\varepsilon$.
-Finally $(f(t)-L(t))/(t-x)=(f(t)-f(x))/(t-x)-A$ for $t\neq x$,
-which proves the third equivalence.
-\end{aproof}
-\prooflabel{prop:differentiable-continuous}\begin{aproof}
-Use \cref{lem:linear-approximation} with accuracy $1$ to get, for
-$|t-x|<r$, $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|$.
-For desired error $\varepsilon>0$, take
-$\delta=\min\{r,\varepsilon/(1+|f'(x)|)\}$.
-\end{aproof}
-\prooflabel{thm:derivative-algebra}\begin{aproof}
-The difference quotient of $cf+g$ is the corresponding linear combination
-of the two difference quotients. Take limits.
-For the product use
-\[
+\begin{aproof}
+\argument{linearity of the difference quotient;\cref{prop:function-algebra}}{that the linear combination rule holds.}
+\argument{the decomposition of the numerator for the product}{that for every $t\neq x$ in $I$ it holds that
+\begin{equation}\llabel{eq:product-quotient}
  \frac{f(t)g(t)-f(x)g(x)}{t-x}
- =g(t)\frac{f(t)-f(x)}{t-x}
-   +f(x)\frac{g(t)-g(x)}{t-x}.
-\]
-Continuity of $g$ gives $g(t)\to g(x)$ and proves the product rule.
-If $g(x)\neq0$, continuity ensures $|g(t)|>|g(x)|/2$ near $x$.
-There the quotient difference is
-\[
- \frac{f(t)/g(t)-f(x)/g(x)}{t-x}
- =\frac{g(x)\frac{f(t)-f(x)}{t-x}
-            -f(x)\frac{g(t)-g(x)}{t-x}}{g(t)g(x)}.
-\]
-The denominator tends to the nonzero number $g(x)^2$,
-so the function limit laws give the result.
+ =g(t)\frac{f(t)-f(x)}{t-x}+f(x)\frac{g(t)-g(x)}{t-x}.
+\end{equation}}
+\argument{\lref{eq:product-quotient};continuity of $g$ at $x$;\cref{prop:function-algebra}}
+{that the product rule holds.}
+Assume now that $g(x)\neq0$.
+\argument{continuity of $g$ at $x$}{that $g$ is nonzero on a neighbourhood of $x$.}
+\argument{the equality $[1/g(t)-1/g(x)]/(t-x)=-[g(t)-g(x)]/[(t-x)g(t)g(x)]$ near $x$;\cref{prop:function-algebra}}
+{that $(1/g)'(x)=-g'(x)/g(x)^2$.}
+\argument{the product rule for $f(1/g)$}{that the quotient rule holds.}
 \end{aproof}

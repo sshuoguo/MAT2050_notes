@@ -1,0 +1,100 @@
+\section{Equicontinuity and the Arzelà--Ascoli theorem}\label{sec:arzela-ascoli}
+\lecturesource{Lecture 22, pp.~2--4 and Lecture 23, pp.~1--2}
+
+\subsection{Uniform boundedness, equicontinuity, and relative compactness}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:equicontinuity}[Conditions on families of functions]\index{equicontinuity}\index{compactness!relative}
+Let $(K,d)$ be a nonempty compact metric space and let $\mathcal F\subseteq C(K)$.
+Then we call $\mathcal F$ uniformly bounded if there exists $M\in[0,\infty)$ such that $|f(x)|\leq M$ for all $f\in\mathcal F$ and $x\in K$, equicontinuous if for all $\varepsilon>0$ there exists $\delta>0$ such that $|f(x)-f(y)|<\varepsilon$ for all $f\in\mathcal F$ and $x,y\in K$ with $d(x,y)<\delta$, and relatively compact if every sequence in $\mathcal F$ has a subsequence converging uniformly to a member of $C(K)$.
+\end{athm}
+\end{tcolorbox}
+
+\subsection{Bounded sequences without uniformly convergent subsequences}
+\begin{athm}{example}{ex:nonprecompact-powers}[Powers on the unit interval]
+Let $f_n(x)=x^n$ for all $n\in\N$ and $x\in[0,1]$.
+Then $\|f_n\|_{\infty,[0,1]}=1$ for every $n\in\N$ and $(f_n)_{n\in\N}$ has no uniformly convergent subsequence on $[0,1]$.
+\end{athm}
+\begin{aproof}
+\argument{the bounds $0\leq x^n\leq1$ and the equality at $x=1$}[plural]
+{that the supremum is one for each $n$.}
+\argument{the pointwise limit $\mathbf 1_{\{1\}}$ of every subsequence;\cref{cor:uniform-continuity-limit}}
+{that no subsequence of the continuous functions converges uniformly.}
+\end{aproof}
+
+\begin{athm}{example}{ex:nonprecompact-peaks}[A continuous pointwise limit and persistent peaks]
+Let $g_n(x)=x^2/[x^2+(1-nx)^2]$ for all $n\in\N$ and $x\in[0,1]$.
+Then $g_n\to0$ pointwise, $\|g_n\|_{\infty,[0,1]}=1$ for all $n\in\N$, the family $\{g_n\colon n\in\N\}$ is not equicontinuous, and it has no uniformly convergent subsequence.
+\end{athm}
+\begin{aproof}
+\argument{the growth of the denominator for every fixed $x>0$;the equality $g_n(0)=0$}
+{that $g_n$ tends pointwise to zero.}
+\argument{the identities $g_n(1/n)=1$ and $g_n(0)=0$;the inequality $0\leq g_n\leq1$}
+{that the supremum is one and no common radius works at accuracy $1/2$.}
+\argument{pointwise convergence to zero;\cref{prop:sup-error}}
+{that every subsequence fails to converge uniformly.}
+\end{aproof}
+
+\subsection{Uniform convergence implies equicontinuity}
+\begin{athm}{prop}{prop:uniform-limit-equicontinuity}[Equicontinuity of a uniformly convergent sequence]
+Let $(K,d)$ be a nonempty compact metric space, let $(f_n)_{n\in\N}$ be a sequence in $C(K)$, and assume that $(f_n)_{n\in\N}$ converges uniformly on $K$.
+Then $\{f_n\colon n\in\N\}$ is equicontinuous.
+\end{athm}
+\begin{aproof}
+Let $f$ be the uniform limit, let $\varepsilon>0$, and choose $N$ with $\|f_n-f\|_{\infty,K}<\varepsilon/3$ for all $n\geq N$.
+\argument{\cref{cor:uniform-continuity-limit,thm:heine-cantor}}[plural]
+{that the finite family $f,f_1,\ldots,f_{N-1}$ has a common uniform radius $\delta$ at accuracy $\varepsilon/3$.}
+\argument{the triangle inequality through $f$ for all $n\geq N$}
+{that $|f_n(x)-f_n(y)|\leq2\|f_n-f\|_{\infty,K}+|f(x)-f(y)|<\varepsilon$ when $d(x,y)<\delta$.}
+\end{aproof}
+
+A common Lipschitz constant $L$ yields the uniform radius $\varepsilon/(1+L)$. In particular \cref{cor:bounded-derivative} gives equicontinuity for a common derivative bound on an interval.
+
+\subsection{A countable dense set and diagonal subsequences}
+\begin{athm}{lemma}{lem:compact-separable}[Finite nets and a countable dense subset]
+Let $(K,d)$ be a nonempty compact metric space.
+Then there exists a countable $D\subseteq K$ such that for every $x\in K$ and $r>0$ there exists $y\in D$ with $d(x,y)<r$.
+\end{athm}
+\begin{aproof}
+For each $j\in\N$ let $E_j\subseteq K$ be the finite set of centres in a finite subcover by balls of radius $1/j$.
+\argument{\cref{thm:countable-union};the covering property of $E_j$ for every $j$}
+{that $D=\bigcup_{j\in\N}E_j$ is countable and meets every ball of positive radius in $K$.}
+\end{aproof}
+
+\begin{athm}{lemma}{lem:dense-diagonal}[Diagonal extraction on a countable set]
+Let $D$ be a nonempty countable set, let $(f_n)_{n\in\N}$ be a sequence of functions $D\to\R$, and assume that for all $x\in D$ the sequence $(f_n(x))_{n\in\N}$ is bounded.
+Then there exists a strictly increasing sequence $(n_j)_{j\in\N}$ in $\N$ such that for all $x\in D$ the sequence $(f_{n_j}(x))_{j\in\N}$ converges.
+\end{athm}
+\begin{aproof}
+Let $D=\{x_1,x_2,\ldots\}$, with repetitions if $D$ is finite.
+\argument{\cref{thm:bw} successively at $x_1,x_2,\ldots$}
+{that there are nested infinite sets of indices $I_1\supseteq I_2\supseteq\cdots$ such that $(f_n(x_i))_{n\in I_i}$ converges for each $i\in\N$.}
+Choose $n_j\in I_j$ with $n_j>n_{j-1}$, starting with $n_0=0$.
+\argument{$n_j\in I_i$ whenever $j\geq i$;\cref{prop:subsequence-limit}}
+{that $(f_{n_j}(x_i))_{j\in\N}$ converges for every $i\in\N$.}
+\end{aproof}
+
+\subsection{Uniform Cauchy estimates on a finite net}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:arzela-ascoli}[Arzelà--Ascoli theorem]\index{Arzelà--Ascoli theorem}
+Let $(K,d)$ be a nonempty compact metric space, and let $\mathcal F\subseteq C(K)$ be uniformly bounded and equicontinuous.
+Then $\mathcal F$ is relatively compact.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $(f_n)$ be a sequence in $\mathcal F$.
+\argument{\cref{lem:compact-separable,lem:dense-diagonal};uniform boundedness}
+{that there is a subsequence $(g_j)$ converging pointwise on a countable dense $D\subseteq K$.}
+Let $\varepsilon>0$ and choose a common equicontinuity radius $\delta>0$ at accuracy $\varepsilon/3$.
+\argument{density of $D$;compactness}
+{that a finite set $F\subseteq D$ of centres covers $K$ with balls of radius $\delta$.}
+\argument{convergence at all the finitely many $z\in F$}
+{that there is $N$ such that $|g_j(z)-g_k(z)|<\varepsilon/3$ for every $z\in F$ and $j,k\geq N$.}
+\argument{a centre $z\in F$ with $d(x,z)<\delta$ for any $x\in K$;the two equicontinuity bounds}
+{that for all $j,k\geq N$ and $x\in K$ it holds that
+\begin{equation}
+ |g_j(x)-g_k(x)|
+ \leq |g_j(x)-g_j(z)|+|g_j(z)-g_k(z)|+|g_k(z)-g_k(x)|
+ <\varepsilon .
+\end{equation}}
+\argument{\cref{cor:complete-continuous}}{that $(g_j)$ has a uniform limit in $C(K)$.}
+\end{aproof}

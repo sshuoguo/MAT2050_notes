@@ -3,65 +3,53 @@
 \subsection{Composition and zero inner increments}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:chain-rule}[Chain rule]\index{chain rule}
-\proofin{pf:chain}
-Let $I,J$ be nonempty open intervals, $f:I\to\R$, $g:J\to\R$,
-and $f(I)\subseteq J$. If $f$ is differentiable at $x$ and $g$ is
-differentiable at $f(x)$, then
-$(g\circ f)'(x)=g'(f(x))f'(x)$.
+Let $I,J\subseteq\R$ be open intervals, let $f\colon I\to J$, let $g\colon J\to\R$, let $x\in I$, and assume that $f$ is differentiable at $x$ and $g$ is differentiable at $f(x)$.
+Then $g\circ f$ is differentiable at $x$ with $(g\circ f)'(x)=g'(f(x))f'(x)$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $y=f(x)$, let $A=f'(x)$, let $B=g'(y)$, and let $\varepsilon>0$.
+\argument{\cref{lem:linear-approximation} for $f$ at accuracy $\min\{1,\varepsilon/[2(1+|B|)]\}$}
+{that for all $t$ sufficiently close to $x$ it holds that
+\begin{equation}\llabel{eq:inner}
+ |f(t)-y-A(t-x)|\leq \frac{\varepsilon}{2(1+|B|)}|t-x|,
+ \qquad |f(t)-y|\leq (1+|A|)|t-x|.
+\end{equation}}
+\argument{\cref{lem:linear-approximation} for $g$ at accuracy $\varepsilon/[2(1+|A|)]$;\lref{eq:inner}}
+{that for all $t$ sufficiently close to $x$ it holds that
+\begin{equation}
+\begin{aligned}
+ |g(f(t))-g(y)-BA(t-x)|
+ &\leq |g(f(t))-g(y)-B(f(t)-y)|+|B||f(t)-y-A(t-x)|\\
+ &\leq \frac{\varepsilon}{2}|t-x|+
+       \frac{|B|\varepsilon}{2(1+|B|)}|t-x|
+ \leq\varepsilon|t-x|.
+\end{aligned}
+\end{equation}}
+\argument{\cref{lem:linear-approximation}}{that $(g\circ f)'(x)=BA$.}
+\end{aproof}
 \caution{One cannot divide by $f(t)-f(x)$ without checking that it is
 nonzero. The remainder proof below also covers $f(t)=f(x)$.}
 \subsection{Fermat's necessary condition}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:local-extremum}[Local extrema]\index{local extremum}
-A function has a local maximum at $p\in I$ if some $r>0$ satisfies
-$q\in I,\ |q-p|<r\Rightarrow f(q)\leq f(p)$.
-Reverse the inequality for a local minimum.
+Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $p\in I$, and let $\sigma\in\{-1,1\}$.
+Then we say that $p$ is a local maximum point if $\sigma=1$ and a local minimum point if $\sigma=-1$, provided that there exists $r>0$ such that for all $q\in I$ with $|q-p|<r$ it holds that $\sigma f(q)\leq\sigma f(p)$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:fermat}[Fermat's rule]\index{Fermat's rule}
-\proofin{pf:chain}
-If $f$ is differentiable at an interior point $p$ and has a local
-extremum there, then $f'(p)=0$.
+Let $I\subseteq\R$ be an open interval, let $p\in I$, let $f\colon I\to\R$ be differentiable at $p$, and assume that $f$ has a local maximum or minimum at $p$.
+Then $f'(p)=0$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $\sigma=1$ for a local maximum and $\sigma=-1$ for a local minimum.
+\argument{the local inequality $\sigma(f(t)-f(p))\leq0$}
+{that the difference quotients of $\sigma f$ are nonpositive to the right of $p$ and nonnegative to the left near $p$.}
+\argument{the common limit $\sigma f'(p)$ of both quotients;\cref{prop:order-limits}}
+{that $\sigma f'(p)\leq0\leq\sigma f'(p)$, hence $f'(p)=0$.}
+\end{aproof}
 The interior-point and differentiability assumptions are essential.
 The conclusion is not sufficient for a local extremum: $f(t)=t^3$
 has $f'(0)=0$ but changes sign through $0$.
-\proofs{pf:chain}
-\prooflabel{thm:chain-rule}\begin{aproof}
-Put $y=f(x)$, $A=f'(x)$, $B=g'(y)$, and $M=1+|A|$.
-Fix $\varepsilon>0$.
-The linear approximation of $f$ with accuracy
-$\min\{1,\varepsilon/[2(1+|B|)]\}$ gives, near $x$,
-\[
- |f(t)-y-A(t-x)|
- \leq\min\{1,\varepsilon/[2(1+|B|)]\}|t-x|,
- \quad |f(t)-y|\leq M|t-x|.
-\]
-The linear approximation of $g$ gives some $\eta>0$ with
-$|g(u)-g(y)-B(u-y)|\leq\varepsilon|u-y|/(2M)$ for $|u-y|<\eta$.
-Continuity of $f$ ensures $|f(t)-y|<\eta$ for all $t$ sufficiently
-close to $x$. On a common such neighbourhood, writing $h=g\circ f$,
-\[
-\begin{split}
- |h(t)-h(x)-BA(t-x)|
- &\leq |g(f(t))-g(y)-B(f(t)-y)|\\
- &\quad+|B|\,|f(t)-y-A(t-x)|\\
- &\leq\frac{\varepsilon}{2M}|f(t)-y|
-       +\frac{|B|\varepsilon}{2(1+|B|)}|t-x|
- \leq\varepsilon|t-x|.
-\end{split}
-\]
-Apply \cref{lem:linear-approximation}; no division by the inner
-increment has been made.
-\end{aproof}
-\prooflabel{thm:fermat}\begin{aproof}
-At a local maximum, the difference quotient
-$(f(t)-f(p))/(t-p)$ is nonpositive for $t>p$ close to $p$
-and nonnegative for $t<p$ close to $p$.
-Both one-sided limits equal $f'(p)$, so $f'(p)\leq0$ and $f'(p)\geq0$.
-For a local minimum apply the maximum argument to $-f$.
-\end{aproof}

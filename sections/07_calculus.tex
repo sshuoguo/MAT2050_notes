@@ -1,0 +1,145 @@
+\section{The fundamental theorem, integration by parts, and substitution}\label{sec:integral-calculus}
+\lecturesource{Lecture 18, pp.~4--7 and Lecture 19, pp.~1--4}
+
+\subsection{The two parts of the fundamental theorem of calculus}
+\subsubsection{Differentiating an indefinite integral}
+We use $\int_x^x f(t)\,dt=0$ and $\int_y^x f(t)\,dt=-\int_x^y f(t)\,dt$ for $x<y$.
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:integral-primitive}[The indefinite integral as a primitive]\index{fundamental theorem of calculus!differentiation}
+Let $a,b\in\R$ with $a<b$, let $f\in\mathcal R[a,b]$, and let $F(x)=\int_a^x f(t)\,dt$ for all $x\in[a,b]$.
+Then $F$ is Lipschitz on $[a,b]$ with constant $\sup_{t\in[a,b]}|f(t)|$, and for every $x\in(a,b)$ at which $f$ is continuous it holds that $F$ is differentiable at $x$ and $F'(x)=f(x)$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $M=\sup_{t\in[a,b]}|f(t)|$.
+\argument{\cref{thm:stieltjes-interval-additivity,prop:stieltjes-order} for the identity integrator}[plural]
+{that for all $x,y\in[a,b]$ it holds that $|F(y)-F(x)|=|\int_x^y f(t)\,dt|\leq M|y-x|$.}
+Let $x\in(a,b)$ be a point of continuity of $f$ and let $\varepsilon>0$.
+\argument{the inequality $|f(t)-f(x)|<\varepsilon$ for $t$ sufficiently close to $x$;\cref{thm:stieltjes-linearity,prop:stieltjes-order}}
+{that for nonzero $h$ sufficiently close to zero it holds that
+\begin{equation}
+ \left|\frac{F(x+h)-F(x)}{h}-f(x)\right|
+ =\left|\frac{1}{h}\int_x^{x+h} (f(t)-f(x))\,dt\right|
+ \leq\varepsilon .
+\end{equation}}
+\argument{arbitrariness of $\varepsilon$}{that $F'(x)=f(x)$.}
+\end{aproof}
+
+\begin{athm}{example}{ex:primitive-despite-discontinuity}[A primitive at a point of discontinuity of the integrand]
+Let $a,b\in\R$ with $a<b$, let $s\in(a,b)$, let $f(t)=\mathbf 1_{\{s\}}(t)$ for all $t\in[a,b]$, and let $F(x)=\int_a^x f(t)\,dt$.
+Then $f$ is discontinuous at $s$ and $F'(s)=0$.
+\end{athm}
+\begin{aproof}
+\argument{$f(s)=1$;the punctured limit of $f$ at $s$ equal to zero}
+{that $f$ is discontinuous at $s$.}
+\argument{\cref{ex:single-point-integrability,thm:stieltjes-interval-additivity,prop:stieltjes-order}}[plural]
+{that $\int_a^x f(t)\,dt=0$ for all $x\in[a,b]$, hence $F'(s)=0$.}
+\end{aproof}
+
+\subsubsection{Evaluating an integral with a primitive}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:fundamental-integral}[Evaluation by a primitive]\index{fundamental theorem of calculus!evaluation}
+Let $a,b\in\R$ with $a<b$, let $f\in\mathcal R[a,b]$, let $F\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, and assume that $F'(t)=f(t)$ for all $t\in(a,b)$.
+Then $\int_a^b f(t)\,dt=F(b)-F(a)$.
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $P$ be any partition of $[a,b]$.
+\argument{\cref{cor:mvt} on each subinterval;telescoping}
+{that some choice of tags $\xi$ on $P$ satisfies $F(b)-F(a)=S(P,f,\mathrm{id};\xi)$.}
+\argument{\cref{prop:tagged-approximation} at arbitrarily small accuracy}
+{that this endpoint difference equals the integral.}
+\end{aproof}
+
+\subsection{Ordinary and Stieltjes integration by parts}
+\subsubsection{The product rule for ordinary integration}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:ordinary-parts}[Ordinary integration by parts]\index{integration by parts!Riemann}
+Let $a,b\in\R$ with $a<b$, let $F,G\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, let $f,g\in\mathcal R[a,b]$, and assume that $F'(t)=f(t)$ and $G'(t)=g(t)$ for all $t\in(a,b)$.
+Then $Fg,fG\in\mathcal R[a,b]$ and
+\begin{equation}
+ \int_a^b F(t)g(t)\,dt=F(b)G(b)-F(a)G(a)-\int_a^b f(t)G(t)\,dt.
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{\cref{thm:continuous-integrable,thm:stieltjes-products,thm:stieltjes-linearity}}[plural]
+{that $fG$, $Fg$, and their sum are Riemann integrable.}
+\argument{\cref{thm:derivative-algebra,thm:fundamental-integral} for $FG$}[plural]
+{that $\int_a^b (fG+Fg)(t)\,dt=F(b)G(b)-F(a)G(a)$.}
+\argument{linearity}{that rearrangement yields the stated formula.}
+\end{aproof}
+
+\subsubsection{Stieltjes integration by parts for nondecreasing functions}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:stieltjes-parts}[Stieltjes integration by parts]\index{integration by parts!Stieltjes}
+Assume \cref{set:stieltjes}, assume that $\alpha$ is continuous, and let $\beta\colon[a,b]\to\R$ be nondecreasing.
+Then $\beta\in\mathcal R_\alpha[a,b]$, $\alpha\in\mathcal R_\beta[a,b]$, and
+\begin{equation}
+ \int_a^b \beta\,d\alpha+\int_a^b\alpha\,d\beta
+ =\alpha(b)\beta(b)-\alpha(a)\beta(a).
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+\argument{\cref{thm:continuous-integrable}}{that $\alpha\in\mathcal R_\beta[a,b]$.}
+\argument{monotonicity of both functions}{that on each partition $P$ the gaps $D(P,\beta,\alpha)$ and $D(P,\alpha,\beta)$ both equal $\sum_i(\Delta_i\alpha)(\Delta_i\beta)$.}
+\argument{\cref{thm:darboux-criterion}}{that $\beta\in\mathcal R_\alpha[a,b]$.}
+\argument{the two endpoint values on each subinterval;telescoping}
+{that for all partitions $P$ it holds that
+\begin{equation}
+\begin{aligned}
+ U(P,\beta,\alpha)+L(P,\alpha,\beta)
+ &=\sum_i\big(\beta(t_i)\Delta_i\alpha+\alpha(t_{i-1})\Delta_i\beta\big)\\
+ &=\alpha(b)\beta(b)-\alpha(a)\beta(a).
+\end{aligned}
+\end{equation}}
+\argument{the bounds on each integral by its lower and upper sums;the existence of partitions with both gaps arbitrarily small}
+{that the telescoping value equals the sum of the two integrals.}
+\end{aproof}
+
+\subsection{Change of variable}
+\subsubsection{Transforming the integrator and partition}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{theorem}{thm:stieltjes-substitution}[Stieltjes change of variable]\index{change of variable!Stieltjes}
+Assume \cref{set:stieltjes}, let $A,B\in\R$ with $A<B$, let $\varphi\colon[A,B]\to[a,b]$ be continuous, strictly increasing, and surjective, and let $f\in\mathcal R_\alpha[a,b]$.
+Then $f\circ\varphi\in\mathcal R_{\alpha\circ\varphi}[A,B]$ and
+\begin{equation}
+ \int_A^B(f\circ\varphi)\,d(\alpha\circ\varphi)=\int_a^b f\,d\alpha .
+\end{equation}
+\end{athm}
+\end{tcolorbox}
+\begin{aproof}
+Let $\beta=\alpha\circ\varphi$, let $g=f\circ\varphi$, let $Q=\{u_0,\ldots,u_n\}$ be a partition of $[A,B]$, and let $P=\{\varphi(u_0),\ldots,\varphi(u_n)\}$.
+\argument{strict monotonicity and continuity of $\varphi$;the intermediate value theorem}
+{that $\varphi([u_{i-1},u_i])=[\varphi(u_{i-1}),\varphi(u_i)]$ for every $i\in\{1,\ldots,n\}$.}
+\argument{equality of the corresponding ranges of the integrands and of the increments}
+{that $L(Q,g,\beta)=L(P,f,\alpha)$ and $U(Q,g,\beta)=U(P,f,\alpha)$.}
+\argument{the bijection of partition families;the equality of the original lower and upper integrals}
+{that the transformed integral exists and has the asserted value.}
+\end{aproof}
+
+\subsubsection{Ordinary substitution and the derivative factor}
+\begin{athm}{cor}{cor:ordinary-substitution}[Ordinary substitution]\index{change of variable!Riemann}
+Let $a,b,A,B\in\R$ with $a<b$ and $A<B$, let $\varphi\colon[A,B]\to[a,b]$ be continuous, strictly increasing, surjective, and differentiable on $(A,B)$, let $w\in\mathcal R[A,B]$ satisfy $w(t)=\varphi'(t)$ for all $t\in(A,B)$, and let $f\in\mathcal R[a,b]$.
+Then $(f\circ\varphi)w\in\mathcal R[A,B]$ and
+\begin{equation}
+ \int_a^b f(x)\,dx=\int_A^B f(\varphi(y))w(y)\,dy.
+\end{equation}
+\end{athm}
+\begin{aproof}
+\argument{\cref{thm:stieltjes-substitution} with $\alpha(x)=x$}
+{that $f\circ\varphi$ is integrable with respect to $\varphi$ and its integral is $\int_a^b f(x)\,dx$.}
+\argument{\cref{thm:differentiable-integrator} for $\varphi$ with derivative extension $w$}
+{that this integral equals the displayed ordinary integral.}
+\end{aproof}
+
+\begin{athm}{example}{ex:square-substitution}[The substitution $x=y^2$]
+Let $f\colon[0,1]\to\R$ be continuous.
+Then $\int_0^1 f(x)\,dx=\int_0^1 2y f(y^2)\,dy$.
+\end{athm}
+\begin{aproof}
+\argument{\cref{cor:ordinary-substitution} with $\varphi(y)=y^2$ and $w(y)=2y$ for all $y\in[0,1]$}
+{that the identity holds.}
+\end{aproof}

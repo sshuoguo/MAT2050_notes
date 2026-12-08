@@ -1,94 +1,85 @@
 \section{Boundedness, convergence, closure, and density}\label{sec:closure}
 \lecturesource{Lecture 8, pp.~1--3, including Think 1--2}
-\subsection{Metric convergence and boundedness}
+\subsection{Bounded sets and finite unions}
 \begin{tcolorbox}[resultbox]
-\begin{athm}{definition}{def:metric-bounded}[Bounded set and metric convergence]\index{bounded set!in a metric space}
-A set $A\subseteq X$ is bounded if $A\subseteq B_R(p)$ for some
-$p\in X$, $R>0$. A sequence $(x_n)$ converges to $x\in X$ if
-$d(x_n,x)\to0$, that is,
-$\forall\varepsilon>0\ \exists N\ \forall n\geq N:d(x_n,x)<\varepsilon$.
+\begin{athm}{definition}{def:metric-bounded}[Bounded subset]\index{bounded set!in a metric space}
+Let $(X,d)$ be a metric space and let $A\subseteq X$.
+Then we call $A$ bounded if $A=\varnothing$ or there exist $p\in X$ and $R>0$ such that $A\subseteq B_R(p)$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:bounded-union}[Finite unions of bounded sets]
-\proofin{pf:closure}
-Every finite union of bounded sets is bounded. In particular, every finite
-set is bounded. Subsets of bounded sets are bounded.
+Let $(X,d)$ be a metric space and let $A_1,\ldots,A_m\subseteq X$ be bounded for some $m\in\N$.
+Then their union is bounded, all subsets of a bounded set are bounded, and every finite subset of $X$ is bounded.
 \end{athm}
 \end{tcolorbox}
-\subsection{Sequences detecting closure and density}
+\begin{aproof}
+\argument{the triangle inequality}{that $B_S(q)\subseteq B_{S+d(p,q)}(p)$ for all $p,q\in X$ and $S>0$.}
+\argument{application of that inclusion to each nonempty $A_i$;the maximum of finitely many radii}
+{that a finite union of bounded sets is bounded.}
+\argument{inclusion in the same ball;the boundedness of singletons and the empty set}
+{that subsets of bounded sets and all finite sets are bounded.}
+\end{aproof}
+\subsection{Metric convergence, closure, and density}
+\subsubsection{Metric convergence}
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:metric-convergence}[Metric convergence]\index{convergence!in a metric space}
+Let $(X,d)$ be a metric space, let $(x_n)_{n\in\N}$ be a sequence in $X$, and let $x\in X$.
+Then we write $x_n\to x$ in $X$ if for all $\varepsilon>0$ there exists $N\in\N$ such that for all $n\geq N$ it holds that $d(x_n,x)<\varepsilon$.
+\end{athm}
+\end{tcolorbox}
+
+\subsubsection{Sequential characterization of closure and closedness}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-closure}[Sequential characterization of closure]
-\proofin{pf:closure}
-For $A\subseteq X$ and $p\in X$, $p\in\overline A$ if and only if some
-sequence $(p_n)$ in $A$ converges to $p$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $p\in X$.
+Then $p\in\overline A$ if and only if there exists a sequence $(p_n)_{n\in\N}$ in $A$ such that $p_n\to p$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the nonempty intersections $A\cap B_{1/n}(p)$ when $p\in\overline A$}[plural]
+{that one can choose $p_n\in A$ with $d(p_n,p)<1/n$ for every $n\in\N$, and hence $p_n\to p$.}
+\argument{the eventual presence in $B_r(p)$ of a sequence in $A$ tending to $p$, for each $r>0$}
+{that such convergence implies $p\in\overline A$.}
+\end{aproof}
 \begin{athm}{cor}{cor:sequential-closed}[Sequential characterization of closedness]
-\proofin{pf:closure}
-A set $A\subseteq X$ is closed if and only if every sequence in $A$
-that converges in $X$ has its limit in $A$.
+Let $(X,d)$ be a metric space and let $A\subseteq X$.
+Then $A$ is closed if and only if for every sequence $(x_n)_{n\in\N}$ in $A$ and every $x\in X$ with $x_n\to x$ it holds that $x\in A$.
 \end{athm}
+\begin{aproof}
+\argument{\cref{thm:sequential-closure}}{that the stated property is equivalent to $\overline A\subseteq A$, hence to $\overline A=A$.}
+\end{aproof}
+\subsubsection{Density and sequential approximation}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:dense}[Dense subset]\index{density!in a metric space}
-A subset $A$ is dense in $X$ if $\overline A=X$, equivalently every
-nonempty open ball meets $A$.
+Let $(X,d)$ be a metric space and let $A\subseteq X$.
+Then we call $A$ dense in $X$ if $\overline A=X$.
 \end{athm}
 \end{tcolorbox}
 \begin{athm}{cor}{cor:sequential-dense}[Sequential characterization of density]
-\proofin{pf:closure}
-A subset $A$ is dense in $X$ if and only if every $x\in X$ is a limit
-of a sequence in $A$.
+Let $(X,d)$ be a metric space and let $A\subseteq X$.
+Then $A$ is dense in $X$ if and only if for every $x\in X$ there exists a sequence in $A$ which converges to $x$.
 \end{athm}
+\begin{aproof}
+\argument{\cref{thm:sequential-closure} for each $x\in X$}{that the stated property is equivalent to $\overline A=X$.}
+\end{aproof}
 \caution{Constant sequences are allowed in the closure criterion.
 To characterize $A'$ instead, require $p_n\in A\setminus\{p\}$.
 For $A=\{p\}$ the closure contains $p$ but $A'=\varnothing$.}
 \subsection{Coordinates and equivalent Euclidean metrics}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:coordinate-convergence}[Convergence in coordinates]
-\proofin{pf:closure}
-For $x_n,x\in\R^d$, $x_n\to x$ in the Euclidean metric if and only if
-$x_{n,i}\to x_i$ for every $i$.
-The function $d_\infty(x,y)=\max_i|x_i-y_i|$ is also a metric, and
-\[
- d_\infty(x,y)\leq\|x-y\|_2\leq\sqrt d\,d_\infty(x,y).
-\]
-Consequently these two metrics have the same convergent sequences.
+Let $m\in\N$, let $(x_n)_{n\in\N}$ be a sequence in $\R^m$, let $x\in\R^m$, and let $d_\infty(u,v)=\max_{1\leq i\leq m}|u_i-v_i|$ for all $u,v\in\R^m$.
+Then $d_\infty$ is a metric with $d_\infty(u,v)\leq\|u-v\|_2\leq\sqrt m\,d_\infty(u,v)$ for all $u,v\in\R^m$, and $x_n\to x$ in either metric if and only if $x_{n,i}\to x_i$ for all $i\in\{1,\ldots,m\}$.
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+\argument{the coordinatewise triangle inequality;the definition of the maximum}
+{that $d_\infty(u,w)\leq d_\infty(u,v)+d_\infty(v,w)$, and its symmetry and definiteness are immediate from the formula.}
+\argument{comparison of the largest squared coordinate difference with the sum of all $m$ squared differences}
+{that $d_\infty(u,v)\leq\|u-v\|_2\leq\sqrt m\,d_\infty(u,v)$.}
+\argument{these inequalities;convergence of a finite maximum of errors which tend to zero}
+{that both metric criteria are equivalent to coordinatewise convergence.}
+\end{aproof}
 In particular, a complex sequence converges if and only if its real and
 imaginary parts converge to the corresponding parts of the limit.
-\proofs{pf:closure}
-\prooflabel{prop:bounded-union}\begin{aproof}
-If $A\subseteq B_R(p)$ and $B\subseteq B_S(q)$, the triangle inequality
-gives $B\subseteq B_{S+d(p,q)}(p)$.
-Thus $A\cup B$ lies in the ball about $p$ with radius
-$\max\{R,S+d(p,q)\}$. Induction gives the finite-union assertion.
-Singletons and the empty set are bounded, and the subset assertion
-follows from inclusion.
-\end{aproof}
-\prooflabel{thm:sequential-closure}\begin{aproof}
-For $p\in\overline A$, choose $p_n\in A\cap B_{1/n}(p)$; then
-$d(p_n,p)<1/n\to0$.
-Conversely, if $p_n\in A$ and $p_n\to p$, every ball about $p$ contains
-all sufficiently late terms and hence meets $A$.
-\end{aproof}
-\prooflabel{cor:sequential-closed}\begin{aproof}
-If $A$ is closed, every limit of a sequence in $A$ lies in
-$\overline A=A$ by \cref{thm:sequential-closure}.
-Conversely, each point of $\overline A$ is such a limit and therefore
-belongs to $A$ under the assumed property.
-\end{aproof}
-\prooflabel{cor:sequential-dense}\begin{aproof}
-Apply \cref{thm:sequential-closure} to every point of $X$.
-\end{aproof}
-\prooflabel{prop:coordinate-convergence}\begin{aproof}
-The displayed bounds follow by comparing the largest squared coordinate
-with the sum of the $d$ squared coordinates.
-Coordinate convergence makes their finite maximum tend to zero;
-the bounds prove both directions.
-For $d_\infty$, positivity and symmetry are immediate, while
-$|x_i-z_i|\leq|x_i-y_i|+|y_i-z_i|
-\leq d_\infty(x,y)+d_\infty(y,z)$ for every $i$.
-Taking the maximum proves the triangle inequality.
-\end{aproof}

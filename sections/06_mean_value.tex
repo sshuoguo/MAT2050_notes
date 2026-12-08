@@ -1,78 +1,69 @@
 \section{Mean value theorems and their consequences}\label{sec:mean-value}
 \lecturesource{Lecture 13, pp.~5--6}
-\subsection{Rolle and Cauchy mean value theorems}
+\subsection{Rolle's theorem and the mean value identities}
+\subsubsection{Rolle's theorem}
 \begin{athm}{lemma}{lem:rolle}[Rolle's theorem]\index{Rolle's theorem}
-\proofin{pf:mean-value}
-If $a<b$, $h:[a,b]\to\R$ is continuous on $[a,b]$, differentiable on
-$(a,b)$, and $h(a)=h(b)$, then $h'(\xi)=0$ for some $\xi\in(a,b)$.
+Let $a,b\in\R$ with $a<b$, let $h\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, and assume that $h(a)=h(b)$.
+Then there exists $\xi\in(a,b)$ such that $h'(\xi)=0$.
 \end{athm}
+\begin{aproof}
+\argument{\cref{thm:evt};equality of the endpoint values}
+{that if $h$ is nonconstant, at least one of its extreme values is attained in $(a,b)$.}
+\argument{\cref{thm:fermat} in the nonconstant case;the zero derivative of a constant}
+{that some interior point has derivative zero in either case.}
+\end{aproof}
+\subsubsection{Cauchy and Lagrange mean value theorems}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:cauchy-mvt}[Cauchy mean value theorem]\index{mean value theorem!Cauchy}
-\proofin{pf:mean-value}
-If $a<b$ and $f,g:[a,b]\to\R$ are continuous on $[a,b]$ and
-differentiable on $(a,b)$, then some $\xi\in(a,b)$ satisfies
-\[
+Let $a,b\in\R$ with $a<b$ and let $f,g\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+Then there exists $\xi\in(a,b)$ such that
+\begin{equation}
  (f(b)-f(a))g'(\xi)=(g(b)-g(a))f'(\xi).
-\]
+\end{equation}
 \end{athm}
 \end{tcolorbox}
+\begin{aproof}
+Let $H(t)=(f(b)-f(a))g(t)-(g(b)-g(a))f(t)$ for all $t\in[a,b]$.
+\argument{the identity $H(b)=H(a)$;\cref{lem:rolle}}{that there exists $\xi\in(a,b)$ such that $H'(\xi)=0$.}
+\argument{\cref{thm:derivative-algebra} applied to $H$}{that the asserted identity holds at $\xi$.}
+\end{aproof}
 This identity requires no division.
 If $g'$ is nonzero everywhere on $(a,b)$, Rolle's theorem implies
 $g(a)\neq g(b)$, and it is then valid to write
 $(f(b)-f(a))/(g(b)-g(a))=f'(\xi)/g'(\xi)$.
 \begin{athm}{cor}{cor:mvt}[Mean value theorem]\index{mean value theorem!scalar}
-\proofin{pf:mean-value}
-If $f:[a,b]\to\R$ is continuous on $[a,b]$ and differentiable on
-$(a,b)$, where $a<b$, then
-$f(b)-f(a)=f'(\xi)(b-a)$ for some $\xi\in(a,b)$.
+Let $a,b\in\R$ with $a<b$ and let $f\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+Then there exists $\xi\in(a,b)$ such that $f(b)-f(a)=f'(\xi)(b-a)$.
 \end{athm}
+\begin{aproof}
+\argument{\cref{thm:cauchy-mvt} with $g(t)=t$ for all $t\in[a,b]$}
+{that the required $\xi$ exists.}
+\end{aproof}
 \subsection{Zero derivative and Lipschitz estimates}
 \begin{athm}{cor}{cor:zero-derivative}[Zero derivative and equal derivatives]
-\proofin{pf:mean-value}
-If $f:I\to\R$ is differentiable on an open interval and $f'=0$, then $f$
-is constant. If $f'=g'$ for two differentiable functions on $I$,
-then $f-g$ is constant.
+Let $I\subseteq\R$ be an open interval, let $f,g\colon I\to\R$ be differentiable, and assume that for all $x\in I$ it holds that $f'(x)=g'(x)$.
+Then $f-g$ is constant on $I$, and in particular $f$ is constant whenever $f'=0$ on $I$.
 \end{athm}
+\begin{aproof}
+\argument{\cref{thm:derivative-algebra,cor:mvt} applied to $f-g$ on $[s,t]\subseteq I$ for every $s<t$ in $I$}[plural]
+{that $(f-g)(t)-(f-g)(s)=(f-g)'(\xi)(t-s)=0$ for some $\xi\in(s,t)$.}
+\argument{the choice $g=0$}{that the special case holds.}
+\end{aproof}
 If the functions extend continuously to finite endpoints, the constant
 difference extends to those endpoints as well.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:lipschitz}[Lipschitz continuity]\index{Lipschitz continuity}
-A function $f:I\to\R$ is Lipschitz if there is $M\geq0$ such that
-$|f(s)-f(t)|\leq M|s-t|$ for all $s,t\in I$.
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces and let $f\colon X\to Y$.
+Then we call $f$ Lipschitz if there exists $M\in[0,\infty)$ such that for all $x,y\in X$ it holds that $d_Y(f(x),f(y))\leq M d_X(x,y)$.
 \end{athm}
 \end{tcolorbox}
 \begin{athm}{cor}{cor:bounded-derivative}[Bounded derivative implies Lipschitz continuity]
-\proofin{pf:mean-value}
-If $f$ is differentiable on an open interval $I$ and $|f'|\leq M$
-there, then $f$ is Lipschitz with constant $M$ and is uniformly continuous.
+Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be differentiable, let $M\in[0,\infty)$, and assume that for all $x\in I$ it holds that $|f'(x)|\leq M$.
+Then for all $s,t\in I$ it holds that $|f(s)-f(t)|\leq M|s-t|$, and $f$ is uniformly continuous.
 \end{athm}
-\proofs{pf:mean-value}
-\prooflabel{lem:rolle}\begin{aproof}
-By \cref{thm:evt}, $h$ attains its maximum and minimum on $[a,b]$.
-If it is constant, every interior point works.
-Otherwise some value is greater or less than the common endpoint value.
-The corresponding extremum must be attained at an interior point,
-where \cref{thm:fermat} makes the derivative zero.
-\end{aproof}
-\prooflabel{thm:cauchy-mvt}\begin{aproof}
-Define $H(t)=(f(b)-f(a))g(t)-(g(b)-g(a))f(t)$.
-It is continuous on $[a,b]$, differentiable inside, and $H(b)=H(a)$.
-Rolle's theorem gives $H'(\xi)=0$ at some $\xi\in(a,b)$,
-which is the stated identity by the linear combination rule.
-\end{aproof}
-\prooflabel{cor:mvt}\begin{aproof}
-Apply \cref{thm:cauchy-mvt} with $g(t)=t$.
-\end{aproof}
-\prooflabel{cor:zero-derivative}\begin{aproof}
-For any $c<d$ in $I$, the interval property gives $[c,d]\subseteq I$.
-Differentiability gives continuity, so \cref{cor:mvt} yields
-$f(d)-f(c)=f'(\xi)(d-c)=0$.
-All values of $f$ agree. Apply this to $f-g$ for the second assertion.
-\end{aproof}
-\prooflabel{cor:bounded-derivative}\begin{aproof}
-For $s<t$ in $I$, apply \cref{cor:mvt} on $[s,t]$ to obtain
-$|f(t)-f(s)|=|f'(\xi)||t-s|\leq M|t-s|$.
-Symmetry and the case $s=t$ cover all pairs.
-For $\varepsilon>0$, the choice $\delta=\varepsilon/(M+1)$
-gives the uniform continuity estimate.
+\begin{aproof}
+\argument{\cref{cor:mvt} on $[s,t]$ when $s<t$;the derivative bound}
+{that $|f(t)-f(s)|\leq M|t-s|$, with all other pairs covered by symmetry and equality.}
+\argument{the choice $\delta=\varepsilon/(M+1)$ for $\varepsilon>0$}
+{that $f$ is uniformly continuous.}
 \end{aproof}

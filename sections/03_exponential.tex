@@ -1,56 +1,58 @@
 \section{The exponential series and the number \texorpdfstring{$e$}{e}}\label{sec:exponential-series}
 \lecturesource{Lecture 5, pp.~6--7}
-\subsection{Convergence and a quantitative remainder}
+\subsection{Absolute convergence of the exponential series}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:exponential-series}[Convergence of the exponential series]
-\proofin{pf:exponential-series}
-For every $x\in\R$, the series $E(x)=\sum_{n=0}^\infty x^n/n!$
-converges absolutely. Define $e=E(1)$.
+Let $x\in\R$.
+Then the series $\sum_{n=0}^\infty x^n/n!$ converges absolutely.
 \end{athm}
 \end{tcolorbox}
-\caution{The series construction $E(x)$ and the real-power construction
-$e^x$ are kept distinct here, as in the handout. Identifying them requires
-a further argument.}
+\begin{aproof}
+\argument{the equality $|(x^{n+1}/(n+1)!)/(x^n/n!)|=|x|/(n+1)$ for $x\neq0$;\cref{thm:ratio-test}}
+{that the series converges absolutely if $x\neq0$.}
+\argument{the vanishing terms of index $n\geq1$ at $x=0$}[plural]{that the series converges at $x=0$ as well.}
+\end{aproof}
+\begin{athm}{definition}{def:exponential-series}[Exponential series and the number \texorpdfstring{$e$}{e}]
+Let $x\in\R$.
+Then we denote $\sum_{n=0}^\infty x^n/n!$ by $E(x)$ and write $e=E(1)$.
+\end{athm}
+
+\subsection{Factorial remainders and irrationality of \texorpdfstring{$e$}{e}}
 \begin{athm}{lemma}{lem:e-remainder}[Factorial remainder estimate]
-\proofin{pf:exponential-series}
-For $S_n=\sum_{k=0}^n1/k!$ and $n\geq1$,
-$0<e-S_n\leq1/(n\,n!)$.
+Let $n\in\N$, let $e=\sum_{k=0}^\infty 1/k!$, and let $S_n=\sum_{k=0}^n1/k!$.
+Then $0<e-S_n\leq1/(n\,n!)$.
 \end{athm}
+\begin{aproof}
+\argument{positivity of the summands;the factorial estimate $(n+r)!\geq n!(n+1)^r$ for all $r\in\N$}
+{that
+\begin{equation}
+ 0<e-S_n\leq\frac{1}{n!}\sum_{r=1}^\infty(n+1)^{-r}=\frac{1}{n\,n!}.
+\end{equation}}
+\end{aproof}
 \begin{athm}{cor}{cor:e-irrational}[Irrationality of \texorpdfstring{$e$}{e}]\index{e@$e$!irrationality}
-\proofin{pf:exponential-series}
-The number $e$ is irrational.
+Let $e=\sum_{k=0}^\infty 1/k!$.
+Then $e\in\R\setminus\Q$.
 \end{athm}
-\subsection{Agreement with the familiar sequence limit}
+\begin{aproof}
+Assume for contradiction that $e=p/q$ for some $p,q\in\N$ and let $n\geq\max\{q,2\}$.
+\argument{divisibility of $n!$ by $q$ and by $k!$ for $0\leq k\leq n$}
+{that $n!e$ and $n!S_n$ are integers.}
+\argument{\cref{lem:e-remainder}}{that $0<n!(e-S_n)\leq1/n<1$, a contradiction.}
+\end{aproof}
+\subsection{The binomial limit for \texorpdfstring{$e$}{e}}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:e-limit}[Binomial limit]\index{e@$e$!binomial limit}
-\proofin{pf:exponential-series}
-$\displaystyle\lim_{n\to\infty}(1+1/n)^n=e$.
+Let $e=\sum_{k=0}^\infty 1/k!$.
+Then $\lim_{n\to\infty}(1+1/n)^n=e$.
 \end{athm}
 \end{tcolorbox}
-\proofs{pf:exponential-series}
-\prooflabel{prop:exponential-series}\begin{aproof}
-For $x=0$ the sum is $1$. For $x\neq0$, the absolute ratio of successive
-terms is $|x|/(n+1)\to0$. Apply \cref{thm:ratio-test}.
-\end{aproof}
-\prooflabel{lem:e-remainder}\begin{aproof}
-The tail is positive. Since $(n+r)!\geq n!(n+1)^r$ for $r\geq1$,
-\[
- e-S_n\leq\frac1{n!}\sum_{r=1}^\infty(n+1)^{-r}=\frac1{n\,n!}.
-\]
-\end{aproof}
-\prooflabel{cor:e-irrational}\begin{aproof}
-If $e=p/q$ with $p,q\in\N$, take $n\geq\max\{q,2\}$.
-Both $n!e$ and $n!S_n$ are integers. Their difference satisfies
-$0<n!(e-S_n)\leq1/n<1$ by \cref{lem:e-remainder}, impossible for an integer.
-\end{aproof}
-\prooflabel{thm:e-limit}\begin{aproof}
-The binomial formula yields, with empty product equal to $1$,
+\begin{aproof}
+Let $t_n=(1+1/n)^n$ for all $n\in\N$.
+\argument{the binomial theorem}{that for all $n\in\N$ it holds that
 \begin{equation}\llabel{eq:binomial}
- t_n:=\left(1+\frac1n\right)^n
- =\sum_{k=0}^n\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right)\leq e.
-\end{equation}
-Fix $m$. For $n\geq m$, keeping just the nonnegative terms $k\leq m$
-gives a lower bound tending to $S_m$, because this is a fixed finite sum.
-Hence $S_m\leq\liminf t_n\leq\limsup t_n\leq e$.
-Let $m\to\infty$ and apply \cref{thm:liminf-limsup}.
+ t_n=\sum_{k=0}^n\frac{1}{k!}\prod_{j=0}^{k-1}\left(1-\frac{j}{n}\right)\leq e.
+\end{equation}}
+\argument{\lref{eq:binomial};nonnegativity of the omitted terms}{that for each $m$ the truncation at $k=m$ tends to $\sum_{k=0}^m1/k!$ and is a lower bound for $t_n$ when $n\geq m$.}
+\argument{the limit of the truncation bounds when $m\to\infty$;\cref{thm:liminf-limsup}}
+{that $e\leq\liminf_n t_n\leq\limsup_n t_n\leq e$ and hence $t_n\to e$.}
 \end{aproof}
