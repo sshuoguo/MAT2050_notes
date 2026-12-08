@@ -1,7 +1,6 @@
 \part{Real numbers and completeness}\label{ch:reals}
 
 \section{Order, absolute value, and distance}\label{sec:order}
-\lecturesource{Lecture 1, pp.~1--2}
 \subsection{Number systems and order}
 We use $\N\subsetneq\Z\subsetneq\Q\subsetneq\R$, where
 $\Q=\{p/q:p\in\Z,\ q\in\N\}$. The ordered-field axioms of $\R$ are assumed.
@@ -29,15 +28,16 @@ There is no $x\in\Q$ with $x^2=2$.
 \subsection{Absolute values and triangle inequalities}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:absolute}[Absolute value]\index{absolute value}
-For $x\in\R$, $|x|=x$ if $x\geq0$ and $|x|=-x$ otherwise.
-The distance between $x$ and $y$ is $|x-y|$.
+Let $x\in\R$. Then it holds that $|x|=x$ if $x\geq0$ and $|x|=-x$ if $x<0$.
+
+Moreover, the distance between $x$ and $y$ is $|x-y|$.
 \end{athm}
 \end{tcolorbox}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:absolute-rules}[Absolute-value inequalities]
 \proofin{pf:order}
-For $r>0$ and $x,c,k\in\R$,
+Let $r,x,c,k\in\R$ satisfy that $r>0$. Then it holds that
 \begin{align*}
  |x-c|<r &\iff c-r<x<c+r,\\
  |x-c|\leq r &\iff c-r\leq x\leq c+r,\\
@@ -51,12 +51,12 @@ Moreover, $|kx|=|k||x|$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:triangle}[Triangle inequality]\index{triangle inequality}
 \proofin{pf:order}
-For every $x,y\in\R$, $|x+y|\leq |x|+|y|$.
+For all $x,y\in\R$ it holds that $|x+y|\leq |x|+|y|$.
 \end{athm}
 \end{tcolorbox}
 \begin{athm}{cor}{cor:reverse-triangle}[Reverse triangle inequality]\index{reverse triangle inequality}
 \proofin{pf:order}
-For every $x,y\in\R$,
+For all $x,y\in\R$ it holds that
 $\bigl||x|-|y|\bigr|\leq |x\pm y|\leq |x|+|y|$.
 \end{athm}
 
@@ -96,15 +96,14 @@ Together these inequalities prove the lower bound for $|x-y|$.
 Replace $y$ by $-y$ for the other sign. The upper bounds follow directly
 from \cref{thm:triangle}.
 \end{aproof}
-
+%\clearpage
 \section{Bounds, suprema, and the completeness axiom}\label{sec:completeness}
-\lecturesource{Lecture 1, pp.~3--4, including Think 1}
 \subsection{Bounds versus extrema}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:bounds}[Upper and lower bounds]\index{bounded set!in the real line}
-A real number $M$ is an upper bound of $A\subseteq\R$ if $a\leq M$ for every
-$a\in A$. A lower bound is defined by $m\leq a$ for every $a\in A$.
-Boundedness means existence of both kinds of real bound.
+Let $A\subseteq\R$, $M, m \in\R$.
+Then $M$ is an upper bound of $A$ if for all $a\in A$ it holds that $M\geq a$,
+$m$ is a lower bound of $A$ if for all $a\in A$ it holds that $m\leq a$. 
 \end{athm}
 \end{tcolorbox}
 The quantifiers for an upper bound are
@@ -119,8 +118,7 @@ A maximum is an upper bound belonging to $A$; a minimum is a lower bound
 belonging to $A$. Hence $\max A=\sup A$ exactly when $\sup A\in A$.
 \end{athm}
 \end{tcolorbox}
-Uniqueness follows from antisymmetry: two least upper bounds are each at most
-the other. Existence is a different question.
+Here we give an example to show the relationship between suprema, infima, maxima, and minima clearly.
 \begin{center}
 \begin{tabular}{@{}ccccc@{}}\toprule
 $A$ & $\inf A$ & $\min A$ & $\sup A$ & $\max A$\\ \midrule
@@ -146,27 +144,26 @@ $\inf A=-\sup(-A)$, where $-A=\{-a:a\in A\}$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sup-approx}[Approximation property of suprema and infima]
 \proofin{pf:completeness}
-For a nonempty $A\subseteq\R$, $s=\sup A$ if and only if $s$ is an upper
-bound and
-\[
- \forall\varepsilon>0\ \exists a_\varepsilon\in A:
- \quad s-\varepsilon<a_\varepsilon\leq s.
-\]
-Likewise $t=\inf A$ if and only if $t$ is a lower bound and, for every
-$\varepsilon>0$, some $b_\varepsilon\in A$ satisfies
-$t\leq b_\varepsilon<t+\varepsilon$.
+Let $A\subseteq\R$ to be nonempty. Then $s=\sup A$ if and only if
+for all $\varepsilon>0$ there exists $a_\varepsilon\in A$ such that
+\[s-\varepsilon<a_\varepsilon\leq s,\]
+$t=\inf A$ if and only if
+for all $\varepsilon>0$ there exists $a_\varepsilon\in A$ such that
+\[t\leq a_\varepsilon<t+\varepsilon.\]
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sup-maximum}[A single approximating element]
 \proofin{pf:completeness}
-If $s=\sup A\in\R$, then
-$\exists a\in A\ \forall\varepsilon>0:\ s-\varepsilon<a\leq s$
-holds if and only if $A$ has a maximum.
+Let $A\subseteq\R$ to be nonempty and bounded above,
+let $s=\sup A$.
+Then the following statements are equivalent:
+\begin{enumerate}
+\item there exists $a\in A$ such that for all $\varepsilon>0$ it holds that $s-\varepsilon<a\leq s$;
+\item $A$ has a maximum.
+\end{enumerate}
 \end{athm}
 \end{tcolorbox}
-\caution{In \cref{prop:sup-approx} the element depends on $\varepsilon$.
-Neither $s\in A$ nor $(s-\varepsilon,s)\subseteq A$ is asserted.}
 
 \proofs{pf:completeness}
 \prooflabel{cor:inf-exists}\begin{aproof}
@@ -192,7 +189,7 @@ Conversely, the choice $a=\max A=s$ works for every $\varepsilon>0$.
 \end{aproof}
 
 \section{Constructing positive roots}\label{sec:roots}
-\lecturesource{Lecture 1, pp.~5--6, including Think 2}
+%\lecturesource{Lecture 1, pp.~5--6, including Think 2}
 \subsection{Square root and integer roots}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sqrt2}[Existence of the positive square root of two]\index{square root of two}
@@ -204,17 +201,17 @@ $m=\sup\{x\in\R:x^2<2\}$ and is denoted by $\sqrt2$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:integer-roots}[Positive integer roots]\index{roots!positive integer}
 \proofin{pf:roots}
-For $c>0$ and $k\in\N$, there is exactly one $u>0$ with $u^k=c$, and
+Let $c\in\R$, $k\in\N$ satisfy that $c>0$. Then there exists exactly one $u>0$ satisfy that $u^k=c$ and it holds that
 \[
  \sqrt[k]{c}=\sup\{x\in\R:x^k<c\}.
 \]
-For $c,d>0$, $\sqrt[k]{cd}=\sqrt[k]{c}\sqrt[k]{d}$.
+Moreover, for $c,d>0$ it holds that $\sqrt[k]{cd}=\sqrt[k]{c}\sqrt[k]{d}$.
 \end{athm}
 \end{tcolorbox}
-\strategy{Use completeness to produce a candidate. If its power is too
-small, perturb to the right; if too large, perturb to the left.
-Only algebra and order are used, so continuity is not assumed in constructing
-these numbers.}
+%\strategy{Use completeness to produce a candidate. If its power is too
+%small, perturb to the right; if too large, perturb to the left.
+%Only algebra and order are used, so continuity is not assumed in constructing
+%these numbers.}
 
 \proofs{pf:roots}
 \prooflabel{thm:sqrt2}\begin{aproof}
@@ -252,20 +249,21 @@ uniqueness identifies it with $\sqrt[k]{cd}$.
 \end{aproof}
 
 \section{Archimedean property, integer part, and density}\label{sec:density}
-\lecturesource{Lecture 1, pp.~6--7, including Think 3; Lecture 4, p.~6}
+%\lecturesource{Lecture 1, pp.~6--7, including Think 3; Lecture 4, p.~6}
 \subsection{Archimedean property and the floor function}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:archimedean}[Archimedean property]\index{Archimedean property}
 \proofin{pf:density}
-For $x>0$ and $y\in\R$, some $n\in\N$ satisfies $nx>y$.
-In particular, $\N$ is unbounded above in $\R$.
+Let $x,y\in\R$ satisfy that $x>0$. Then there exists
+$n\in\N$ such that $nx>y$.
+%In particular, $\N$ is unbounded above in $\R$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:floor}[Integer part]\index{floor function}
 \proofin{pf:density}
-For each $a\in\R$, there is a unique $m\in\Z$ with $m\leq a<m+1$.
-This integer is denoted by $\lfloor a\rfloor$.
+Let $a\in\R$. Then there exists a unique $m\in\Z$ satisfy that $m\leq a<m+1$.
+Moreover, this integer is denoted by $\lfloor a\rfloor$.
 \end{athm}
 \end{tcolorbox}
 \subsection{Rational and irrational approximation}
