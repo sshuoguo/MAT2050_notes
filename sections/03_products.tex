@@ -9,19 +9,25 @@ Then we call $\sum_{n=0}^\infty c_n$ their Cauchy product, with $c_n=\sum_{j=0}^
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:cauchy-product}[Product rule]
 Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, let $A,B\in\R$, assume that $\sum_{n=0}^\infty a_n=A$ converges absolutely, and assume that $\sum_{n=0}^\infty b_n=B$.
-Then their Cauchy product converges to $AB$.
+Then their Cauchy product satisfies $\sum_{n=0}^{\infty}\sum_{j=0}^n a_jb_{n-j}=AB$.
+\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:cauchy-product})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $A_n=\sum_{j=0}^n a_j$ and $B_n=\sum_{j=0}^n b_j$.
-\argument{regrouping the finite triangular sum}{that the $n$th partial sum $C_n$ of the Cauchy product satisfies
-\begin{equation}\llabel{eq:product-error}
- C_n=A_nB+\sum_{j=0}^n a_j(B_{n-j}-B).
+Write $A_n=\sum_{j=0}^na_j$, $B_n=\sum_{j=0}^n b_j$, and let $C_n$ be the $n$th partial sum of the product.
+\argument{summation first in the second index}{that
+\begin{equation}
+ \llabel{eq:product-error} C_n=\sum_{j=0}^n a_jB_{n-j}=A_nB+\sum_{j=0}^n a_j(B_{n-j}-B).
 \end{equation}}
-Let $M>0$ bound all $|B_n|$ and $|B|$, let $\varepsilon>0$, and let $J$ satisfy $2M\sum_{j>J}|a_j|<\varepsilon/2$.
-\argument{the choice of $J$;$B_{n-j}\to B$ for each of the finitely many $j\leq J$}
-{that for all sufficiently large $n$ the parts of the sum in \lref{eq:product-error} with $j>J$ and with $j\leq J$ each have absolute value below $\varepsilon/2$.}
-\argument{\lref{eq:product-error};the limit $A_n\to A$}{that $C_n\to AB$.}
+
+Let $M=1+\sup_{k\geq0}|B_k-B|$. Given $\varepsilon\in(0,\infty)$, choose $J$ with $M\sum_{j>J}|a_j|<\varepsilon/2$ and put $H=1+\sum_{j=0}^J |a_j|$.
+\argument{convergence of $B_k$}{that for all sufficiently large $n>J$, $\max_{0\leq j\leq J}|B_{n-j}-B|<\varepsilon/(2H)$.}
+
+\argument{splitting \lref{eq:product-error} at $J$}{that
+\begin{equation}
+ |C_n-A_nB|\leq H\max_{0\leq j\leq J}|B_{n-j}-B|+M\sum_{j>J}|a_j|<\varepsilon.
+\end{equation}}
+Since $A_nB\to AB$, this proves $C_n\to AB$.
 \end{aproof}
 \caution{In a growing sum, convergence of each fixed-index summand is
 insufficient. For example, $\sum_{j=1}^n(1/n)=1$, although every fixed
@@ -37,13 +43,15 @@ Then we call $\sum_{n=1}^\infty a_{\varphi(n)}$ a rearrangement of $\sum_{n=1}^\
 \begin{athm}{theorem}{thm:rearrangement}[Invariance under rearrangement]
 Let $(a_n)_{n\in\N}$ be a real sequence, assume that $\sum_{n=1}^\infty a_n$ converges absolutely, and let $\varphi\colon\N\to\N$ be a bijection.
 Then $\sum_{n=1}^\infty a_{\varphi(n)}=\sum_{n=1}^\infty a_n$.
+\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:rearrangement})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $\varepsilon>0$ and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon/2$.
+Let $\varepsilon\in(0,\infty)$ and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon/2$.
 Let $M$ be the largest of the indices $\varphi^{-1}(1),\ldots,\varphi^{-1}(N)$.
 \argument{bijectivity of $\varphi$;the choice of $M$}
 {that for all $n\geq M$ the first $n$ rearranged terms contain each of $a_1,\ldots,a_N$ at its original index and a finite subset of tail terms.}
+
 \argument{\cref{thm:triangle};the tail bound}{that for all $n\geq M$ it holds that
 \begin{equation}
  \left|\sum_{j=1}^n a_{\varphi(j)}-\sum_{k=1}^\infty a_k\right|
@@ -56,18 +64,18 @@ Let $M$ be the largest of the indices $\varphi^{-1}(1),\ldots,\varphi^{-1}(N)$.
 \begin{athm}{theorem}{thm:riemann-rearrangement}[Riemann rearrangement theorem]\index{rearrangement!Riemann theorem}
 Let $(a_n)_{n\in\N}$ be a real sequence, let $L\in\R$, and assume that $\sum_{n=1}^\infty a_n$ converges conditionally.
 Then there exists a bijection $\varphi\colon\N\to\N$ such that $\sum_{n=1}^\infty a_{\varphi(n)}=L$.
+\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:rearrangement})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $a_n^+=\max\{a_n,0\}$ and let $a_n^-=\max\{-a_n,0\}$ for all $n\in\N$.
-\argument{$2a_n^+=|a_n|+a_n$ and $2a_n^-=|a_n|-a_n$;convergence of $\sum_n a_n$ and divergence of $\sum_n|a_n|$}
-{that the partial sums of both $\sum_n a_n^+$ and $\sum_n a_n^-$ tend to $+\infty$.}
-Starting with sum zero, take unused nonnegative terms in original order until the total is strictly above $L$, and then take unused negative terms in original order until it is strictly below $L$.
-Repeat, taking at least one unused term in every block.
-\argument{divergence of the two one-sign sums}
-{that every block terminates after finitely many terms and the construction exhausts both index lists, yielding a bijection $\varphi$.}
-\argument{the first crossing in each block after the first cycle}
-{that the excess or deficit of the block endpoint over $L$ is bounded in absolute value by the absolute value of the last term of that block.}
-\argument{$a_n\to0$;\cref{prop:series-algebra};monotonicity of the partial sums within each block}
-{that the block endpoints and every intermediate partial sum converge to $L$.}
+Write $P_N=\sum_{n=1}^N\max(a_n,0)$ and $Q_N=\sum_{n=1}^N\max(-a_n,0)$.
+\argument{the identities $P_N+Q_N=\sum_{n=1}^N|a_n|$ and $P_N-Q_N=\sum_{n=1}^N a_n$}[plural]{that $P_N,Q_N\to+\infty$.}
+
+List the positive terms as $p_1,p_2,\ldots$ and the negative terms as $-q_1,-q_2,\ldots$, each in original order. From sum zero take positive terms until the sum exceeds $L$, then take negative terms until it falls below $L$, and repeat. If $0>L$, the first positive block may be empty. Insert the next unused zero after each cycle whenever one remains.
+\argument{divergence of both one-sign sums}{that every crossing occurs after finitely many terms. After the first cycle each block consumes at least one term, so the construction exhausts all three lists and gives a bijection.}
+
+Let $H_j$ and $L_j$ be the sums at the upper and lower crossings of cycle $j$, and let $p_{i_j}$ and $-q_{k_j}$ be the last terms of those blocks for $j\geq2$.
+\argument{the first-crossing rule}{that $0<H_j-L\leq p_{i_j}$ and $0<L-L_j\leq q_{k_j}$. Both bounds tend to zero since $a_n\to0$.}
+
+\argument{monotonicity within each block}{that its intermediate sums lie between its two endpoint sums. The endpoints tend to $L$, hence so do all rearranged partial sums.}
 \end{aproof}

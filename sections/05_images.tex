@@ -5,24 +5,20 @@
 \begin{athm}{theorem}{thm:compact-image}[Continuous image of a compact set]
 Let $K$ be a compact metric space, let $(Y,d_Y)$ be a metric space, and let $f\colon K\to Y$ be continuous.
 Then $f(K)$ is compact in $Y$.
+\textnormal{(cf.~Defs.~\labelcref{def:continuity,def:compact})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $(V_\alpha)_{\alpha\in J}$ be an open cover of $f(K)$.
-\argument{\cref{thm:open-preimages};compactness of $K$}
-{that finitely many of the open preimages $f^{-1}(V_\alpha)$ cover $K$.}
-\argument{the definition of preimage}{that the corresponding $V_\alpha$ cover $f(K)$.}
+\emph{Open-cover proof.} Let $(V_i)_{i\in I}$ be an open cover of $f(K)$. By continuity, $U_i=f^{-1}(V_i)$ is open in $K$, and $\bigcup_{i\in I}U_i=K$.
+\argument{compactness of $K$}{that some finite $J\subseteq I$ satisfies $K=\bigcup_{i\in J}U_i$, so $f(K)=\bigcup_{i\in J}f(U_i)\subseteq\bigcup_{i\in J}V_i$.}
 
-\medskip
-\noindent\emph{Sequential argument.}
-Let $(y_n)$ be a sequence in $f(K)$ and let $(x_n)$ in $K$ satisfy $f(x_n)=y_n$ for all $n$.
-\argument{\cref{thm:metric-compactness,thm:sequential-continuity}}[plural]
-{that there is a subsequence $(x_{n_j})$ converging to some $x\in K$, and $y_{n_j}\to f(x)\in f(K)$.}
-\argument{\cref{thm:metric-compactness}}{that $f(K)$ is compact.}
+\emph{Sequential proof.} Given $y_n\in f(K)$, choose $x_n\in K$ with $f(x_n)=y_n$. By compactness, some subsequence $x_{n_j}$ converges to $x\in K$.
+\argument{sequential continuity}{that $y_{n_j}=f(x_{n_j})\to f(x)\in f(K)$. Thus $f(K)$ is compact by \cref{thm:metric-compactness}.}
 \end{aproof}
 \begin{athm}{cor}{cor:bounded-continuous}[Boundedness on a compact domain]
 Let $K$ be a compact metric space and let $f\colon K\to\R$ be continuous.
 Then there exists $M\in[0,\infty)$ such that $|f(x)|\leq M$ for all $x\in K$.
+\textnormal{(cf.~Defs.~\labelcref{def:continuity,def:compact})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:compact-image,thm:compact-closed-bounded}}[plural]
@@ -33,13 +29,14 @@ Then there exists $M\in[0,\infty)$ such that $|f(x)|\leq M$ for all $x\in K$.
 \begin{athm}{theorem}{thm:evt}[Extreme value theorem]\index{extreme value theorem}
 Let $K$ be a nonempty compact metric space and let $f\colon K\to\R$ be continuous.
 Then there exist $p,q\in K$ such that for all $x\in K$ it holds that $f(p)\leq f(x)\leq f(q)$.
+\textnormal{(cf.~Defs.~\labelcref{def:continuity,def:compact})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{thm:compact-image,thm:compact-closed-bounded}}[plural]
-{that $f(K)$ is nonempty, closed, and bounded in $\R$.}
-\argument{\cref{prop:sup-approx,thm:sequential-closure}}[plural]
-{that $\inf f(K)$ and $\sup f(K)$ belong to $f(K)$, hence are attained at points of $K$.}
+Let $S=f(K)$. Its compactness implies that $S$ is closed and bounded, and $K\ne\varnothing$ implies $S\ne\varnothing$. Write $m=\inf S$ and $M=\sup S$.
+\argument{the defining approximations for $m$ and $M$}{that for every $n\geq1$ there are $s_n,t_n\in S$ with $m\leq s_n<m+1/n$ and $M-1/n<t_n\leq M$.}
+
+\argument{closedness of $S$}{that $m=\lim_n s_n\in S$ and $M=\lim_n t_n\in S$. Choose $p,q\in K$ with $f(p)=m$ and $f(q)=M$.}
 \end{aproof}
 The domain $(0,1)$ is bounded but not compact.
 On it, $1/x$ is continuous and unbounded, while $x$ is bounded and
@@ -51,19 +48,18 @@ The extreme value theorem asserts existence, not uniqueness, of optimizers.
 \begin{athm}{theorem}{thm:connected-image}[Continuous image of a connected set]
 Let $E$ be a connected metric space, let $(Y,d_Y)$ be a metric space, and let $f\colon E\to Y$ be continuous.
 Then $f(E)$ is connected.
+\textnormal{(cf.~Defs.~\labelcref{def:continuity,def:connected})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Assume for contradiction that $(A,B)$ separates $f(E)$.
-\argument{\cref{prop:relative-open,thm:open-preimages}}[plural]
-{that $f^{-1}(A)$ and $f^{-1}(B)$ are open in $E$.}
-\argument{surjectivity onto $f(E)$;disjointness and coverage of the original separation}
-{that these preimages are nonempty, disjoint, and cover $E$, a contradiction.}
+Suppose $(U,V)$ separates $f(E)$. Regard $f$ as a continuous map from $E$ onto the subspace $f(E)$. Then $A=f^{-1}(U)$ and $B=f^{-1}(V)$ are open in $E$ and nonempty.
+\argument{the preimage identities}[plural]{that $A\cap B=f^{-1}(U\cap V)=\varnothing$ and $A\cup B=f^{-1}(U\cup V)=E$. This would separate the connected space $E$.}
 \end{aproof}
 \subsubsection{The intermediate value theorem and zeros}
 \begin{athm}{cor}{cor:ivt}[Intermediate value theorem]\index{intermediate value theorem}
 Let $E$ be a connected metric space, let $f\colon E\to\R$ be continuous, let $a,b\in E$, and let $c\in[\min\{f(a),f(b)\},\max\{f(a),f(b)\}]$.
 Then there exists $p\in E$ such that $f(p)=c$.
+\textnormal{(cf.~Def.~\ref{def:connected})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:connected-image,thm:connected-real}}[plural]
@@ -73,6 +69,7 @@ Then there exists $p\in E$ such that $f(p)=c$.
 \begin{athm}{cor}{cor:ivt-zero}[Opposite endpoint signs]
 Let $a,b\in\R$ with $a<b$, let $f\colon[a,b]\to\R$ be continuous, and assume that $f(a)f(b)<0$.
 Then there exists $p\in(a,b)$ such that $f(p)=0$.
+\textnormal{(cf.~Def.~\ref{def:connected})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:connected-real,cor:ivt};the fact that zero lies strictly between $f(a)$ and $f(b)$}

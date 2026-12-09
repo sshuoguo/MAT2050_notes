@@ -4,10 +4,11 @@
 \begin{athm}{theorem}{thm:chain-rule}[Chain rule]\index{chain rule}
 Let $I,J\subseteq\R$ be open intervals, let $f\colon I\to J$, let $g\colon J\to\R$, let $x\in I$, and assume that $f$ is differentiable at $x$ and $g$ is differentiable at $f(x)$.
 Then $g\circ f$ is differentiable at $x$ with $(g\circ f)'(x)=g'(f(x))f'(x)$.
+\textnormal{(cf.~Def.~\ref{def:derivative})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $y=f(x)$, let $A=f'(x)$, let $B=g'(y)$, and let $\varepsilon>0$.
+Let $y=f(x)$, let $A=f'(x)$, let $B=g'(y)$, and let $\varepsilon\in(0,\infty)$.
 \argument{\cref{lem:linear-approximation} for $f$ at accuracy $\min\{1,\varepsilon/[2(1+|B|)]\}$}
 {that for all $t$ sufficiently close to $x$ it holds that
 \begin{equation}\llabel{eq:inner}
@@ -17,6 +18,7 @@ and
 \begin{equation}\llabel{eq:inner-size}
  |f(t)-y|\leq (1+|A|)|t-x|.
 \end{equation}}
+
 \argument{\cref{lem:linear-approximation} for $g$ at accuracy $\varepsilon/[2(1+|A|)]$;\lref{eq:inner,eq:inner-size}}
 {that for all $t$ sufficiently close to $x$ it holds that
 \begin{equation}
@@ -28,10 +30,11 @@ and
  \leq\varepsilon|t-x|.
 \end{split}
 \end{equation}}
+
 \argument{\cref{lem:linear-approximation}}{that $(g\circ f)'(x)=BA$.}
 \end{aproof}
 \caution{One cannot divide by $f(t)-f(x)$ without checking that it is
-nonzero. The remainder proof below also covers $f(t)=f(x)$.}
+nonzero. The remainder estimate also applies when $f(t)=f(x)$.}
 \subsection{Fermat's necessary condition}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:local-extremum}[Local extrema]\index{local extremum}
@@ -43,14 +46,18 @@ Then we say that $p$ is a local maximum point if $\sigma=1$ and a local minimum 
 \begin{athm}{theorem}{thm:fermat}[Fermat's rule]\index{Fermat's rule}
 Let $I\subseteq\R$ be an open interval, let $p\in I$, let $f\colon I\to\R$ be differentiable at $p$, and assume that $f$ has a local maximum or minimum at $p$.
 Then $f'(p)=0$.
+\textnormal{(cf.~Defs.~\labelcref{def:derivative,def:local-extremum})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $\sigma=1$ for a local maximum and $\sigma=-1$ for a local minimum.
-\argument{the local inequality $\sigma(f(t)-f(p))\leq0$}
-{that the difference quotients of $\sigma f$ are nonpositive to the right of $p$ and nonnegative to the left near $p$.}
-\argument{the common limit $\sigma f'(p)$ of both quotients;\cref{prop:order-limits}}
-{that $\sigma f'(p)\leq0\leq\sigma f'(p)$, hence $f'(p)=0$.}
+Consider a local maximum at $p$ and let $Q(h)=(f(p+h)-f(p))/h$ for sufficiently small $h\ne0$.
+\argument{the local inequality $f(p+h)-f(p)\leq0$}{that $Q(h)\geq0$ for $h<0$ and $Q(h)\leq0$ for $h>0$.}
+
+\argument{existence of the two-sided derivative}{that
+\begin{equation}
+ 0\leq\lim_{h\uparrow0}Q(h)=f'(p)=\lim_{h\downarrow0}Q(h)\leq0.
+\end{equation}}
+At a local minimum apply the same argument to $-f$, whose derivative is $-f'(p)$.
 \end{aproof}
 The interior-point and differentiability assumptions are essential.
 The conclusion is not sufficient for a local extremum: $f(t)=t^3$

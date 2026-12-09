@@ -4,11 +4,13 @@
 \begin{athm}{prop}{prop:exponential-series}[Convergence of the exponential series]
 Let $x\in\R$.
 Then the series $\sum_{n=0}^\infty x^n/n!$ converges absolutely.
+\textnormal{(cf.~Def.~\ref{def:absolute-series})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \argument{the equality $|(x^{n+1}/(n+1)!)/(x^n/n!)|=|x|/(n+1)$ for $x\neq0$;\cref{thm:ratio-test}}
 {that the series converges absolutely if $x\neq0$.}
+
 \argument{the vanishing terms of index $n\geq1$ at $x=0$}[plural]{that the series converges at $x=0$ as well.}
 \end{aproof}
 \begin{athm}{definition}{def:exponential-series}[Exponential series and the number \texorpdfstring{$e$}{e}]
@@ -20,22 +22,25 @@ Then we denote $\sum_{n=0}^\infty x^n/n!$ by $E(x)$ and write $e=E(1)$.
 \begin{athm}{lemma}{lem:e-remainder}[Factorial remainder estimate]
 Let $n\in\N$, let $e=\sum_{k=0}^\infty 1/k!$, and let $S_n=\sum_{k=0}^n1/k!$.
 Then $0<e-S_n\leq1/(n\,n!)$.
+\textnormal{(cf.~Def.~\ref{def:exponential-series})}
 \end{athm}
 \begin{aproof}
-\argument{positivity of the summands;the factorial estimate $(n+r)!\geq n!(n+1)^r$ for all $r\in\N$}
-{that
+For $j\geq1$, $(n+j)!=n!\prod_{i=1}^{j}(n+i)\geq n!(n+1)^j$.
+\argument{summation of the resulting geometric bound}{that
 \begin{equation}
- 0<e-S_n\leq\frac{1}{n!}\sum_{r=1}^\infty(n+1)^{-r}=\frac{1}{n\,n!}.
+ 0< e-S_n=\sum_{j=1}^{\infty}\frac{1}{(n+j)!}\leq\frac{1}{n!}\sum_{j=1}^{\infty}\frac{1}{(n+1)^j}=\frac{1}{n\,n!}.
 \end{equation}}
 \end{aproof}
 \begin{athm}{cor}{cor:e-irrational}[Irrationality of \texorpdfstring{$e$}{e}]\index{e@$e$!irrationality}
 Let $e=\sum_{k=0}^\infty 1/k!$.
 Then $e\in\R\setminus\Q$.
+\textnormal{(cf.~Def.~\ref{def:exponential-series})}
 \end{athm}
 \begin{aproof}
 Assume for contradiction that $e=p/q$ for some $p,q\in\N$ and let $n\geq\max\{q,2\}$.
 \argument{divisibility of $n!$ by $q$ and by $k!$ for $0\leq k\leq n$}
 {that $n!e$ and $n!S_n$ are integers.}
+
 \argument{\cref{lem:e-remainder}}{that $0<n!(e-S_n)\leq1/n<1$, a contradiction.}
 \end{aproof}
 \subsection{The binomial limit for \texorpdfstring{$e$}{e}}
@@ -43,6 +48,7 @@ Assume for contradiction that $e=p/q$ for some $p,q\in\N$ and let $n\geq\max\{q,
 \begin{athm}{theorem}{thm:e-limit}[Binomial limit]\index{e@$e$!binomial limit}
 Let $e=\sum_{k=0}^\infty 1/k!$.
 Then $\lim_{n\to\infty}(1+1/n)^n=e$.
+\textnormal{(cf.~Def.~\ref{def:exponential-series})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -51,7 +57,9 @@ Let $t_n=(1+1/n)^n$ for all $n\in\N$.
 \begin{equation}\llabel{eq:binomial}
  t_n=\sum_{k=0}^n\frac{1}{k!}\prod_{j=0}^{k-1}\left(1-\frac{j}{n}\right)\leq e.
 \end{equation}}
-\argument{\lref{eq:binomial};nonnegativity of the omitted terms}{that for each $m$ the truncation at $k=m$ tends to $\sum_{k=0}^m1/k!$ and is a lower bound for $t_n$ when $n\geq m$.}
+
+\argument{\lref{eq:binomial};nonnegativity of the omitted terms}{that for every $m$ the truncation at $k=m$ tends to $\sum_{k=0}^m1/k!$ and is a lower bound for $t_n$ when $n\geq m$.}
+
 \argument{the limit of the truncation bounds when $m\to\infty$;\cref{thm:liminf-limsup}}
 {that $e\leq\liminf_n t_n\leq\limsup_n t_n\leq e$ and hence $t_n\to e$.}
 \end{aproof}

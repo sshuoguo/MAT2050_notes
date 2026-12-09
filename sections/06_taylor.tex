@@ -5,39 +5,43 @@
 \begin{athm}{theorem}{thm:darboux-derivative}[Darboux's theorem for derivatives]\index{Darboux property}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be differentiable, let $a,b\in I$ with $a<b$, and let $L\in(\min\{f'(a),f'(b)\},\max\{f'(a),f'(b)\})$.
 Then there exists $c\in(a,b)$ such that $f'(c)=L$.
+\textnormal{(cf.~Def.~\ref{def:derivative})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Assume without loss of generality that $f'(a)<L<f'(b)$ after replacing $f,L$ by $-f,-L$ if needed, and let $H(t)=f(t)-Lt$ for all $t\in I$.
-\argument{$H'(a)<0<H'(b)$;the definition of the derivative}
-{that there are $s,t\in(a,b)$ with $H(s)<H(a)$ and $H(t)<H(b)$.}
-\argument{\cref{prop:differentiable-continuous,thm:evt};the two strict inequalities}
-{that a minimum of $H$ on $[a,b]$ is attained at a point $c\in(a,b)$.}
-\argument{\cref{thm:fermat};the equality $H'(c)=f'(c)-L$}
-{that $f'(c)=L$.}
+Suppose $f'(a)<L<f'(b)$ and let $h(t)=f(t)-Lt$. Then $h'(a)<0<h'(b)$.
+\argument{the signs of the one-sided difference quotients}[plural]{that for some sufficiently small $s>0$, $h(a+s)<h(a)$ and $h(b-s)<h(b)$.}
+
+\argument{the minimum of $h$ on $[a,b]$}{that a minimizer $c$ lies in $(a,b)$. Thus $0=h'(c)=f'(c)-L$ by \cref{thm:fermat}.}
+If $f'(a)>L>f'(b)$, apply the first case to $-f$ and $-L$.
 \end{aproof}
 
 \subsection{Finite one-sided limits of derivatives}
 \begin{athm}{cor}{cor:derivative-one-sided}[Absence of discontinuities of the first kind]
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be differentiable, and let $c\in I$.
 Then each finite one-sided limit of $f'$ at $c$ equals $f'(c)$, and if both one-sided limits exist in $\R$, then $f'$ is continuous at $c$.
+\textnormal{(cf.~Defs.~\labelcref{def:one-sided,def:derivative})}
 \end{athm}
 \begin{aproof}
 Let $L$ be a finite one-sided limit, assume for contradiction that $L\neq f'(c)$, and let $\lambda$ be strictly between the two numbers.
 \argument{the one-sided limit estimate at accuracy $|L-\lambda|/2$}
 {that all sufficiently close points $t$ on the selected side satisfy $f'(t)<\lambda$ if $L<\lambda$ and $f'(t)>\lambda$ if $L>\lambda$.}
+
 \argument{\cref{thm:darboux-derivative} between $c$ and one such $t$}
 {that a point between $c$ and $t$ has derivative $\lambda$, in contradiction to the estimate on the selected side.}
+
 \argument{\cref{prop:two-sided}}{that if both finite limits exist, then $f'$ is continuous at $c$.}
 \end{aproof}
 
 \begin{athm}{example}{ex:negative-point-derivative}[A negative derivative at one point]
 Let $h\colon\R\to\R$ satisfy $h(0)=0$ and $h(t)=-t+t^2\sin(1/t^2)$ for all $t\neq0$.
 Then $h'(0)=-1$, and for all $r>0$ there exists $t\in(0,r)$ such that $h'(t)>0$.
+\textnormal{(cf.~Def.~\ref{def:derivative})}
 \end{athm}
 \begin{aproof}
 \argument{the difference quotient $-1+t\sin(1/t^2)$}
 {that $h'(0)=-1$.}
+
 Let $t_n=((2n+1)\pi)^{-1/2}$ for all $n\in\N$.
 \argument{\cref{thm:chain-rule,thm:derivative-algebra};$\sin(1/t_n^2)=0$ and $\cos(1/t_n^2)=-1$}
 {that $h'(t_n)=-1+2/t_n>0$ for all sufficiently large $n$.}
@@ -51,36 +55,39 @@ Then we take $f^{(0)}=f$, call $f$ $k$ times differentiable on $I$ for $k\in\N$ 
 \begin{equation}
  P_{m,a}(t)=\sum_{k=0}^m\frac{f^{(k)}(a)}{k!}(t-a)^k.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:derivative})}
 \end{athm}
 \end{tcolorbox}
 
 \subsection{Lagrange remainder and its bound}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:taylor}[Taylor's theorem with Lagrange remainder]\index{Taylor's theorem}
-Let $n\in\N$, let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be $n$ times differentiable, and let $a,b\in I$ satisfy $a\neq b$.
+Let $n\in\N$, let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be $n$ times differentiable, let $a,b\in I$ satisfy $a\neq b$, and let $P_{n-1,a}(t)=\sum_{k=0}^{n-1}f^{(k)}(a)(t-a)^k/k!$ for all $t\in\R$, with $f^{(0)}=f$.
 Then there exists $\xi\in(\min\{a,b\},\max\{a,b\})$ such that
 \begin{equation}
  f(b)=P_{n-1,a}(b)+\frac{f^{(n)}(\xi)}{n!}(b-a)^n.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:taylor-polynomial})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $M=[f(b)-P_{n-1,a}(b)]/(b-a)^n$ and let $H(t)=f(t)-P_{n-1,a}(t)-M(t-a)^n$ for all $t\in I$.
-\argument{the coefficients of $P_{n-1,a}$;the choice of $M$}
-{that $H(b)=0$ and $H^{(k)}(a)=0$ for all integers $0\leq k<n$.}
-Let $\xi_0=b$.
-\argument{\cref{lem:rolle} on the interval with endpoints $a$ and $\xi_k$ whenever $H^{(k)}(\xi_k)=0$ and $k<n$}
-{that there is $\xi_{k+1}$ strictly between those endpoints with $H^{(k+1)}(\xi_{k+1})=0$.}
-\argument{$n$ applications of the preceding implication;$P_{n-1,a}^{(n)}=0$}
-{that $0=H^{(n)}(\xi_n)=f^{(n)}(\xi_n)-n!M$, which gives the formula at $\xi=\xi_n$.}
+Let $M=(f(b)-P_{n-1,a}(b))/(b-a)^n$ and $H(t)=f(t)-P_{n-1,a}(t)-M(t-a)^n$.
+\argument{the coefficients of the Taylor polynomial}[plural]{that $H(b)=0$ and $H(a)=H'(a)=\cdots=H^{(n-1)}(a)=0$.}
+
+Begin with $\xi_0=b$. For $0\leq k<n$ suppose $H^{(k)}(\xi_k)=0$.
+\argument{Rolle's theorem between $a$ and $\xi_k$}{that there is $\xi_{k+1}$ strictly between these endpoints with $H^{(k+1)}(\xi_{k+1})=0$.}
+
+\argument{the identity $P_{n-1,a}^{(n)}=0$ at the final point}{that $0=H^{(n)}(\xi_n)=f^{(n)}(\xi_n)-n!M$. Substituting for $M$ gives the asserted remainder.}
 \end{aproof}
 
 \begin{athm}{cor}{cor:taylor-bound}[Uniform bound on the remainder]
-Let $n\in\N$, let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be $n$ times differentiable, let $a,b\in I$, let $K\in[0,\infty)$, and assume that $|f^{(n)}(t)|\leq K$ for all $t$ between $a$ and $b$.
+Let $n\in\N$, let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be $n$ times differentiable, let $a,b\in I$, let $K\in[0,\infty)$, assume that $|f^{(n)}(t)|\leq K$ for all $t$ between $a$ and $b$, and let $P_{n-1,a}(t)=\sum_{k=0}^{n-1}f^{(k)}(a)(t-a)^k/k!$ for all $t\in\R$, with $f^{(0)}=f$.
 Then $|f(b)-P_{n-1,a}(b)|\leq K|b-a|^n/n!$.
+\textnormal{(cf.~Def.~\ref{def:taylor-polynomial})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:taylor} when $a\neq b$;the bound on $f^{(n)}$}
 {that the remainder has the stated bound for distinct endpoints.}
+
 \argument{the equality $P_{n-1,a}(a)=f(a)$}{that the bound also holds when $a=b$.}
 \end{aproof}

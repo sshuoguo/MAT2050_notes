@@ -5,58 +5,67 @@
 \begin{athm}{definition}{def:uniform-series}[Uniform convergence of a series]
 Let $E$ be a nonempty set, let $(u_k)_{k\in\N}$ be a sequence of functions $E\to\R$, and let $S_n=\sum_{k=1}^n u_k$ for all $n\in\N$.
 Then we call $\sum_{k=1}^\infty u_k$ uniformly convergent on $E$ if $(S_n)_{n\in\N}$ converges uniformly on $E$.
+\textnormal{(cf.~Def.~\ref{def:function-convergence})}
 \end{athm}
 \end{tcolorbox}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:m-test}[Weierstrass M-test]\index{Weierstrass M-test}
-Let $E$ be a nonempty set, let $(u_k)_{k\in\N}$ be a sequence of functions $E\to\R$, let $(M_k)_{k\in\N}$ be a sequence in $[0,\infty)$ such that $\sum_{k=1}^\infty M_k<\infty$, and assume that for all $k\in\N$ and $x\in E$ it holds that $|u_k(x)|\leq M_k$.
+Let $E$ be a nonempty set, let $(u_k)_{k\in\N}$ be a sequence of functions $E\to\R$, let $(M_k)_{k\in\N}$ be a sequence in $[0,\infty)$ such that $\sum_{k=1}^\infty M_k<\infty$, assume that for all $k\in\N$ and $x\in E$ it holds that $|u_k(x)|\leq M_k$, let $S_n(x)=\sum_{k=1}^n u_k(x)$ for all $n\in\N$ and $x\in E$, and let $\|h\|_{\infty,E}=\sup_{x\in E}|h(x)|$ for functions $h\colon E\to\R$.
 Then $\sum_{k=1}^\infty u_k$ converges absolutely at each point and uniformly on $E$, and its sum $S$ satisfies for all $n\in\N$ that
 \begin{equation}
  \|S-S_n\|_{\infty,E}\leq\sum_{k=n+1}^\infty M_k .
 \end{equation}
+\textnormal{(cf.~Defs.~\labelcref{def:sup-norm,def:uniform-series})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{prop:comparison}}{that the series converges absolutely at each $x\in E$.}
-\argument{the bound $|S_m(x)-S_n(x)|\leq\sum_{k=n+1}^\infty M_k$ for $m>n$ and all $x\in E$;\cref{thm:uniform-cauchy}}
-{that the partial sums converge uniformly.}
-\argument{the limit as $m\to\infty$ in the bound;the supremum over $x\in E$}
-{that the stated error bound holds.}
+Let $S_n(x)=\sum_{k=1}^n u_k(x)$ and $T_n=\sum_{k=n+1}^\infty M_k$, so $T_n\downarrow0$.
+\argument{comparison with $\sum_k M_k$}{that the series converges absolutely at each $x\in E$ to a value $S(x)$.}
+
+\argument{the triangle inequality for $m>n$}{that $|S_m(x)-S_n(x)|\leq\sum_{k=n+1}^m M_k\leq T_n$ for every $x$. First let $m\to\infty$ at fixed $x$, then take the supremum to get $\|S-S_n\|_{\infty,E}\leq T_n\to0$.}
 \end{aproof}
 
 \begin{athm}{example}{ex:sine-series}[A uniform error bound for a trigonometric series]
-Let $S_n(x)=\sum_{k=1}^n \sin(kx)/k^2$ for all $n\in\N$ and $x\in\R$.
+Let $S_n(x)=\sum_{k=1}^n \sin(kx)/k^2$ for all $n\in\N$ and $x\in\R$ and let $\|h\|_{\infty,\R}=\sup_{x\in \R}|h(x)|$ for functions $h\colon \R\to\R$.
 Then $S_n$ converges uniformly on $\R$ to a continuous function $S$ with $\|S-S_n\|_{\infty,\R}\leq1/n$ for all $n\in\N$.
+\textnormal{(cf.~Defs.~\labelcref{def:sup-norm,def:uniform-series})}
 \end{athm}
 \begin{aproof}
 \argument{the majorant $|\sin(kx)|/k^2\leq1/k^2$;the bound $1/k^2\leq 1/(k-1)-1/k$ for $k\geq2$;\cref{thm:m-test}}
 {that $S_n$ converges uniformly and the error is bounded by the telescoping tail $1/n$.}
+
 \argument{\cref{cor:uniform-continuity-limit}}{that $S$ is continuous.}
 \end{aproof}
 
 \subsection{Power series on closed intervals inside the radius}
 \begin{athm}{cor}{cor:uniform-power-series}[Uniform convergence inside the radius]
-Let $(c_k)_{k\geq0}$ be a sequence in $\R$, let $R\in(0,\infty]$ be the radius of $\sum_{k=0}^\infty c_kx^k$, and let $r\in(0,R)$.
+Let $(c_k)_{k\geq0}$ be a sequence in $\R$, let $R\in(0,\infty]$ be the radius of convergence $\sup\{t\ge0:\sum_{k=0}^\infty |c_k|t^k<\infty\}$ of $\sum_{k=0}^\infty c_kx^k$, and let $r\in(0,R)$.
 Then the series converges uniformly on $[-r,r]$ to a continuous function $S$ and for all integers $n\geq0$ it holds that
 \begin{equation}
  \sup_{|x|\leq r}\left|S(x)-\sum_{k=0}^n c_kx^k\right|
  \leq\sum_{k=n+1}^\infty |c_k|r^k .
 \end{equation}
+\textnormal{(cf.~Defs.~\labelcref{def:uniform-series,def:radius})}
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:radius};the bounds $|c_kx^k|\leq |c_k|r^k$ for all $|x|\leq r$;\cref{thm:m-test}}
-{that the series converges uniformly and the tail bound holds.}
-\argument{\cref{cor:uniform-continuity-limit}}{that its sum is continuous on $[-r,r]$.}
+For $|x|\leq r<R$ one has $|c_kx^k|\leq M_k=|c_k|r^k$, and the series of $M_k$ converges by the radius theorem.
+\argument{the uniform majorant test}{that the sum $S$ exists uniformly, and for every $n\geq0$,
+\begin{equation}
+ \sup_{|x|\leq r}\left|S(x)-\sum_{k=0}^n c_kx^k\right|\leq\sum_{k=n+1}^\infty |c_k|r^k\longrightarrow0.
+\end{equation}}
+Each partial sum is a polynomial and continuous, so its uniform limit $S$ is continuous on $[-r,r]$.
 \end{aproof}
 
 \begin{athm}{example}{ex:geometric-uniform}[Uniform convergence on smaller intervals]
-Let $r\in(0,1)$ and let $S_n(x)=\sum_{k=0}^n x^k$ for all integers $n\geq0$ and $x\in(-1,1)$.
-Then $\|S_n-(1-\cdot)^{-1}\|_{\infty,[-r,r]}\leq r^{n+1}/(1-r)$ for all $n\geq0$, and $(S_n)$ fails to converge uniformly on $(-1,1)$.
+Let $r\in(0,1)$, let $S_n(x)=\sum_{k=0}^n x^k$ for all integers $n\geq0$ and $x\in(-1,1)$, let $S(x)=1/(1-x)$ for $x\in(-1,1)$, and let $\|h\|_{\infty,[-r,r]}=\sup_{x\in [-r,r]}|h(x)|$ for functions $h\colon [-r,r]\to\R$.
+Then $\|S_n-S\|_{\infty,[-r,r]}\leq r^{n+1}/(1-r)$ for all $n\geq0$, and $(S_n)$ fails to converge uniformly on $(-1,1)$.
+\textnormal{(cf.~Defs.~\labelcref{def:sup-norm,def:uniform-series})}
 \end{athm}
 \begin{aproof}
 \argument{the geometric remainder $x^{n+1}/(1-x)$}
 {that its absolute value on $[-r,r]$ is bounded by $r^{n+1}/(1-r)$.}
+
 \argument{the equality $\sup_{|x|<1}|S_{n+1}(x)-S_n(x)|=1$;\cref{thm:uniform-cauchy}}
 {that uniform convergence fails on the full open interval.}
 \end{aproof}

@@ -4,6 +4,7 @@
 \begin{athm}{definition}{def:series}[Series and partial sums]\index{series!convergence}
 Let $(a_n)_{n\in\N\cup\{0\}}$ be a real sequence and let $S\in\R$.
 Then we call $S_N=\sum_{n=0}^N a_n$ the $N$th partial sum, write $\sum_{n=0}^\infty a_n=S$ if $S_N\to S$, and call the series divergent if there is no such $S$.
+\textnormal{(cf.~Def.~\ref{def:sequence-limit})}
 \end{athm}
 \end{tcolorbox}
 For example, $\sum_{n=1}^Nn=N(N+1)/2\to+\infty$, whereas the partial
@@ -14,72 +15,85 @@ one does not define a sum for it.
 \begin{athm}{prop}{prop:series-algebra}[Finite changes, linearity, and the term test]
 Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences and let $\alpha,\beta,A,B\in\R$.
 Then the convergence of $\sum_{n=0}^\infty a_n$ is invariant under finite changes or deletions of terms, its convergence implies $a_n\to0$, and if $\sum_{n=0}^\infty a_n=A$ and $\sum_{n=0}^\infty b_n=B$, then $\sum_{n=0}^\infty(\alpha a_n+\beta b_n)=\alpha A+\beta B$.
+\textnormal{(cf.~Def.~\ref{def:series})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{the constant difference between all sufficiently late partial sums, up to an index shift;\cref{prop:eventual-agreement,thm:sequence-algebra}}
-{that finite edits preserve convergence.}
-\argument{linearity of finite sums;\cref{thm:sequence-algebra}}
-{that if both series converge, the partial sums of their linear combination tend to $\alpha A+\beta B$.}
-\argument{the identity $a_n=S_n-S_{n-1}$;\cref{prop:eventual-agreement,thm:sequence-algebra}}
-{that $a_n\to S-S=0$ when $S_n\to S$.}
+Let $S_n=\sum_{k=0}^n a_k$ and $T_n=\sum_{k=0}^n b_k$.
+
+\emph{Finite changes.} After changing or deleting finitely many terms, the new partial sums satisfy $\widetilde S_n=S_{n+j}+c$ for all large $n$, with $j$ the total number of deletions and $c$ the net change in the sum.
+\argument{invariance under a fixed shift and addition of a constant}{that $(\widetilde S_n)$ converges exactly when $(S_n)$ converges.}
+
+\emph{Terms and sums.} If $S_n\to A$, then $a_n=S_n-S_{n-1}\to A-A=0$.
+\argument{the identity $\sum_{k=0}^n(\alpha a_k+\beta b_k)=\alpha S_n+\beta T_n$}{that its limit is $\alpha A+\beta B$ when $T_n\to B$ as well.}
 \end{aproof}
 \subsection{The Cauchy criterion for the tails}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:series-cauchy}[Cauchy criterion for series]\index{Cauchy criterion!series}
 Let $(a_n)_{n\geq0}$ be a real sequence.
-Then $\sum_{n=0}^\infty a_n$ converges if and only if for all $\varepsilon>0$ there exists $N\in\N$ such that for all integers $q\geq p\geq N$ it holds that
+Then $\sum_{n=0}^\infty a_n$ converges if and only if for all $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for all integers $q\geq p\geq N$ it holds that
 \begin{equation}
  \left|\sum_{n=p}^q a_n\right|<\varepsilon.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:series})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{the equality $\sum_{n=p}^q a_n=S_q-S_{p-1}$}
-{that the tail criterion is the Cauchy condition of the partial sums, with a threshold shift of one if needed.}
-\argument{\cref{thm:cauchy}}{that the partial sums converge if and only if this condition holds.}
+Let $S_n=\sum_{k=0}^n a_k$. For $m>n$, $S_m-S_n=\sum_{k=n+1}^m a_k$.
+\argument{\cref{thm:cauchy}}{that $S_n$ converges exactly when, for every $\varepsilon\in(0,\infty)$, all these differences satisfy $|S_m-S_n|<\varepsilon$ for $m>n$ sufficiently large. Putting $q=m$ and $p=n+1$ gives the stated tails.}
 \end{aproof}
 \subsection{Geometric, telescoping, and harmonic series}
 \begin{athm}{example}{ex:standard-series}[Geometric, telescoping, and harmonic series]
 Let $r\in\R$.
 Then $\sum_{n=0}^\infty r^n=1/(1-r)$ if $|r|<1$, the series $\sum_{n=0}^\infty r^n$ diverges if $|r|\geq1$, the sum $\sum_{n=1}^\infty 1/[n(n+1)]$ equals $1$, and the partial sums of $\sum_{n=1}^\infty 1/n$ tend to $+\infty$.
+\textnormal{(cf.~Def.~\ref{def:series})}
 \end{athm}
 \begin{aproof}
-\argument{the identity $(1-r)\sum_{n=0}^N r^n=1-r^{N+1}$;the limit $r^{N+1}\to0$ for $|r|<1$}
-{that the geometric sum is $1/(1-r)$ there.}
-\argument{$|r^n|\geq1$ when $|r|\geq1$;\cref{prop:series-algebra}}
-{that the geometric series diverges in the remaining case.}
-\argument{the equality $1/[n(n+1)]=1/n-1/(n+1)$}
-{that its partial sums equal $1-1/(N+1)$ and converge to $1$.}
-\argument{the $2^j$ terms each at least $2^{-(j+1)}$ for $2^j<n\leq2^{j+1}$}[plural]
-{that the harmonic partial sums are unbounded above.}
-\argument{\cref{prop:monotone-infinity}}{that these nondecreasing partial sums tend to $+\infty$.}
+\emph{Geometric series.} For $|r|<1$, the finite sum satisfies $(1-r)\sum_{n=0}^N r^n=1-r^{N+1}$.
+\argument{$r^{N+1}\to0$}{that $\sum_{n=0}^{\infty}r^n=(1-r)^{-1}$. If $|r|\geq1$, the terms have magnitude at least one, so the series diverges.}
+
+\emph{Telescoping series.}
+\argument{cancellation of successive terms}{that
+\begin{equation}
+ \sum_{n=1}^N\frac{1}{n(n+1)}=\sum_{n=1}^N\left(\frac1n-\frac1{n+1}\right)=1-\frac1{N+1}\longrightarrow1.
+\end{equation}}
+
+\emph{Harmonic series.} For $1\leq j\leq m$, there are $2^{j-1}$ integers $n$ with $2^{j-1}<n\leq2^j$ and each $1/n\geq2^{-j}$.
+\argument{summing the lower bounds for the blocks}{that $\sum_{n=1}^{2^m}1/n\geq1+m/2\to+\infty$. The partial sums are nondecreasing.}
 \end{aproof}
 \subsection{Absolute convergence and nonnegative terms}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:absolute-series}[Absolute and conditional convergence]\index{absolute convergence}\index{conditional convergence}
 Let $(a_n)_{n\geq0}$ be a real sequence.
 Then we call $\sum_{n=0}^\infty a_n$ absolutely convergent if $\sum_{n=0}^\infty|a_n|$ converges and conditionally convergent if $\sum_{n=0}^\infty a_n$ converges and $\sum_{n=0}^\infty|a_n|$ diverges.
+\textnormal{(cf.~Def.~\ref{def:series})}
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:absolute-series}[Absolute convergence implies convergence]
 Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, let $\alpha,\beta\in\R$, and assume that $\sum_{n=0}^\infty|a_n|$ converges.
 Then $\sum_{n=0}^\infty a_n$ converges with $\left|\sum_{n=0}^\infty a_n\right|\leq\sum_{n=0}^\infty|a_n|$, and if $\sum_{n=0}^\infty|b_n|$ also converges, then $\sum_{n=0}^\infty(\alpha a_n+\beta b_n)$ converges absolutely.
+\textnormal{(cf.~Def.~\ref{def:absolute-series})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{thm:triangle,thm:series-cauchy};the bound on each finite tail by its absolute tail}
-{that $\sum_n a_n$ converges.}
-\argument{the finite triangle inequality;passage to the limit}
-{that $\left|\sum_n a_n\right|\leq\sum_n|a_n|$.}
-\argument{the bound $|\alpha a_n+\beta b_n|\leq|\alpha||a_n|+|\beta||b_n|$;\cref{thm:series-cauchy}}
-{that the series of absolute values of the linear combination converges if both absolute series converge.}
+Write $S_N=\sum_{k=0}^N a_k$ and $T_N=\sum_{k=0}^N |a_k|$.
+\argument{the triangle inequality}{that for $q>p$, $|S_q-S_p|\leq T_q-T_p$. Since $(T_N)$ is Cauchy, $(S_N)$ is Cauchy and converges.}
+
+\argument{passage to the limit in $|S_N|\leq T_N$}{that $\left|\sum_{k=0}^{\infty}a_k\right|\leq\sum_{k=0}^{\infty}|a_k|$.}
+
+If $\sum_k|b_k|$ also converges, let $q\geq p$.
+\argument{the termwise triangle inequality}{that
+\begin{equation}
+ \sum_{k=p}^q|\alpha a_k+\beta b_k|\leq|\alpha|\sum_{k=p}^q|a_k|+|\beta|\sum_{k=p}^q|b_k|.
+\end{equation}}
+Each term on the right tends to zero uniformly in $q\geq p$ as $p\to\infty$.
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:positive-series}[Bounded partial sums]
 Let $(a_n)_{n\geq0}$ be a sequence in $[0,\infty)$.
 Then $\sum_{n=0}^\infty a_n$ converges if and only if its partial sums are bounded above, and otherwise its partial sums tend to $+\infty$.
+\textnormal{(cf.~Def.~\ref{def:series})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}

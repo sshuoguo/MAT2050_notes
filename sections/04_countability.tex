@@ -13,12 +13,15 @@ The listing $0,1,-1,2,-2,\ldots$ shows that $\Z$ is countably infinite.
 \begin{athm}{prop}{prop:countable-subset}[Subsets and images]
 Let $A$ and $Y$ be sets, let $B\subseteq A$, and let $f\colon A\to Y$.
 Then $B$ is finite if $A$ is finite, and both $B$ and $f(A)$ are countable if $A$ is countable.
+\textnormal{(cf.~Def.~\ref{def:countability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \argument{the bound $|B|\leq |A|$ for finite $A$}{that $B$ is finite in that case.}
+
 \argument{an enumeration of countably infinite $A$;retention of precisely the terms in $B$}
 {that the retained list is finite or enumerates $B$ bijectively.}
+
 \argument{the list of images of the terms enumerating $A$;retention of only the first occurrence of each image}
 {that $f(A)$ is countable whenever $A$ is countable.}
 \end{aproof}
@@ -26,21 +29,24 @@ Then $B$ is finite if $A$ is finite, and both $B$ and $f(A)$ are countable if $A
 \begin{athm}{theorem}{thm:countable-union}[Countable unions]
 Let $(E_n)_{n\in\N}$ be a sequence of countable sets.
 Then $\bigcup_{n\in\N}E_n$ is countable.
+\textnormal{(cf.~Def.~\ref{def:countability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-For each nonempty $E_n$ let its elements occupy a finite or infinite ordered row.
-\argument{visiting the occupied positions $(n,k)$ in order of increasing $n+k$;retention of only the first occurrence of each value}
-{that the resulting list contains each element of $\bigcup_{n\in\N}E_n$ exactly once.}
-\argument{\cref{def:countability}}{that the union is countable whether the list is finite or infinite.}
+For every nonempty $E_n$ choose a listing $e_{n,k}$ without repetition, with $1\leq k\leq |E_n|$ if it is finite and $k\in\N$ otherwise.
+\argument{the finite bound on the number of pairs with $n+k=s$}{that visiting the pairs in order of increasing $s$, and then increasing $n$, reaches every occupied pair $(n,k)$ after finitely many visits.}
+
+\argument{retaining only the first occurrence of each value}{that the resulting list contains each element of $\bigcup_n E_n$ exactly once. It is empty, finite, or indexed by $\N$.}
 \end{aproof}
 \begin{athm}{cor}{cor:countable-product}[Products and the rational numbers]
 Let $A$ and $B$ be countable sets.
 Then $A\times B$ is countable and $\Q$ is countably infinite.
+\textnormal{(cf.~Def.~\ref{def:countability})}
 \end{athm}
 \begin{aproof}
 \argument{a finite or countable enumeration of $A$;\cref{thm:countable-union}}
 {that $A\times B$ is a countable union of countable sets $\{a\}\times B$.}
+
 \argument{the surjection $(p,q)\mapsto p/q$ from $\Z\times\N$ onto $\Q$;\cref{prop:countable-subset}}
 {that $\Q$ is countable, and $\N\subseteq\Q$ ensures it is infinite.}
 \end{aproof}
@@ -49,33 +55,39 @@ Then $A\times B$ is countable and $\Q$ is countably infinite.
 \begin{athm}{theorem}{thm:uncountable}[Uncountability of the real line]\index{uncountability}
 Let $I=[0,1]$.
 Then $I$ and $\R$ are uncountable.
+\textnormal{(cf.~Def.~\ref{def:countability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Assume for contradiction that $I=\{r_n\colon n\in\N\}$ and let $I_0=I$.
 \argument{disjointness of the left and right closed thirds of $I_{n-1}$}
-{that for each $n\in\N$ one can choose one such third $I_n$ with $r_n\notin I_n$.}
+{that for every $n\in\N$ one can choose one such third $I_n$ with $r_n\notin I_n$.}
+
 \argument{\cref{thm:nested}}{that there exists $x\in I$ which belongs to every $I_n$, so $x\neq r_n$ for every $n\in\N$.}
+
 \argument{this contradiction;\cref{prop:countable-subset}}{that both $I$ and $\R$ are uncountable.}
 \end{aproof}
 \subsection{The middle-thirds Cantor set}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:cantor}[Cantor set]\index{Cantor set}
-Let $C_0=[0,1]$, and let $(C_n)_{n\geq0}$ satisfy the recursion that $C_{n+1}$ retains the two closed outer thirds of each interval in $C_n$ for every integer $n\geq0$.
+Let $C_0=[0,1]$, and let $C_{n+1}=\{t/3:t\in C_n\}\cup\{(2+t)/3:t\in C_n\}$ for every integer $n\geq0$.
 Then we denote the middle-thirds Cantor set by $C=\bigcap_{n=0}^\infty C_n$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:cantor}[Uncountability and arbitrarily small covers]
-Let $C$ be the middle-thirds Cantor set.
-Then $C$ is uncountable and for all $\varepsilon>0$ there is a finite family of open intervals covering $C$ with total length less than $\varepsilon$.
+Let $C_0=[0,1]$, let $C_{n+1}=\{t/3:t\in C_n\}\cup\{(2+t)/3:t\in C_n\}$ for every integer $n\ge0$, and let $C=\bigcap_{n\ge0}C_n$ be the middle-thirds Cantor set.
+Then $C$ is uncountable and for all $\varepsilon\in(0,\infty)$ there is a finite family of open intervals covering $C$ with total length less than $\varepsilon$.
+\textnormal{(cf.~Def.~\ref{def:cantor})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \argument{the recursive construction}{that $C_n$ consists of $2^n$ disjoint closed intervals of length $3^{-n}$ for each integer $n\geq0$.}
+
 \argument{the nested-thirds argument of \cref{thm:uncountable} with each $I_n$ an interval of $C_n$}
 {that every proposed enumeration misses a point of $C$.}
-Let $\varepsilon>0$ and choose $n$ such that $3(2/3)^n<\varepsilon$.
+
+Let $\varepsilon\in(0,\infty)$ and choose $n$ such that $3(2/3)^n<\varepsilon$.
 \argument{enlargement of each component $[u,v]$ of $C_n$ to $(u-3^{-n},v+3^{-n})$}
 {that $C$ has an open interval cover of total length $2^n\cdot3\cdot3^{-n}<\varepsilon$.}
 \end{aproof}

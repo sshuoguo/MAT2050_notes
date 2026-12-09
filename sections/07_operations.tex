@@ -3,47 +3,57 @@
 \subsection{Linearity in the integrand}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-linearity}[Linearity in the integrand]\index{Riemann--Stieltjes integral!linearity}
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f,g\in\mathcal R_\alpha[a,b]$, and let $r,s\in\R$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f,g\in\mathcal R_\alpha[a,b]$, and let $r,s\in\R$.
 Then $rf+sg\in\mathcal R_\alpha[a,b]$ and
 \begin{equation}
  \int_a^b(rf+sg)\,d\alpha=r\int_a^b f\,d\alpha+s\int_a^b g\,d\alpha.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{prop:tagged-approximation};common refinement}
-{that there are partitions $P_n$ on which every tagged sum of $f$ and every tagged sum of $g$ approximate the respective integrals to within $1/n$.}
-\argument{linearity of the tagged sum on simultaneous tags;\cref{cor:tagged-criterion}}
-{that $rf+sg$ is integrable with the asserted value.}
+Let $I_f=\int_a^b f\,d\alpha$ and $I_g=\int_a^b g\,d\alpha$. By \cref{prop:tagged-approximation}, for every $n$ choose a common refinement $P_n$ on which the tagged sums of $f$ and $g$ approximate $I_f$ and $I_g$ within $1/n$ for every choice of tags.
+For the same tags on $P_n$, write $S_n(h)$ for the sum of an integrand $h$.
+\argument{the identity $S_n(rf+sg)=rS_n(f)+sS_n(g)$}{that
+\begin{equation}
+ |S_n(rf+sg)-rI_f-sI_g|\leq |r|\,|S_n(f)-I_f|+|s|\,|S_n(g)-I_g|\leq (|r|+|s|)/n.
+\end{equation}}
+
+\argument{the tagged-sum criterion}{that $rf+sg$ is integrable with integral $rI_f+sI_g$.}
 \end{aproof}
 
 \subsection{Order, constant bounds, and absolute values}
 \begin{athm}{prop}{prop:stieltjes-order}[Order and constant bounds]
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that $m\leq f(t)\leq g(t)\leq M$ for all $t\in[a,b]$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that $m\leq f(t)\leq g(t)\leq M$ for all $t\in[a,b]$.
 Then it holds that
 \begin{equation}
  m(\alpha(b)-\alpha(a))\leq \int_a^b f\,d\alpha
  \leq\int_a^b g\,d\alpha\leq M(\alpha(b)-\alpha(a)).
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
 \end{athm}
 \begin{aproof}
 \argument{monotonicity of the lower sums with respect to the integrand;nonnegative weights}
 {that for each partition the lower sums of $m,f,g,M$ occur in this order.}
+
 \argument{the suprema over all partitions;\cref{ex:constant-dirichlet-integrals}}
 {that the integral bounds hold.}
 \end{aproof}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-products}[Products and absolute values]\index{Riemann--Stieltjes integral!products}
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, and let $f,g\in\mathcal R_\alpha[a,b]$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, and let $f,g\in\mathcal R_\alpha[a,b]$.
 Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\alpha\right|\leq\int_a^b |f|\,d\alpha$.
+\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \argument{\cref{thm:stieltjes-linearity,thm:stieltjes-composition}}[plural]
 {that $(f+g)^2$, $(f-g)^2$, and $|f|$ are integrable.}
+
 \argument{the identity $4fg=(f+g)^2-(f-g)^2$;\cref{thm:stieltjes-linearity}}
 {that $fg$ is integrable.}
+
 \argument{the bounds $-|f|\leq f\leq |f|$;\cref{prop:stieltjes-order,thm:stieltjes-linearity}}
 {that the asserted absolute-value bound holds.}
 \end{aproof}
@@ -51,36 +61,39 @@ Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\
 \subsection{Restriction and additivity over adjacent intervals}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-interval-additivity}[Additivity over adjacent intervals]\index{Riemann--Stieltjes integral!additivity over intervals}
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $c\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $c\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
 Then $f\in\mathcal R_\alpha[a,b]$ if and only if $f|_{[a,c]}\in\mathcal R_{\alpha|_{[a,c]}}[a,c]$ and $f|_{[c,b]}\in\mathcal R_{\alpha|_{[c,b]}}[c,b]$, and in that case it holds that
 \begin{equation}
  \int_a^b f\,d\alpha=\int_a^c f\,d\alpha+\int_c^b f\,d\alpha.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{lem:refinement-inequality} with $c$ inserted}
-{that the lower and upper integrals can be computed over the partitions of $[a,b]$ containing $c$.}
-\argument{the independent partitions on $[a,c]$ and $[c,b]$;additivity of both sums upon taking their union}
-{that the lower integral on $[a,b]$ is the sum of the two lower integrals and the upper integral is the sum of the two upper integrals.}
-\argument{nonnegativity of both subinterval gaps}
-{that the gap on $[a,b]$ vanishes precisely when both subinterval gaps vanish, in which case the values add.}
+Write $J=[a,b]$, $J_1=[a,c]$, $J_2=[c,b]$, and abbreviate the lower and upper integrals on an interval $H$ by $\underline I(H)$ and $\overline I(H)$. By refinement we may include $c$ in every partition. Such a partition is $P=P_1\cup P_2$, where the $P_i$ are independent partitions of $J_i$.
+\argument{addition of subinterval contributions}{that $L(P)=L(P_1)+L(P_2)$ and $U(P)=U(P_1)+U(P_2)$, with the integrand and integrator restricted on each piece.}
+
+\argument{taking the independent suprema and infima}{that $\underline I(J)=\underline I(J_1)+\underline I(J_2)$ and $\overline I(J)=\overline I(J_1)+\overline I(J_2)$.}
+
+Write $g(H)=\overline I(H)-\underline I(H)\geq0$.
+\argument{the identity $g(J)=g(J_1)+g(J_2)$}{that $g(J)=0$ exactly when $g(J_1)=g(J_2)=0$, and in that case the common integral values add.}
 \end{aproof}
 
 \subsection{Nonnegative linear combinations of integrators}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-integrator-linearity}[Linearity in nondecreasing integrators]\index{Riemann--Stieltjes integral!linearity in the integrator}
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\beta\colon[a,b]\to\R$ be nondecreasing, let $f\in\mathcal R_\alpha[a,b]\cap\mathcal R_\beta[a,b]$, and let $r,s\in[0,\infty)$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\beta\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\gamma[a,b]$ denote the class of real functions Riemann--Stieltjes integrable with respect to a nondecreasing $\gamma\colon[a,b]\to\R$, let $f\in\mathcal R_\alpha[a,b]\cap\mathcal R_\beta[a,b]$, and let $r,s\in[0,\infty)$.
 Then $f\in\mathcal R_{r\alpha+s\beta}[a,b]$ and
 \begin{equation}
  \int_a^b f\,d(r\alpha+s\beta)=r\int_a^b f\,d\alpha+s\int_a^b f\,d\beta.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $\gamma=r\alpha+s\beta$, which is nondecreasing.
-\argument{\cref{prop:tagged-approximation};common refinement}
-{that there are partitions $P_n$ on which every tagged sum for $\alpha$ and every tagged sum for $\beta$ approximate the respective integrals to within $1/n$.}
-\argument{the identity $\Delta_i\gamma=r\Delta_i\alpha+s\Delta_i\beta$;\cref{cor:tagged-criterion}}
-{that $f$ is integrable with respect to $\gamma$ and has the asserted integral.}
+Write $\gamma=r\alpha+s\beta$. The increments satisfy $\Delta_i\gamma=r\Delta_i\alpha+s\Delta_i\beta\geq0$. Let $I_\eta=\int_a^b f\,d\eta$ for $\eta=\alpha,\beta$.
+For every $n$ choose a common refinement $P_n$ such that all tagged sums for $\eta=\alpha,\beta$ differ from $I_\eta$ by less than $1/n$. For the same tags on $P_n$ write $S_n^\eta$ for the sum with integrator $\eta$.
+\argument{linearity of the increments}{that $S_n^\gamma=rS_n^\alpha+sS_n^\beta$ and $|S_n^\gamma-rI_\alpha-sI_\beta|\leq (r+s)/n$.}
+
+\argument{the tagged-sum criterion}{that $f$ is integrable with respect to $\gamma$, with integral $rI_\alpha+sI_\beta$.}
 \end{aproof}

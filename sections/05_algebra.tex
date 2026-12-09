@@ -2,8 +2,9 @@
 \subsection{Coordinates and arithmetic operations}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:function-coordinates}[Coordinate functions]
-Let $(X,d_X)$ be a metric space, let $E\subseteq X$, let $m\in\N$, let $f=(f_1,\ldots,f_m)\colon E\to\R^m$, and let $\ell\in\R^m$.
+Let $(X,d_X)$ be a metric space, let $E\subseteq X$, let $E'=\{z\in X:\forall r\in(0,\infty)\;\exists x\in E\colon 0<d_X(x,z)<r\}$ be the set of accumulation points of $E$, let $m\in\N$, let $f=(f_1,\ldots,f_m)\colon E\to\R^m$, and let $\ell\in\R^m$.
 Then for all $p\in E'$ the limit of $f$ at $p$ equals $\ell$ if and only if for all $i\in\{1,\ldots,m\}$ the limit of $f_i$ at $p$ equals $\ell_i$, and for all $p\in E$ continuity of $f$ at $p$ is equivalent to continuity of every $f_i$ at $p$.
+\textnormal{(cf.~Defs.~\labelcref{def:derived-set,def:function-limit})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -12,28 +13,32 @@ Then for all $p\in E'$ the limit of $f$ at $p$ equals $\ell$ if and only if for 
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:function-algebra}[Algebra of finite limits]
-Let $(X,d_X)$ be a metric space, let $E\subseteq X$, let $p\in E'$, let $f,g\colon E\to\R$, let $A,B,c\in\R$, and assume that $\lim_{x\to p}f(x)=A$ and $\lim_{x\to p}g(x)=B$ through $E$.
+Let $(X,d_X)$ be a metric space, let $E\subseteq X$, let $E'=\{z\in X:\forall r\in(0,\infty)\;\exists x\in E\colon 0<d_X(x,z)<r\}$ be the set of accumulation points of $E$, let $p\in E'$, let $f,g\colon E\to\R$, let $A,B,c\in\R$, and assume that $\lim_{x\to p}f(x)=A$ and $\lim_{x\to p}g(x)=B$ through $E$.
 Then $\lim_{x\to p}(cf+g)(x)=cA+B$ and $\lim_{x\to p}(fg)(x)=AB$, and if $B\neq0$, there exists $\delta>0$ such that $g(x)\neq0$ for all $x\in E$ with $0<d_X(x,p)<\delta$ and $\lim_{x\to p}(f/g)(x)=A/B$ through the set $\{x\in E\colon g(x)\neq0\}$.
+\textnormal{(cf.~Defs.~\labelcref{def:derived-set,def:function-limit})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{thm:sequential-function-limit,thm:sequence-algebra} applied to $f(x_n)$ and $g(x_n)$ for arbitrary $x_n\to p$ in $E\setminus\{p\}$}[plural]
-{that the linear combination and product limits hold.}
-Assume $B\neq0$ and let $D=\{x\in E\colon g(x)\neq0\}$.
-\argument{the estimate $|g(x)-B|<|B|/2$ on a punctured neighbourhood}
-{that the neighbourhood is contained in $D$ and $p\in D'$.}
-\argument{\cref{thm:sequence-algebra,thm:sequential-function-limit} on $D$}[plural]
-{that $f/g\to A/B$ at $p$ through $D$.}
+Let $x_n\in E\setminus\{p\}$ converge to $p$. Then $f(x_n)\to A$ and $g(x_n)\to B$.
+\argument{the sum and product rules for numerical sequences}{that $cf(x_n)+g(x_n)\to cA+B$ and $f(x_n)g(x_n)\to AB$. The sequential criterion gives both function limits.}
+
+Suppose $B\ne0$, and choose $r>0$ with $|g(x)-B|<|B|/2$ for $0<d_X(x,p)<r$, $x\in E$. Put $D=\{x\in E:g(x)\ne0\}$.
+\argument{the inequality $|g(x)|\geq |B|-|g(x)-B|>|B|/2$}{that every such $x$ belongs to $D$. Since $p$ is an accumulation point of $E$, every punctured ball about $p$ also meets $D$.}
+
+\argument{the quotient rule along every sequence $x_n\to p$ in $D\setminus\{p\}$}{that $f(x_n)/g(x_n)\to A/B$, so the function limit on $D$ equals $A/B$.}
 \end{aproof}
 \begin{athm}{cor}{cor:continuous-algebra}[Algebra of continuous functions]
 Let $(X,d_X)$ be a metric space, let $E\subseteq X$, let $p\in E$, let $f,g\colon E\to\R$ be continuous at $p$, and let $c\in\R$.
 Then $cf+g$ and $fg$ are continuous at $p$, and if $g(p)\neq0$, the domain of $f/g$ contains a relative neighbourhood of $p$ and $f/g$ is continuous at $p$ on that domain.
+\textnormal{(cf.~Def.~\ref{def:continuity})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:sequence-algebra,thm:sequential-continuity}}[plural]
 {that the linear combination and product are continuous at $p$.}
+
 \argument{the bound $|g(x)-g(p)|<|g(p)|/2$ near $p$ when $g(p)\neq0$}
 {that the quotient domain contains a relative neighbourhood of $p$.}
+
 \argument{the quotient rule in \cref{thm:sequence-algebra};\cref{thm:sequential-continuity}}
 {that the quotient is continuous there at $p$.}
 \end{aproof}
@@ -48,23 +53,30 @@ Then we denote the image of $A$ by $f(A)=\{f(x)\colon x\in A\}$ and the preimage
 \begin{athm}{theorem}{thm:open-preimages}[Open-set characterization of continuity]
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, and let $f\colon E\to Y$.
 Then $f$ is continuous on $E$ if and only if for every open $V\subseteq Y$ the set $f^{-1}(V)$ is open in $E$.
+\textnormal{(cf.~Defs.~\labelcref{def:continuity,def:preimage,def:open-closed})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Assume first that $f$ is continuous, let $V$ be open, and let $p\in f^{-1}(V)$.
-\argument{the inclusion of some $B_\varepsilon(f(p))$ in $V$;continuity at $p$}
-{that there exists $\delta>0$ such that $E\cap B_\delta(p)\subseteq f^{-1}(V)$.}
-Assume conversely that open preimages are open, let $p\in E$, and let $\varepsilon>0$.
-\argument{relative openness of $f^{-1}(B_\varepsilon(f(p)))$}
-{that it contains a relative ball centred at $p$, which gives the continuity estimate.}
+Write $B^E_r(p)=\{x\in E:d_X(x,p)<r\}$.
+
+\emph{Continuity implies open preimages.} Let $V$ be open in $Y$ and $p\in f^{-1}(V)$. Choose $\varepsilon\in(0,\infty)$ with $B_\varepsilon(f(p))\subseteq V$.
+\argument{continuity at $p$}{that some $\delta>0$ satisfies $B^E_\delta(p)\subseteq f^{-1}(B_\varepsilon(f(p)))\subseteq f^{-1}(V)$.}
+
+\emph{Open preimages imply continuity.} For $p\in E$ and $\varepsilon>0$ let $U=f^{-1}(B_\varepsilon(f(p)))$. Then $p\in U$ and $U$ is relatively open.
+\argument{the definition of relative openness}{that some $\delta>0$ satisfies $B^E_\delta(p)\subseteq U$, hence $d_X(x,p)<\delta$ implies $d_Y(f(x),f(p))<\varepsilon$ for $x\in E$.}
 \end{aproof}
 \begin{athm}{cor}{cor:closed-preimages}[Closed-set characterization]
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, and let $f\colon E\to Y$.
 Then $f$ is continuous on $E$ if and only if for every closed $F\subseteq Y$ the set $f^{-1}(F)$ is closed in $E$.
+\textnormal{(cf.~Defs.~\labelcref{def:continuity,def:preimage,def:open-closed})}
 \end{athm}
 \begin{aproof}
-\argument{the equality $f^{-1}(Y\setminus F)=E\setminus f^{-1}(F)$;\cref{thm:open-closed,thm:open-preimages}}
-{that the open-preimage and closed-preimage conditions are equivalent.}
+For any $F\subseteq Y$ and $x\in E$,
+
+\begin{equation}
+ x\in f^{-1}(Y\setminus F)\iff f(x)\notin F\iff x\in E\setminus f^{-1}(F).
+\end{equation}
+\argument{the open-preimage criterion and complementation in $E$ and $Y$}{that if $f$ is continuous and $F$ is closed, $E\setminus f^{-1}(F)$ is open. Conversely, if all closed preimages are closed, then for every open $V$ the set $f^{-1}(V)=E\setminus f^{-1}(Y\setminus V)$ is open, proving continuity.}
 \end{aproof}
 For the inclusion $f:[0,1]\to\R$, $f^{-1}((-1,1/2))=[0,1/2)$
 is open in the domain, not in $\R$.

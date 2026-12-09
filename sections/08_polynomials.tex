@@ -12,11 +12,13 @@ Then $Q_n\geq0$, $\int_{-1}^1 Q_n(t)\,dt=1$, and for all $\delta\in(0,1)$ and $n
 \begin{aproof}
 \argument{positivity of $(1-t^2)^n$ for $|t|<1$;the normalization}
 {that $c_n>0$, $Q_n\geq0$, and its integral is one.}
+
 \argument{Bernoulli's inequality on $[0,1/\sqrt n]$}
 {that
 \begin{equation}
  c_n^{-1}\geq2\int_0^{1/\sqrt n} (1-nt^2)\,dt=\frac{4}{3\sqrt n}.
 \end{equation}}
+
 \argument{the bound $Q_n(t)\leq c_n(1-\delta^2)^n$ for $\delta\leq |t|\leq1$}
 {that the two tail integrals are at most $2c_n(1-\delta^2)^n\leq(3\sqrt n/2)(1-\delta^2)^n$.}
 \end{aproof}
@@ -24,27 +26,33 @@ Then $Q_n\geq0$, $\int_{-1}^1 Q_n(t)\,dt=1$, and for all $\delta\in(0,1)$ and $n
 \subsection{The Weierstrass approximation theorem}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:weierstrass-approximation}[Weierstrass approximation theorem]\index{Weierstrass approximation theorem}
-Let $a,b\in\R$ with $a<b$ and let $f\colon[a,b]\to\R$ be continuous.
+Let $a,b\in\R$ with $a<b$, let $f\colon[a,b]\to\R$ be continuous, and let $\|h\|_{\infty,[a,b]}=\sup_{x\in [a,b]}|h(x)|$ for functions $h\colon [a,b]\to\R$.
 Then there exists a sequence $(P_n)_{n\in\N}$ of real polynomials such that $\|P_n-f\|_{\infty,[a,b]}\to0$.
+\textnormal{(cf.~Def.~\ref{def:sup-norm})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \argument{the affine map $u\mapsto a+(b-a)u$;preservation of polynomials under affine substitution}
 {that it suffices to prove the assertion for $[0,1]$.}
+
 Let $\ell(x)=(1-x)f(0)+xf(1)$ for all $x\in\R$ and let $g\colon\R\to\R$ equal $f-\ell$ on $[0,1]$ and zero elsewhere.
 \argument{$g(0)=g(1)=0$;\cref{thm:heine-cantor} for $g$ on $[-1,2]$}
 {that $g$ is continuous on $\R$ and uniformly continuous on $[-1,2]$.}
+
 For every $n\in\N$ let $c_n=(\int_{-1}^1(1-t^2)^n\,dt)^{-1}$, let $Q_n(t)=c_n(1-t^2)^n$ for all $t\in\R$, and let $P_n(x)=\ell(x)+\int_0^1 g(u)Q_n(u-x)\,du$ for all $x\in\R$.
 \argument{the polynomial expansion of $Q_n(u-x)$ in $x$;linearity of integration}
 {that $P_n$ is a polynomial of degree at most $2n$.}
+
 \argument{the substitution $u=x+t$;the support of $g$ in $[0,1]$;the unit integral of $Q_n$}
 {that for all $x\in[0,1]$ it holds that $P_n(x)-f(x)=\int_{-1}^1[g(x+t)-g(x)]Q_n(t)\,dt$.}
-Let $\varepsilon>0$, let $M=\sup_{\R}|g|$, and choose $\delta\in(0,1)$ so that $|g(x+t)-g(x)|<\varepsilon/2$ for all $x\in[0,1]$ and $|t|<\delta$.
+
+Let $\varepsilon\in(0,\infty)$, let $M=\sup_{\R}|g|$, and choose $\delta\in(0,1)$ so that $|g(x+t)-g(x)|<\varepsilon/2$ for all $x\in[0,1]$ and $|t|<\delta$.
 \argument{nonnegativity and unit integral of $Q_n$;\cref{lem:polynomial-kernel}}
 {that for all $x\in[0,1]$ it holds that
 \begin{equation}
  |P_n(x)-f(x)|\leq\varepsilon/2+3M\sqrt n(1-\delta^2)^n .
 \end{equation}}
+
 \argument{geometric decay of the last term}{that $\|P_n-f\|_{\infty,[0,1]}<\varepsilon$ for all sufficiently large $n$.}
 \end{aproof}
 
@@ -52,6 +60,7 @@ Let $\varepsilon>0$, let $M=\sup_{\R}|g|$, and choose $\delta\in(0,1)$ so that $
 \begin{athm}{example}{ex:polynomial-derivative-failure}[Polynomial approximations to the absolute value]
 Let $(P_n)_{n\in\N}$ be a sequence of polynomials converging uniformly to the absolute-value function on $[-1,1]$.
 Then $(P_n')_{n\in\N}$ has no uniformly convergent subsequence on $(-1,1)$.
+\textnormal{(cf.~Def.~\ref{def:function-convergence})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:uniform-derivatives} with the anchor $x_0=0$ along any subsequence;failure of differentiability of $|x|$ at zero}

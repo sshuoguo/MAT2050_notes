@@ -1,9 +1,24 @@
 \section{Metrics, neighbourhoods, and points of a set}\label{sec:metric-topology}
 \subsection{Metrics and open balls}
 \begin{tcolorbox}[resultbox]
-\begin{athm}{definition}{def:metric}[Metric space]\index{metric space}\index{open ball}
+\begin{athm}{definition}{def:metric}[Metric space]\index{metric space}
 Let $X$ be a set and let $d\colon X\times X\to[0,\infty)$.
-Then we call $d$ a metric and $(X,d)$ a metric space if for all $x,y,z\in X$ it holds that $d(x,y)=0$ if and only if $x=y$, $d(x,y)=d(y,x)$, and $d(x,z)\leq d(x,y)+d(y,z)$, and write $B_r(p)=\{x\in X\colon d(x,p)<r\}$ for all $p\in X$ and $r\in(0,\infty)$.
+Then we call $d$ a metric on $X$ and $(X,d)$ a metric space if for all $x,y,z\in X$ it holds that $d(x,y)=0\iff x=y$, $d(x,y)=d(y,x)$, and $d(x,z)\leq d(x,y)+d(y,z)$.
+\end{athm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:metric-ball}[Open and closed balls]\index{open ball}\index{closed ball}
+Let $(X,d)$ be a metric space, let $p\in X$, and let $r\in(0,\infty)$.
+Then we denote the open ball by $B_r(p)=\{x\in X\colon d(x,p)<r\}$ and the closed ball by $\overline B_r(p)=\{x\in X\colon d(x,p)\leq r\}$.
+\textnormal{(cf.~Def.~\ref{def:metric})}
+\end{athm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:euclidean-norm}[Euclidean inner product and norm]\index{Euclidean norm}\index{inner product}
+Let $m\in\N$ and let $u,v\in\R^m$.
+Then we denote the Euclidean inner product by $\langle u,v\rangle=\sum_{j=1}^m u_jv_j$ and the Euclidean norm by $\|u\|_2=(\sum_{j=1}^m u_j^2)^{1/2}$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
@@ -17,37 +32,129 @@ and
 \begin{equation}
  \|u+v\|_2\leq\|u\|_2+\|v\|_2.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:euclidean-norm})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 When $v\neq0$, let $t=\langle u,v\rangle/\|v\|_2^2$.
 \argument{the identity $\|u-tv\|_2^2=\|u\|_2^2-\langle u,v\rangle^2/\|v\|_2^2$}
 {that $|\langle u,v\rangle|\leq\|u\|_2\|v\|_2$ for $v\neq0$, and both sides equal zero for $v=0$.}
+
 \argument{expansion of $\|u+v\|_2^2$;the inner-product bound}
 {that $\|u+v\|_2^2\leq(\|u\|_2+\|v\|_2)^2$.}
+
 \argument{the norm inequality;symmetry and positive definiteness of the formula for distance}
 {that $(u,v)\mapsto\|u-v\|_2$ is a metric, with the usual real and complex distances in dimensions one and two.}
 \end{aproof}
-\subsection{Interior, closure, exterior, and boundary}
+\subsection{Interior, closure, and types of points}\label{sec:types-of-points}
+\subsubsection{Interior and exterior}
+
 \begin{tcolorbox}[resultbox]
-\begin{athm}{definition}{def:points}[Types of points]\index{interior}\index{closure}\index{boundary}\index{limit point}\index{isolated point}
+\begin{athm}{definition}{def:interior}[Interior and interior points]\index{interior}\index{interior point}
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_r(p)=\{x\in X\colon d(x,p)<r\}$ for all $p\in X$ and $r\in(0,\infty)$.
+Then we define the interior $\interior A$ of $A$ by
+\begin{equation}
+ \interior A=\{p\in X\colon \exists r\in(0,\infty)\; B_r(p)\subseteq A\},
+\end{equation}
+and call its elements interior points of $A$.
+\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+\end{athm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:exterior}[Exterior and exterior points]\index{exterior}\index{exterior point}
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_r(p)=\{x\in X\colon d(x,p)<r\}$ for all $p\in X$ and $r\in(0,\infty)$.
+Then we define the exterior $\exterior A$ of $A$ by
+\begin{equation}
+ \exterior A=\{p\in X\colon \exists r\in(0,\infty)\; B_r(p)\cap A=\varnothing\},
+\end{equation}
+and call its elements exterior points of $A$.
+\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+\end{athm}
+\end{tcolorbox}
+
+\subsubsection{Closure and accumulation points}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:closure}[Closure and adherent points]\index{closure}\index{adherent point}
 Let $(X,d)$ be a metric space and let $A\subseteq X$.
-Then we denote by $\interior A$ the set of points $p\in X$ for which there exists $r>0$ with $B_r(p)\subseteq A$, by $\overline A$ the set of points $p\in X$ for which every $r>0$ satisfies $B_r(p)\cap A\neq\varnothing$, by $\exterior A$ the set $\interior(X\setminus A)$, by $A'$ the set of points $p\in X$ for which every $r>0$ satisfies $B_r(p)\cap(A\setminus\{p\})\neq\varnothing$, and by $\partial A$ the set $\overline A\setminus\interior A$, and call $p\in A$ isolated in $A$ if there exists $r>0$ such that $B_r(p)\cap A=\{p\}$.
+Then we define the closure $\overline A$ of $A$ by
+\begin{equation}
+ \overline A=\{p\in X\colon \forall r\in(0,\infty)\;\exists a\in A\colon d(a,p)<r\},
+\end{equation}
+and call its elements adherent points of $A$.
+\textnormal{(cf.~Def.~\ref{def:metric})}
+\end{athm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:derived-set}[Accumulation points and the derived set]\index{accumulation point}\index{derived set}\index{limit point}
+Let $(X,d)$ be a metric space and let $A\subseteq X$.
+Then we define the derived set $A'$ of $A$ by
+\begin{equation}
+ A'=\{p\in X\colon \forall r\in(0,\infty)\;\exists a\in A\colon 0<d(a,p)<r\},
+\end{equation}
+and call its elements accumulation points (or limit points) of $A$.
+\textnormal{(cf.~Def.~\ref{def:metric})}
+\end{athm}
+\end{tcolorbox}
+
+\subsubsection{Boundary and isolated points}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:boundary}[Boundary and boundary points]\index{boundary}\index{boundary point}
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_r(p)=\{x\in X\colon d(x,p)<r\}$ for all $p\in X$ and $r\in(0,\infty)$.
+Then we define the boundary $\partial A$ of $A$ by
+\begin{equation}
+ \partial A=\{p\in X\colon \forall r\in(0,\infty)\;
+ B_r(p)\cap A\ne\varnothing\ \text{and}\ B_r(p)\cap(X\setminus A)\ne\varnothing\},
+\end{equation}
+and call its elements boundary points of $A$.
+\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+\end{athm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox]
+\begin{athm}{definition}{def:isolated-point}[Isolated point]\index{isolated point}
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $p\in A$.
+Then we call $p$ an isolated point of $A$ if there exists $r\in(0,\infty)$ such that $\{x\in A\colon d(x,p)<r\}=\{p\}$.
+\textnormal{(cf.~Def.~\ref{def:metric-ball})}
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:point-relations}[Relations between the point sets]
-Let $(X,d)$ be a metric space and let $A\subseteq X$.
-Then $\interior A\subseteq A\subseteq\overline A=A\cup A'$, $\exterior A=X\setminus\overline A$, and $\partial A=\partial(X\setminus A)$ is the set of all $p\in X$ such that for all $r>0$ both $A$ and $X\setminus A$ meet $B_r(p)$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $\interior A$, $\exterior A$, $\overline A$, $A'$, and $\partial A$ denote its interior, exterior, closure, derived set, and boundary in $X$, respectively.
+Then it holds that
+\begin{equation}
+ \interior A\subseteq A\subseteq\overline A=A\cup A',
+\end{equation}
+\begin{equation}
+ \exterior A=\interior(X\setminus A)=X\setminus\overline A,
+\end{equation}
+and
+\begin{equation}
+ \partial A=\overline A\setminus\interior A=\overline A\cap\overline{X\setminus A}=\partial(X\setminus A).
+\end{equation}
+\textnormal{(cf.~Defs.~\labelcref{def:interior,def:exterior,def:closure,def:derived-set,def:boundary})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{$p\in B_r(p)$ for all $p\in X$ and $r>0$}{that $\interior A\subseteq A\subseteq\overline A$.}
-\argument{the conditions for $A'$ and $\overline A$ in \cref{def:points}}[plural]
-{that $A'\subseteq\overline A$ and $\overline A\setminus A\subseteq A'$.}
-\argument{negation of the adherence condition}{that $p\notin\overline A$ exactly when some $B_r(p)$ is contained in $X\setminus A$.}
-\argument{adherence to $A$;failure of interiority in $A$}
-{that every ball about a boundary point meets both sets, a condition symmetric in $A$ and $X\setminus A$.}
+Let $p\in X$. Since $p\in B_r(p)$ for every $r>0$, one has $\interior A\subseteq A\subseteq\overline A$.
+\argument{the definitions of closure and accumulation point}[plural]{that $A'\subseteq\overline A$ and, for $p\notin A$,
+\begin{equation}
+ p\in\overline A\iff(\forall r>0)(\exists a\in A)\;0<d(a,p)<r\iff p\in A'.
+\end{equation}}
+Thus $\overline A=A\cup A'$.
+
+\argument{negation of the closure condition}{that
+\begin{equation}
+ p\notin\overline A\iff(\exists r>0)\ B_r(p)\cap A=\varnothing\iff p\in\interior(X\setminus A)=\exterior A.
+\end{equation}}
+
+\argument{the two ball conditions for the boundary}[plural]{that
+\begin{equation}
+ \partial A=\overline A\cap\overline{X\setminus A}=\overline A\setminus\interior A=\partial(X\setminus A).
+\end{equation}}
 \end{aproof}
 For $A=\{0\}\cup(1,2]\subseteq\R$:
 $\interior A=(1,2)$, $\overline A=\{0\}\cup[1,2]$,
@@ -57,26 +164,58 @@ limit point. Membership in $A$ and being a limit point are independent.
 \subsection{Open and closed sets}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:open-closed}[Open and closed sets]\index{open set}\index{closed set}
-Let $(X,d)$ be a metric space and let $A\subseteq X$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, let $\interior A$ be its interior, and let $\overline A$ be its closure in $X$.
 Then we call $A$ open if $\interior A=A$ and closed if $\overline A=A$.
+\textnormal{(cf.~Defs.~\labelcref{def:interior,def:closure})}
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:open-closed}[Complements and elementary operations]
-Let $(X,d)$ be a metric space.
-Then for all $A\subseteq X$ the conditions that $A$ is closed, $X\setminus A$ is open, and $A'\subseteq A$ are equivalent, every open ball is open, arbitrary unions and finite intersections of open sets are open, and arbitrary intersections and finite unions of closed sets are closed.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, let $A'$ be the set of accumulation points of $A$ in $X$, let $I$ be an index set, let $J\subseteq I$ be finite, let $(U_i)_{i\in I}$ be open subsets of $X$, and let $(F_i)_{i\in I}$ be closed subsets of $X$.
+Then it holds that
+\begin{equation}
+ A\text{ is closed}\iff X\setminus A\text{ is open}\iff A'\subseteq A,
+\end{equation}
+every ball $B_r(p)=\{x\in X:d(x,p)<r\}$ with $p\in X$ and $r>0$ is open, the sets $\bigcup_{i\in I}U_i$ and $\bigcap_{i\in J}U_i$ are open, and the sets $\bigcap_{i\in I}F_i$ and $\bigcup_{i\in J}F_i$ are closed.
+\textnormal{(cf.~Defs.~\labelcref{def:derived-set,def:open-closed})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{prop:point-relations}}{that $\overline A=A$ is equivalent both to $\interior(X\setminus A)=X\setminus A$ and to $A'\subseteq A$.}
-\argument{the triangle inequality}{that for every $x\in B_r(p)$ the ball of radius $(r-d(x,p))/2$ centred at $x$ is contained in $B_r(p)$.}
-\argument{a ball in any one member of a union;the minimum of finitely many positive radii for an intersection}
-{that unions and finite intersections of open sets are open, including the empty union and empty intersection.}
-\argument{De Morgan's laws;the equivalence for complements}
-{that arbitrary intersections and finite unions of closed sets are closed.}
+\emph{Complements.} Write $A^c=X\setminus A$.
+\argument{\cref{prop:point-relations}}{that $\overline A=A\cup A'$ and $\interior(A^c)=X\setminus\overline A$, so
+\begin{equation}
+ A'\subseteq A\iff \overline A=A\iff \interior(A^c)=A^c.
+\end{equation}}
+
+\emph{Open balls.} Let $p\in X$, let $r>0$, let $x\in B_r(p)$, and let $\rho=r-d(x,p)>0$.
+\argument{the triangle inequality}{that for every $y\in B_\rho(x)$,
+\begin{equation}
+ d(y,p)\leq d(y,x)+d(x,p)<\rho+d(x,p)=r.
+\end{equation}}
+Thus $B_\rho(x)\subseteq B_r(p)$.
+
+\emph{Unions.} Let $x\in\bigcup_{i\in I}U_i$. Choose $j\in I$ with $x\in U_j$.
+\argument{openness of $U_j$}{that for some $r>0$, $x\in B_r(x)\subseteq U_j\subseteq\bigcup_{i\in I}U_i$.}
+
+\emph{Finite intersections.} Suppose $J\ne\varnothing$ and $x\in\bigcap_{i\in J}U_i$. For every $i\in J$ choose $r_i>0$ with $B_{r_i}(x)\subseteq U_i$.
+\argument{the choice $r=\min_{i\in J}r_i>0$}{that
+\begin{equation}
+ x\in B_r(x)\subseteq\bigcap_{i\in J} B_{r_i}(x)\subseteq\bigcap_{i\in J} U_i.
+\end{equation}}
+For an empty family the union is $\varnothing$ and the intersection is $X$. Both are open.
+
+\emph{Closed sets.}
+\argument{De Morgan's laws}[plural]{that
+\begin{equation}
+ X\setminus\bigcap_{i\in I}F_i=\bigcup_{i\in I}(X\setminus F_i),
+\end{equation}
+and
+\begin{equation}
+ X\setminus\bigcup_{i\in J}F_i=\bigcap_{i\in J}(X\setminus F_i).
+\end{equation}}
+Both right-hand sides are open by the preceding steps, so $\bigcap_{i\in I}F_i$ and $\bigcup_{i\in J}F_i$ are closed.
 \end{aproof}
-The operations on families are recorded explicitly to support the later
-cover arguments. The empty set and $X$ are both open and closed.
+The empty set and $X$ are both open and closed.
 In $\R$, $(a,b)$ is open and $[a,b]$ is closed;
 $(0,1]$ is neither. Openness does not require one radius valid at every
 point: for any proposed $r>0$, the point $x=\min\{r/2,1/2\}$ lies in

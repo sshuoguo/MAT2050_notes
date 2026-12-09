@@ -4,36 +4,43 @@
 \begin{athm}{definition}{def:jump-integrator}[Unit jump]\index{jump integrator}
 Let $a,b\in\R$ with $a<b$ and let $s\in(a,b)$.
 Then we denote by $\alpha_s\colon[a,b]\to\R$ the function given by $\alpha_s(t)=\mathbf{1}_{[s,b]}(t)$ for all $t\in[a,b]$.
+\textnormal{(cf.~Def.~\ref{def:indicator})}
 \end{athm}
 
 \begin{athm}{lemma}{lem:jump-integral}[Integration against a unit jump]
 Let $a,b\in\R$ satisfy $a<b$, let $s\in(a,b)$, let $\alpha_s(t)=\mathbf{1}_{[s,b]}(t)$ for all $t\in[a,b]$, and let $f\colon[a,b]\to\R$ be bounded and continuous at $s$.
-Then $f\in\mathcal R_{\alpha_s}[a,b]$ and $\int_a^b f\,d\alpha_s=f(s)$.
+Then $f$ is Riemann--Stieltjes integrable with respect to $\alpha_s$, written $f\in\mathcal R_{\alpha_s}[a,b]$ and $\int_a^b f\,d\alpha_s=f(s)$.
+\textnormal{(cf.~Defs.~\labelcref{def:indicator,def:stieltjes-integrability})}
 \end{athm}
 \begin{aproof}
-Let $\varepsilon>0$ and choose $a<u<s<v<b$ such that $|f(t)-f(s)|<\varepsilon$ for all $t\in[u,v]$.
-\argument{the sole nonzero increment on $\{a,u,v,b\}$ being $\alpha_s(v)-\alpha_s(u)=1$}
-{that the lower and upper sums are $\inf_{t\in[u,v]}f(t)$ and $\sup_{t\in[u,v]}f(t)$, both within $\varepsilon$ of $f(s)$.}
-\argument{\cref{prop:darboux-bounds};arbitrariness of $\varepsilon$}
-{that both integrals equal $f(s)$.}
+Given $\varepsilon\in(0,\infty)$, choose $a<u<s<v<b$ such that $|f(t)-f(s)|<\varepsilon$ on $[u,v]$. Take $P=\{a,u,v,b\}$.
+\argument{the increments of $\alpha_s$ on $P$, which are $0,1,0$}[plural]{that $L(P,f,\alpha_s)=\inf_{[u,v]}f$ and $U(P,f,\alpha_s)=\sup_{[u,v]}f$.}
+
+\argument{the Darboux bounds}[plural]{that
+\begin{equation}
+ f(s)-\varepsilon\leq L(P,f,\alpha_s)\leq\underline I_{\alpha_s}(f)\leq\overline I_{\alpha_s}(f)\leq U(P,f,\alpha_s)\leq f(s)+\varepsilon.
+\end{equation}}
+Letting $\varepsilon\downarrow0$ gives both integrability and the value $f(s)$.
 \end{aproof}
 
 \begin{athm}{example}{ex:single-point-integrability}[Changing one value at a jump]
 Let $a,b\in\R$ satisfy $a<b$, let $s\in(a,b)$, let $\alpha_s(t)=\mathbf{1}_{[s,b]}(t)$ for all $t\in[a,b]$, and let $f(t)=\mathbf 1_{\{s\}}(t)$ for all $t\in[a,b]$.
 Then $f\in\mathcal R[a,b]$ with $\int_a^b f(t)\,dt=0$ and $f\notin\mathcal R_{\alpha_s}[a,b]$.
+\textnormal{(cf.~Defs.~\labelcref{def:indicator,def:stieltjes-integrability,def:riemann-integrability})}
 \end{athm}
 \begin{aproof}
-\argument{the partition $\{a,u,v,b\}$ for $u<s<v$ with $v-u$ arbitrarily small}
-{that the lower Riemann sum is zero and the upper Riemann sum is $v-u$.}
-\argument{the unique partition subinterval $[t_{i-1},t_i]$ with $t_{i-1}<s\leq t_i$}
-{that its $\alpha_s$-weight is one, its infimum of $f$ is zero, and its supremum of $f$ is one, giving different lower and upper Stieltjes integrals.}
+\emph{Identity integrator.} For $a<u<s<v<b$ let $P=\{a,u,v,b\}$. Every interval has infimum zero, and only $[u,v]$ meets $\{s\}$.
+\argument{the Darboux sums $L(P,f)=0$ and $U(P,f)=v-u$}[plural]{that choosing $v-u$ arbitrarily small gives $\int_a^b f(t)\,dt=0$.}
+
+\emph{Step integrator.} For any partition, there is exactly one $i$ with $t_{i-1}<s\leq t_i$. Its $\alpha_s$-increment is one and all other increments are zero.
+\argument{the infimum $0$ and supremum $1$ on $[t_{i-1},t_i]$}{that $L(P,f,\alpha_s)=0$ and $U(P,f,\alpha_s)=1$ for every $P$, so the two Darboux integrals differ.}
 \end{aproof}
 
 \subsection{Finite and countably many weighted jumps}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:countable-jumps}[Integrals against countably many jumps]\index{jump integrator!countably many jumps}
 Let $a,b\in\R$ satisfy $a<b$, let $(s_n)_{n\in\N}$ be a sequence of distinct points of $(a,b)$, let $(c_n)_{n\in\N}$ be a sequence in $[0,\infty)$ with $\sum_{n=1}^\infty c_n<\infty$, let $\alpha(t)=\sum_{n=1}^\infty c_n\mathbf{1}_{[s_n,b]}(t)$ for all $t\in[a,b]$, and let $f\colon[a,b]\to\R$ be continuous.
-Then $\alpha$ is a real-valued nondecreasing function, $f\in\mathcal R_\alpha[a,b]$, and it holds that
+Then $\alpha$ is a real-valued nondecreasing function, $f$ is Riemann--Stieltjes integrable with respect to $\alpha$ on $[a,b]$, and it holds that
 \begin{equation}
  \int_a^b f\,d\alpha=\sum_{n=1}^\infty c_n f(s_n),
 \end{equation}
@@ -41,20 +48,24 @@ and
 \begin{equation}
  \sum_{n=1}^\infty|c_n f(s_n)|<\infty.
 \end{equation}
+\textnormal{(cf.~Defs.~\labelcref{def:indicator,def:stieltjes-integrability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Let $\alpha_{s_n}(t)=\mathbf{1}_{[s_n,b]}(t)$ for all $n\in\N$ and $t\in[a,b]$.
 \argument{$0\leq c_n\alpha_{s_n}(t)\leq c_n$;monotonicity of each summand}
 {that $\alpha(t)$ is finite and nondecreasing in $t$.}
+
 Let $\beta_N=\sum_{n=1}^N c_n\alpha_{s_n}$, let $\gamma_N=\sum_{n>N}c_n\alpha_{s_n}$, and let $M=\sup_{t\in[a,b]}|f(t)|$.
 \argument{\cref{thm:continuous-integrable,lem:jump-integral,thm:stieltjes-integrator-linearity}}[plural]
 {that for every $N\in\N$ it holds that
 \begin{equation}\llabel{eq:finite-jump-split}
  \int_a^b f\,d\alpha=\sum_{n=1}^N c_n f(s_n)+\int_a^b f\,d\gamma_N.
 \end{equation}}
+
 \argument{\cref{prop:stieltjes-order};$\gamma_N(b)-\gamma_N(a)=\sum_{n>N}c_n$}
 {that the last integral in \lref{eq:finite-jump-split} has absolute value at most $M\sum_{n>N}c_n\to0$.}
+
 \argument{the bound $|c_n f(s_n)|\leq Mc_n$;\cref{prop:comparison}}
 {that the resulting series converges absolutely.}
 \end{aproof}
@@ -62,25 +73,29 @@ Let $\beta_N=\sum_{n=1}^N c_n\alpha_{s_n}$, let $\gamma_N=\sum_{n>N}c_n\alpha_{s
 \subsection{Reduction to a weighted Riemann integral}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:differentiable-integrator}[Integrators with an integrable derivative]\index{Riemann--Stieltjes integral!differentiable integrator}
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, assume that $\alpha$ is continuous on $[a,b]$ and differentiable on $(a,b)$, let $w\in\mathcal R[a,b]$ satisfy $w(t)=\alpha'(t)$ for all $t\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, assume that $\alpha$ is continuous on $[a,b]$ and differentiable on $(a,b)$, let the Riemann integrable function $w\in\mathcal R[a,b]$ satisfy $w(t)=\alpha'(t)$ for all $t\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
 Then $f\in\mathcal R_\alpha[a,b]$ if and only if $fw\in\mathcal R[a,b]$, and in that case it holds that
 \begin{equation}
  \int_a^b f\,d\alpha=\int_a^b f(t)w(t)\,dt.
 \end{equation}
+\textnormal{(cf.~Defs.~\labelcref{def:riemann-integrability,def:stieltjes-integrability})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Let $M=\sup_{t\in[a,b]}|f(t)|$, let $P=\{t_0,\ldots,t_n\}$ be a partition, and let $\eta$ be any choice of tags.
 \argument{\cref{cor:mvt} on each $[t_{i-1},t_i]$}
 {that there are $\xi_i\in(t_{i-1},t_i)$ such that $\Delta_i\alpha=w(\xi_i)(t_i-t_{i-1})$.}
+
 \argument{the oscillation bound for $w(\xi_i)-w(\eta_i)$ on each subinterval}
 {that
 \begin{equation}\llabel{eq:weighted-tag}
  \left|S(P,f,\alpha;\eta)-S(P,fw,\mathrm{id};\eta)\right|
  \leq M\, D(P,w,\mathrm{id}).
 \end{equation}}
+
 \argument{\cref{thm:darboux-criterion,prop:tagged-approximation};a common refinement for $w$ and whichever integral exists}
 {that there are partitions $P_n$ with $D(P_n,w,\mathrm{id})<1/n$ on which all tagged sums for the known integral are within $1/n$ of its value.}
+
 \argument{\lref{eq:weighted-tag};\cref{cor:tagged-criterion}}
 {that the other integral exists and has the same value.}
 \end{aproof}
@@ -88,11 +103,12 @@ Let $M=\sup_{t\in[a,b]}|f(t)|$, let $P=\{t_0,\ldots,t_n\}$ be a partition, and l
 \subsection{An integrator with a continuous part and jumps}
 \begin{athm}{example}{ex:continuous-and-atomic-integrator}[A differentiable weight and countably many jumps]
 Let $f\colon[0,1]\to\R$ be continuous and let $\alpha(t)=t^2+\sum_{n=1}^\infty 2^{-n}\mathbf{1}_{[1/(n+1),1]}(t)$ for all $t\in[0,1]$.
-Then $f\in\mathcal R_\alpha[0,1]$ and
+Then $f$ is Riemann--Stieltjes integrable with respect to $\alpha$ on $[0,1]$ and
 \begin{equation}
  \int_0^1 f\,d\alpha
  =\int_0^1 2t f(t)\,dt+\sum_{n=1}^\infty 2^{-n}f\left(\frac1{n+1}\right).
 \end{equation}
+\textnormal{(cf.~Defs.~\labelcref{def:indicator,def:stieltjes-integrability})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:differentiable-integrator,thm:countable-jumps,thm:stieltjes-integrator-linearity}}[plural]

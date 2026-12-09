@@ -1,47 +1,58 @@
 \section{Equicontinuity and the Arzelà--Ascoli theorem}\label{sec:arzela-ascoli}
 
 \subsection{Uniform boundedness, equicontinuity, and relative compactness}
-\begin{tcolorbox}[resultbox]
-\begin{athm}{definition}{def:equicontinuity}[Conditions on families of functions]\index{equicontinuity}\index{compactness!relative}
-Let $(K,d)$ be a nonempty compact metric space and let $\mathcal F\subseteq C(K)$.
-Then we call $\mathcal F$ uniformly bounded if there exists $M\in[0,\infty)$ such that $|f(x)|\leq M$ for all $f\in\mathcal F$ and $x\in K$, equicontinuous if for all $\varepsilon>0$ there exists $\delta>0$ such that $|f(x)-f(y)|<\varepsilon$ for all $f\in\mathcal F$ and $x,y\in K$ with $d(x,y)<\delta$, and relatively compact if every sequence in $\mathcal F$ has a subsequence converging uniformly to a member of $C(K)$.
+\begin{athm}{definition}{def:uniformly-bounded}[Uniformly bounded family]\index{uniform boundedness}
+Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and let $\mathcal F\subseteq C(K)$.
+Then we call $\mathcal F$ uniformly bounded if there exists $M\in[0,\infty)$ such that $|f(x)|\leq M$ for all $f\in\mathcal F$ and $x\in K$.
+\textnormal{(cf.~Def.~\ref{def:continuous-functions})}
 \end{athm}
-\end{tcolorbox}
+
+\begin{athm}{definition}{def:equicontinuity}[Equicontinuous family on a compact metric space]\index{equicontinuity}
+Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and let $\mathcal F\subseteq C(K)$.
+Then we call $\mathcal F$ equicontinuous on $K$ if for all $\varepsilon\in(0,\infty)$ there exists $\delta\in(0,\infty)$ such that for all $f\in\mathcal F$ and $x,y\in K$ with $d(x,y)<\delta$ it holds that $|f(x)-f(y)|<\varepsilon$.
+\textnormal{(cf.~Def.~\ref{def:continuous-functions})}
+\end{athm}
+
+\begin{athm}{definition}{def:relative-compactness}[Relative compactness in the uniform metric]\index{compactness!relative}
+Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and let $\mathcal F\subseteq C(K)$.
+Then we call $\mathcal F$ relatively compact in the uniform metric if every sequence $(f_n)_{n\in\N}$ in $\mathcal F$ admits a subsequence $(f_{n_j})_{j\in\N}$ that converges uniformly on $K$ to some $f\in C(K)$.
+\textnormal{(cf.~Def.~\ref{def:continuous-functions})}
+\end{athm}
 
 \subsection{Bounded sequences without uniformly convergent subsequences}
 \begin{athm}{example}{ex:nonprecompact-powers}[Powers on the unit interval]
-Let $f_n(x)=x^n$ for all $n\in\N$ and $x\in[0,1]$.
+Let $f_n(x)=x^n$ for all $n\in\N$ and $x\in[0,1]$ and let $\|h\|_{\infty,[0,1]}=\sup_{x\in[0,1]}|h(x)|$ for functions $h\colon[0,1]\to\R$.
 Then $\|f_n\|_{\infty,[0,1]}=1$ for every $n\in\N$ and $(f_n)_{n\in\N}$ has no uniformly convergent subsequence on $[0,1]$.
+\textnormal{(cf.~Defs.~\labelcref{def:sup-norm,def:function-convergence})}
 \end{athm}
 \begin{aproof}
-\argument{the bounds $0\leq x^n\leq1$ and the equality at $x=1$}[plural]
-{that the supremum is one for each $n$.}
-\argument{the pointwise limit $\mathbf 1_{\{1\}}$ of every subsequence;\cref{cor:uniform-continuity-limit}}
-{that no subsequence of the continuous functions converges uniformly.}
+For every $x\in[0,1)$, $x^n\to0$, whereas $1^n=1$. Thus every subsequence has the same pointwise limit $g=\mathbf{1}_{\{1\}}$ and $\|f_n\|_{\infty,[0,1]}=f_n(1)=1$.
+\argument{the choice $x_n=2^{-1/n}<1$}{that $g(x_n)=0$ and $f_n(x_n)=1/2$. Consequently $\|f_n-g\|_{\infty,[0,1]}\geq1/2$ for every $n$, ruling out uniform convergence of any subsequence.}
 \end{aproof}
 
 \begin{athm}{example}{ex:nonprecompact-peaks}[A continuous pointwise limit and persistent peaks]
-Let $g_n(x)=x^2/[x^2+(1-nx)^2]$ for all $n\in\N$ and $x\in[0,1]$.
+Let $g_n(x)=x^2/[x^2+(1-nx)^2]$ for all $n\in\N$ and $x\in[0,1]$ and let $\|h\|_{\infty,[0,1]}=\sup_{x\in[0,1]}|h(x)|$ for functions $h\colon[0,1]\to\R$.
 Then $g_n\to0$ pointwise, $\|g_n\|_{\infty,[0,1]}=1$ for all $n\in\N$, the family $\{g_n\colon n\in\N\}$ is not equicontinuous, and it has no uniformly convergent subsequence.
+\textnormal{(cf.~Defs.~\labelcref{def:sup-norm,def:pointwise-convergence,def:equicontinuity})}
 \end{athm}
 \begin{aproof}
-\argument{the growth of the denominator for every fixed $x>0$;the equality $g_n(0)=0$}
-{that $g_n$ tends pointwise to zero.}
-\argument{the identities $g_n(1/n)=1$ and $g_n(0)=0$;the inequality $0\leq g_n\leq1$}
-{that the supremum is one and no common radius works at accuracy $1/2$.}
-\argument{pointwise convergence to zero;\cref{prop:sup-error}}
-{that every subsequence fails to converge uniformly.}
+At $x=0$ we have $g_n(0)=0$. For fixed $x>0$, division by $x^2$ gives $g_n(x)=1/(1+(1/x-n)^2)\to0$.
+\argument{the bounds $0\leq g_n\leq1$ and $g_n(1/n)=1$}[plural]{that $\|g_n\|_{\infty,[0,1]}=1$. Every subsequence has pointwise limit zero and supremum error one, so none converges uniformly.}
+
+\argument{the points $0$ and $1/n$}[plural]{that $|1/n-0|\to0$ while $|g_n(1/n)-g_n(0)|=1$. Thus no common equicontinuity radius works for $\varepsilon=1/2$.}
 \end{aproof}
 
 \subsection{Uniform convergence implies equicontinuity}
 \begin{athm}{prop}{prop:uniform-limit-equicontinuity}[Equicontinuity of a uniformly convergent sequence]
-Let $(K,d)$ be a nonempty compact metric space, let $(f_n)_{n\in\N}$ be a sequence in $C(K)$, and assume that $(f_n)_{n\in\N}$ converges uniformly on $K$.
+Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the space of continuous functions $K\to\R$, let $(f_n)_{n\in\N}$ be a sequence in $C(K)$, and assume that $(f_n)_{n\in\N}$ converges uniformly on $K$.
 Then $\{f_n\colon n\in\N\}$ is equicontinuous.
+\textnormal{(cf.~Defs.~\labelcref{def:continuous-functions,def:equicontinuity})}
 \end{athm}
 \begin{aproof}
-Let $f$ be the uniform limit, let $\varepsilon>0$, and choose $N$ with $\|f_n-f\|_{\infty,K}<\varepsilon/3$ for all $n\geq N$.
+Let $f$ be the uniform limit, let $\varepsilon\in(0,\infty)$, and choose $N$ with $\|f_n-f\|_{\infty,K}<\varepsilon/3$ for all $n\geq N$.
 \argument{\cref{cor:uniform-continuity-limit,thm:heine-cantor}}[plural]
 {that the finite family $f,f_1,\ldots,f_{N-1}$ has a common uniform radius $\delta$ at accuracy $\varepsilon/3$.}
+
 \argument{the triangle inequality through $f$ for all $n\geq N$}
 {that $|f_n(x)-f_n(y)|\leq2\|f_n-f\|_{\infty,K}+|f(x)-f(y)|<\varepsilon$ when $d(x,y)<\delta$.}
 \end{aproof}
@@ -52,21 +63,25 @@ A common Lipschitz constant $L$ yields the uniform radius $\varepsilon/(1+L)$. I
 \begin{athm}{lemma}{lem:compact-separable}[Finite nets and a countable dense subset]
 Let $(K,d)$ be a nonempty compact metric space.
 Then there exists a countable $D\subseteq K$ such that for every $x\in K$ and $r>0$ there exists $y\in D$ with $d(x,y)<r$.
+\textnormal{(cf.~Defs.~\labelcref{def:countability,def:dense})}
 \end{athm}
 \begin{aproof}
-For each $j\in\N$ let $E_j\subseteq K$ be the finite set of centres in a finite subcover by balls of radius $1/j$.
-\argument{\cref{thm:countable-union};the covering property of $E_j$ for every $j$}
-{that $D=\bigcup_{j\in\N}E_j$ is countable and meets every ball of positive radius in $K$.}
+For $n\in\N$, take a finite set $F_n\subseteq K$ with $K\subseteq\bigcup_{z\in F_n}B_{1/n}(z)$. Let $D=\bigcup_{n=1}^{\infty}F_n$.
+\argument{the countable-union theorem}{that $D$ is countable.}
+
+\argument{the choice $1/n<r$ for $x\in K$, $r>0$}{that some $z\in F_n$ satisfies $d(x,z)<1/n<r$, so $B_r(x)\cap D\ne\varnothing$. Hence $D$ is dense.}
 \end{aproof}
 
 \begin{athm}{lemma}{lem:dense-diagonal}[Diagonal extraction on a countable set]
 Let $D$ be a nonempty countable set, let $(f_n)_{n\in\N}$ be a sequence of functions $D\to\R$, and assume that for all $x\in D$ the sequence $(f_n(x))_{n\in\N}$ is bounded.
 Then there exists a strictly increasing sequence $(n_j)_{j\in\N}$ in $\N$ such that for all $x\in D$ the sequence $(f_{n_j}(x))_{j\in\N}$ converges.
+\textnormal{(cf.~Defs.~\labelcref{def:countability,def:subsequence})}
 \end{athm}
 \begin{aproof}
 Let $D=\{x_1,x_2,\ldots\}$, with repetitions if $D$ is finite.
 \argument{\cref{thm:bw} successively at $x_1,x_2,\ldots$}
-{that there are nested infinite sets of indices $I_1\supseteq I_2\supseteq\cdots$ such that $(f_n(x_i))_{n\in I_i}$ converges for each $i\in\N$.}
+{that there are nested infinite sets of indices $I_1\supseteq I_2\supseteq\cdots$ such that $(f_n(x_i))_{n\in I_i}$ converges for every $i\in\N$.}
+
 Choose $n_j\in I_j$ with $n_j>n_{j-1}$, starting with $n_0=0$.
 \argument{$n_j\in I_i$ whenever $j\geq i$;\cref{prop:subsequence-limit}}
 {that $(f_{n_j}(x_i))_{j\in\N}$ converges for every $i\in\N$.}
@@ -75,25 +90,22 @@ Choose $n_j\in I_j$ with $n_j>n_{j-1}$, starting with $n_0=0$.
 \subsection{Uniform Cauchy estimates on a finite net}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:arzela-ascoli}[Arzelà--Ascoli theorem]\index{Arzelà--Ascoli theorem}
-Let $(K,d)$ be a nonempty compact metric space, and let $\mathcal F\subseteq C(K)$ be uniformly bounded and equicontinuous.
-Then $\mathcal F$ is relatively compact.
+Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the space of continuous functions $K\to\R$, let $\mathcal F\subseteq C(K)$ be uniformly bounded and equicontinuous, and let $d_\infty(f,g)=\sup_{x\in K}|f(x)-g(x)|$ for $f,g\in C(K)$.
+Then $\mathcal F$ is relatively compact in $d_\infty$, meaning that every sequence in $\mathcal F$ admits a subsequence converging uniformly on $K$ to a member of $C(K)$.
+\textnormal{(cf.~Defs.~\labelcref{def:continuous-functions,def:uniformly-bounded,def:equicontinuity,def:relative-compactness})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $(f_n)$ be a sequence in $\mathcal F$.
-\argument{\cref{lem:compact-separable,lem:dense-diagonal};uniform boundedness}
-{that there is a subsequence $(g_j)$ converging pointwise on a countable dense $D\subseteq K$.}
-Let $\varepsilon>0$ and choose a common equicontinuity radius $\delta>0$ at accuracy $\varepsilon/3$.
-\argument{density of $D$;compactness}
-{that a finite set $F\subseteq D$ of centres covers $K$ with balls of radius $\delta$.}
-\argument{convergence at all the finitely many $z\in F$}
-{that there is $N$ such that $|g_j(z)-g_k(z)|<\varepsilon/3$ for every $z\in F$ and $j,k\geq N$.}
-\argument{a centre $z\in F$ with $d(x,z)<\delta$ for any $x\in K$;the two equicontinuity bounds}
-{that for all $j,k\geq N$ and $x\in K$ it holds that
+\emph{Choose a subsequence.} Take any sequence $(f_n)$ in $\mathcal F$. Let $D\subseteq K$ be countable and dense. At every $z\in D$, uniform boundedness bounds the real sequence $(f_n(z))$.
+\argument{the diagonal lemma \cref{lem:dense-diagonal}}{that a single subsequence $(g_j)$ converges at every $z\in D$.}
+
+\emph{Pass from finitely many points to all of $K$.} Given $\varepsilon\in(0,\infty)$, let $\delta$ be a common radius for all functions at accuracy $\varepsilon/3$. By density and compactness there are $z_1,\ldots,z_m\in D$ with $K\subseteq\bigcup_i B_\delta(z_i)$.
+\argument{convergence on this finite set}{that some $N$ satisfies $\max_{1\leq i\leq m}|g_j(z_i)-g_k(z_i)|<\varepsilon/3$ for all $j,k\geq N$.}
+
+For any $x\in K$, choose $z_i$ with $d(x,z_i)<\delta$.
+\argument{the two equicontinuity estimates at $z_i$}[plural]{that
 \begin{equation}
- |g_j(x)-g_k(x)|
- \leq |g_j(x)-g_j(z)|+|g_j(z)-g_k(z)|+|g_k(z)-g_k(x)|
- <\varepsilon .
+ |g_j(x)-g_k(x)|\leq |g_j(x)-g_j(z_i)|+|g_j(z_i)-g_k(z_i)|+|g_k(z_i)-g_k(x)|<\varepsilon.
 \end{equation}}
-\argument{\cref{cor:complete-continuous}}{that $(g_j)$ has a uniform limit in $C(K)$.}
+Thus $(g_j)$ is uniformly Cauchy and converges in $C(K)$ by \cref{cor:complete-continuous}.
 \end{aproof}

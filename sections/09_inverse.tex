@@ -4,13 +4,13 @@
 \begin{athm}{prop}{prop:euclidean-completeness}[Completeness of closed Euclidean subsets]\index{completeness!Euclidean space}
 Let $n\in\N$ and let $K\subseteq\R^n$ be closed in the Euclidean metric.
 Then $K$ with its restricted metric is complete.
+\textnormal{(cf.~Defs.~\labelcref{def:metric-cauchy,def:subspace-metric})}
 \end{athm}
 \begin{aproof}
-Let $(x_j)$ be a Cauchy sequence in $K$.
-\argument{the bound $|x_{j,i}-x_{k,i}|\leq\|x_j-x_k\|_2$ for every coordinate $i$;\cref{thm:cauchy}}
-{that each coordinate is Cauchy and converges in $\R$.}
-\argument{\cref{prop:coordinate-convergence,cor:sequential-closed}}[plural]
-{that $x_j$ converges in $\R^n$ and its limit belongs to $K$.}
+Let $(x_k)$ be a Cauchy sequence in $K$, and write $x_{k,j}$ for coordinate $j$.
+\argument{the inequality $|x_{k,j}-x_{\ell,j}|\leq\|x_k-x_\ell\|_2$}{that every coordinate sequence is Cauchy in $\R$. Write $a_j=\lim_k x_{k,j}$ and $a=(a_1,\ldots,a_n)$.}
+
+\argument{the bound $\|x_k-a\|_2\leq\sqrt n\max_j |x_{k,j}-a_j|$}{that $x_k\to a$ in $\R^n$. Since $K$ is closed, $a\in K$.}
 \end{aproof}
 
 \begin{tcolorbox}[resultbox]
@@ -23,24 +23,23 @@ Then we call $T$ a contraction if there exists $q\in[0,1)$ such that $d(Tx,Tz)\l
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:contraction}[Contraction mapping theorem]\index{Banach fixed-point theorem}
 Let $(X,d)$ be a nonempty complete metric space, let $T\colon X\to X$, let $q\in[0,1)$, and assume that $d(Tx,Tz)\leq qd(x,z)$ for all $x,z\in X$.
-Then $T$ has a unique fixed point $p\in X$ and for every $x_0\in X$ the sequence satisfying $x_{k+1}=Tx_k$ for all integers $k\geq0$ converges to $p$, with $d(x_k,p)\leq q^k d(x_1,x_0)/(1-q)$ for all integers $k\geq1$.
+Then $T$ has a unique fixed point $p\in X$, meaning $Tp=p$, and for every $x_0\in X$ the sequence satisfying $x_{k+1}=Tx_k$ for all integers $k\geq0$ converges to $p$, with $d(x_k,p)\leq q^k d(x_1,x_0)/(1-q)$ for all integers $k\geq1$.
+\textnormal{(cf.~Defs.~\labelcref{def:metric-cauchy,def:contraction})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $x_0\in X$ and let $x_{k+1}=Tx_k$ for all integers $k\geq0$.
-\argument{iteration of the contraction inequality}{that $d(x_{j+1},x_j)\leq q^j d(x_1,x_0)$ for all integers $j\geq1$.}
-\argument{the triangle inequality and the geometric sum}[plural]
-{that for all integers $m>k\geq1$ it holds that
-\begin{equation}\llabel{eq:fixed-point-tail}
- d(x_m,x_k)\leq \sum_{j=k}^{m-1}d(x_{j+1},x_j)
- \leq\frac{q^k}{1-q}d(x_1,x_0).
+\emph{Convergence and error.} Fix $x_0\in X$ and let $x_{k+1}=Tx_k$. Iterating the contraction estimate gives $d(x_{j+1},x_j)\leq q^j d(x_1,x_0)$ for $j\geq1$.
+\argument{the triangle inequality and the geometric sum}{that for $m>k\geq1$,
+\begin{equation}
+ \llabel{eq:fixed-point-tail} d(x_m,x_k)\leq\sum_{j=k}^{m-1}d(x_{j+1},x_j)\leq\frac{q^k(1-q^{m-k})}{1-q}\,d(x_1,x_0).
 \end{equation}}
-\argument{completeness;\lref{eq:fixed-point-tail}}
-{that $x_k\to p$ for some $p\in X$, and passage to the limit in $m$ gives the asserted error bound.}
-\argument{the inequality $d(Tp,p)\leq qd(p,x_k)+d(x_{k+1},p)$ for all $k$}
-{that $Tp=p$.}
-\argument{the inequality $d(p,p')=d(Tp,Tp')\leq qd(p,p')$ for any two fixed points}
-{that the fixed point is unique.}
+This tends to zero uniformly in $m>k$ as $k\to\infty$. Completeness gives $x_k\to p\in X$. Sending $m\to\infty$ gives $d(p,x_k)\leq q^k d(x_1,x_0)/(1-q)$.
+
+\emph{Fixed point.}
+\argument{the contraction estimate}{that $d(Tp,p)\leq d(Tp,Tx_k)+d(x_{k+1},p)\leq qd(p,x_k)+d(x_{k+1},p)\to0$. Thus $Tp=p$.}
+
+\emph{Uniqueness.} If $Tz=z$, then $d(p,z)=d(Tp,Tz)\leq qd(p,z)$.
+\argument{$1-q>0$}{that $d(p,z)=0$, so $p=z$. Hence every starting point gives the same limit.}
 \end{aproof}
 
 For $T(x)=x/2$ on the incomplete metric space $(0,1)$, all iterates tend to $0$ and $T$ has no fixed point in its domain.
@@ -48,50 +47,35 @@ For $T(x)=x/2$ on the incomplete metric space $(0,1)$, all iterates tend to $0$ 
 \subsection{The inverse function theorem}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:inverse-function}[Inverse function theorem]\index{inverse function theorem}
-Let $n\in\N$, let $\Omega\subseteq\R^n$ be open, let $F\in C^1(\Omega,\R^n)$, let $a\in\Omega$, and assume that $DF(a)$ is invertible.
-Then there exist open sets $U\subseteq\Omega$ and $V\subseteq\R^n$ with $a\in U$ and $F(a)\in V$ such that $F|_U\colon U\to V$ is bijective, its inverse $G\colon V\to U$ belongs to $C^1(V,\R^n)$, and for all $y\in V$ it holds that $DG(y)=[DF(G(y))]^{-1}$.
+Let $n\in\N$, let $\Omega\subseteq\R^n$ be open, let $F\colon\Omega\to\R^n$ be continuously differentiable, let $a\in\Omega$, and assume that the derivative $DF(a)$ is invertible.
+Then there exist open sets $U\subseteq\Omega$ and $V\subseteq\R^n$ with $a\in U$ and $F(a)\in V$ such that $F|_U\colon U\to V$ is bijective, its inverse $G\colon V\to U$ is continuously differentiable, and for all $y\in V$ it holds that $DG(y)=[DF(G(y))]^{-1}$.
+\textnormal{(cf.~Defs.~\labelcref{def:frechet-derivative,def:c-one})}
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\noindent\emph{The local inverse and its Lipschitz bound.}
-Let $b=F(a)$ and let $A=DF(a)$.
-For $y\in\R^n$ let $T_y(x)=x+A^{-1}(y-F(x))$ for $x\in\Omega$.
-\argument{\cref{cor:c-one-operator};continuity of the determinant}
-{that there is $r>0$ with $\overline B_r(a)\subseteq\Omega$ such that for every $x\in\overline B_r(a)$ the matrix $DF(x)$ is invertible and $\|I-A^{-1}DF(x)\|_{\mathrm{op}}\leq1/2$.}
-\argument{$DT_y(x)=I-A^{-1}DF(x)$;\cref{cor:multivariable-lipschitz}}
-{that $T_y$ is $1/2$-Lipschitz on the closed ball for every $y$.}
-Let $\rho=r/(2\|A^{-1}\|_{\mathrm{op}})$ and let $V=B_\rho(b)$.
-\argument{the bound $\|T_y(a)-a\|_2=\|A^{-1}(y-b)\|_2<r/2$ for $y\in V$}
-{that for all $x\in\overline B_r(a)$ it holds that
+\emph{A contraction on a closed ball.} Let $b=F(a)$, $A=DF(a)$, and $I_n$ be the identity on $\R^n$. Put $T_y(x)=x+A^{-1}(y-F(x))$, so $T_y(x)=x$ exactly when $F(x)=y$. Since $\det DF(a)\ne0$ and $I_n-A^{-1}DF(a)=0$, continuity gives $r>0$ such that on $K=\{x:\|x-a\|_2\leq r\}\subseteq\Omega$, $DF(x)$ is invertible and $\|I_n-A^{-1}DF(x)\|_{\mathrm{op}}\leq1/2$.
+\argument{the mean value inequality on the convex set $K$ applied to $DT_y=I_n-A^{-1}DF$}{that $\|T_y(x)-T_y(z)\|_2\leq\tfrac12\|x-z\|_2$ for $x,z\in K$.}
+
+Let $\rho=r/(2\|A^{-1}\|_{\mathrm{op}})$ and $V=B_\rho(b)$. For $y\in V$ one has $\|T_y(a)-a\|_2<r/2$.
+\argument{the contraction estimate}{that $\|T_y(x)-a\|_2\leq\tfrac12\|x-a\|_2+\|T_y(a)-a\|_2<r$ for $x\in K$. Thus $T_y(K)\subset B_r(a)\subseteq K$.}
+
+\emph{The local inverse.} The closed ball $K$ is complete. By the contraction theorem each $y\in V$ has a unique $G(y)\in K$ with $T_y(G(y))=G(y)$, and this point belongs to $B_r(a)$. Let $U=B_r(a)\cap F^{-1}(V)$, an open set containing $a$.
+\argument{the fixed-point equivalence and uniqueness}{that $F(G(y))=y$ for $y\in V$ and $G(F(x))=x$ for $x\in U$. Thus $F|_U$ is bijective.}
+
+\emph{Lipschitz estimate.} For $y,z\in V$, insert $T_z(G(y))$ between $T_z(G(z))$ and $T_y(G(y))$. At a fixed $x$, $T_z(x)-T_y(x)=A^{-1}(z-y)$.
+\argument{the contraction estimate}{that $\|G(z)-G(y)\|_2\leq\tfrac12\|G(z)-G(y)\|_2+\|A^{-1}(z-y)\|_2$, hence
 \begin{equation}
- \|T_y(x)-a\|_2\leq\tfrac12\|x-a\|_2+\|T_y(a)-a\|_2<r.
-\end{equation}}
-\argument{\cref{prop:euclidean-completeness,thm:contraction}}[plural]
-{that each $y\in V$ has a unique fixed point $G(y)$ in $\overline B_r(a)$, lying in $B_r(a)$ and satisfying $F(G(y))=y$.}
-Let $U=B_r(a)\cap F^{-1}(V)$.
-\argument{continuity of $F$;uniqueness of the fixed points}
-{that $U$ is open, contains $a$, and $F|_U$ is a bijection onto $V$ with inverse $G$.}
-\argument{the fixed-point identities for $G(y)$ and $G(y')$;the $1/2$-Lipschitz bound for $T_{y'}$}
-{that for all $y,y'\in V$ it holds that
-\begin{equation}
- \|G(y')-G(y)\|_2
- \leq \tfrac12\|G(y')-G(y)\|_2+\|A^{-1}(y'-y)\|_2,
-\end{equation}
-and
-\begin{equation}\llabel{eq:inverse-lipschitz}
- \|G(y')-G(y)\|_2
- \leq 2\|A^{-1}\|_{\mathrm{op}}\|y'-y\|_2.
+ \llabel{eq:inverse-lipschitz} \|G(z)-G(y)\|_2\leq2\|A^{-1}\|_{\mathrm{op}}\|z-y\|_2.
 \end{equation}}
 
-\medskip
-\noindent\emph{Differentiating the inverse.}
-Fix $y\in V$, let $x=G(y)$, and for $y+k\in V$ let $h=G(y+k)-G(y)$.
-\argument{differentiability of $F$;\lref{eq:inverse-lipschitz}}
-{that $k=DF(x)h+R(h)$ with $R(h)=o(\|h\|_2)$, $h\to0$ as $k\to0$, and $\|h\|_2\leq2\|A^{-1}\|_{\mathrm{op}}\|k\|_2$.}
-\argument{invertibility of $DF(x)$;the bound on $\|h\|_2$;the implication $k\neq0\Rightarrow h\neq0$}
-{that $G(y+k)-G(y)-[DF(x)]^{-1}k=-[DF(x)]^{-1}R(h)=o(\|k\|_2)$.}
-\argument{\cref{def:frechet-derivative};continuity of $G$ and $DF$;the cofactor formula for matrix inversion}
-{that $DG(y)=[DF(G(y))]^{-1}$ for every $y\in V$ and $DG$ is continuous.}
+\emph{Derivative of the inverse.} Fix $y\in V$ and put $x=G(y)$. For $y+k\in V$ put $h=G(y+k)-G(y)$. Then $k=F(x+h)-F(x)=DF(x)h+R(h)$, with $\|R(h)\|_2/\|h\|_2\to0$ for $h\to0$, $h\ne0$.
+\argument{\lref{eq:inverse-lipschitz}}{that $h\to0$ as $k\to0$, and for $k\ne0$ one has $h\ne0$ and $\|h\|_2/\|k\|_2\leq2\|A^{-1}\|_{\mathrm{op}}$.}
+
+\argument{multiplication by $[DF(x)]^{-1}$}{that
+\begin{equation}
+ G(y+k)-G(y)-[DF(x)]^{-1}k=-[DF(x)]^{-1}R(h)=o(\|k\|_2).
+\end{equation}}
+Thus $DG(y)=[DF(G(y))]^{-1}$. Continuity of $G$, $DF$, and matrix inversion on invertible matrices gives $G\in C^1(V,\R^n)$.
 \end{aproof}
 
 \subsection{Recovering polar coordinates locally}
@@ -101,10 +85,12 @@ Then $F$ has a continuously differentiable local inverse $G$ near $F(a)=(0,2)$ w
 \begin{equation}
  DG(0,2)=\begin{pmatrix}0&1\\-1/2&0\end{pmatrix}.
 \end{equation}
+\textnormal{(cf.~Def.~\ref{def:frechet-derivative})}
 \end{athm}
 \begin{aproof}
 \argument{\cref{ex:polar-chain} evaluated at $a$}
 {that $DF(a)=\begin{pmatrix}0&-2\\1&0\end{pmatrix}$ is invertible.}
+
 \argument{\cref{thm:inverse-function};inversion of this matrix}
 {that the local inverse has the asserted derivative.}
 \end{aproof}

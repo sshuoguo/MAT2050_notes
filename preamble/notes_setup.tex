@@ -31,16 +31,20 @@
 % The argument package leaves the following word flush against its punctuation.
 \NewCommandCopy{\notesargument}{\argument}
 \RenewDocumentCommand{\argument}{m o m}{%
-  \IfNoValueTF{#2}{\notesargument{#1}{#3}}{\notesargument{#1}[#2]{#3}}%
+  \IfNoValueTF{#2}{\notesargument{#1}[verbs=si]{#3}}{\notesargument{#1}[verbs=si,#2]{#3}}%
   \relax\space\ignorespaces
 }
 \ExplSyntaxOn
 \RenewDocumentEnvironment{aproof}{}{
   \par\nopagebreak[3]
+  % Select the shorter native Benno transitions for subsequent proof steps.
+  \seq_gset_from_clist:Nn \g_arg_mru_nothis {N,Mo}
   \bool_gset_true:N \g_arg_start_bool
   \tl_gclear:N \g_label_tl
   \cfclear
   \begin{proof}[Proof~of~\cref{\loc}]
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{.26\baselineskip plus 1pt minus .5pt}
   \bool_gset_false:N \g_finishproof_bool
 }{
   \bool_if:NF \g_finishproof_bool {\finishproofthus}
