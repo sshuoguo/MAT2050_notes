@@ -56,12 +56,12 @@ Then we write $f\in\mathcal R[a,b]$ if $f$ is Riemann--Stieltjes integrable with
 (cf. \cref{def:stieltjes-integrability})
 \end{athm}
 \end{tcolorbox}
-
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:indicator}[Indicator function]\index{indicator function}
 Let $X$ be a set and let $A\subseteq X$.
 Then we denote the indicator of $A$ by $\mathbf{1}_A\colon X\to\{0,1\}$, where for every $x\in A$ it holds that $\mathbf{1}_A(x)=1$ and for every $x\in X\setminus A$ it holds that $\mathbf{1}_A(x)=0$.
 \end{athm}
-
+\end{tcolorbox}
 \begin{athm}{example}{ex:constant-dirichlet-integrals}[Constants and the Dirichlet function]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $c\in\R$, let $f\colon[a,b]\to\R$ be the indicator function of $[a,b]\cap\Q$, and let $\underline I_\alpha(f)$ and $\overline I_\alpha(f)$ be the lower and upper Darboux integrals of $f$.
 Then the constant function $c$ is integrable with $\int_a^b c\,d\alpha=c(\alpha(b)-\alpha(a))$, and $\underline I_\alpha(f)=0$ and $\overline I_\alpha(f)=\alpha(b)-\alpha(a)$.
