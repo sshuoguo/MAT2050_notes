@@ -26,11 +26,13 @@ For every $a\in(1,\infty)$ and every $m\in\N$ it holds that $a^m>1$.
 \argument{this inequality}
 {that $a^{r-s}>1$ if $a>1$ and $r>s$, and hence that $a^r>a^s$.}
 \end{aproof}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:small-powers}[Small exponents and Cauchy estimates]
 Let $a\in(1,\infty)$ and let $(r_n)_{n\in\N}$ be a Cauchy sequence in $\Q$.
 Then $a^{1/n}\to1$ and $(a^{r_n})_{n\in\N}$ is Cauchy in $\R$.
 (cf. \cref{def:cauchy,def:rational-powers})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 \argument{the inequality $(1+\varepsilon)^n\geq1+n\varepsilon$}
 {that for all $\varepsilon\in(0,\infty)$ and $n>(a-1)/\varepsilon$ it holds that $1<a^{1/n}<1+\varepsilon$.}

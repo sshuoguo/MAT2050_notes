@@ -55,10 +55,12 @@ Fix $p\in\N$.
 \argument{the identity $\sqrt{4n}=2\sqrt n$}{that for every $n\in\N$ it holds that $|u_{4n}-u_n|=\sqrt n\geq1$. Thus the Cauchy condition fails at $\varepsilon=1$.}
 \end{aproof}
 Let $g\colon(0,\infty)\to\R$ be given by $t\mapsto t/2+1/t$. Let $x_1=1$ and for every $n\in\N$ let $x_{n+1}=g(x_n)$.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:newton-estimate}[Invariant interval and contraction]
 Let $g\colon(0,\infty)\to\R$ be given by $t\mapsto t/2+1/t$, and let $(x_n)_{n\in\N}$ be a real sequence with $x_1=1$ such that for every $n\in\N$ it holds that $x_{n+1}=g(x_n)$.
 Then for every $n\in\N$ it holds that $x_n\in\Q\cap[1,2]$, for every $s,t\in[1,2]$ it holds that $|g(s)-g(t)|\leq |s-t|/2$, and for every $n,p\in\N$ it holds that $|x_{n+p}-x_n|\leq 2^{1-n}|x_{p+1}-x_1|\leq 2^{1-n}$.
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 For every $t\in\Q\cap[1,2]$ it holds that $g(t)\in\Q$ and $t/2,1/t\in[1/2,1]$.
 \argument{these inclusions}

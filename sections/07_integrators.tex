@@ -1,17 +1,21 @@
 \section{Integrators}\label{sec:integrators}
 
 \subsection{Jump integrators}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:jump-integrator}[Unit jump]\index{jump integrator}
 Let $a,b\in\R$ with $a<b$ and let $s\in(a,b)$.
 Then we denote the right-continuous step function by $\alpha_s\colon[a,b]\to\R$, where for every $t\in[a,b]$ it holds that $\alpha_s(t)=\mathbf{1}_{[s,b]}(t)$.
 (cf. \cref{def:indicator})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:jump-integral}[Integration against a unit jump]
 Let $a,b\in\R$ satisfy $a<b$, let $s\in(a,b)$, for every $t\in[a,b]$ let $\alpha_s(t)=\mathbf{1}_{[s,b]}(t)$, and let $f\colon[a,b]\to\R$ be bounded and continuous at $s$.
 Then $f$ is Riemann--Stieltjes integrable with respect to $\alpha_s$, written $f\in\mathcal R_{\alpha_s}[a,b]$ and $\int_a^b f\,d\alpha_s=f(s)$.
 (cf. \cref{def:indicator,def:stieltjes-integrability})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Let $\varepsilon\in(0,\infty)$, and let $u\in(a,s)$ and $v\in(s,b)$ be such that for every $t\in[u,v]$ it holds that $|f(t)-f(s)|<\varepsilon$. Let $P=\{a,u,v,b\}$.
 \argument{the increments of $\alpha_s$ on $P$, which are $0,1,0$}[plural]{that $L(P,f,\alpha_s)=\inf_{[u,v]}f$ and $U(P,f,\alpha_s)=\sup_{[u,v]}f$.}

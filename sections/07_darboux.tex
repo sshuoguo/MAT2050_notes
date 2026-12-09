@@ -76,12 +76,15 @@ Then the constant function $c$ is integrable with $\int_a^b c\,d\alpha=c(\alpha(
 \end{aproof}
 
 \subsection{Integrability criteria}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:refinement}[Refinement of partitions]
 Let $a,b\in\R$ satisfy $a<b$ and let $P,Q$ be partitions of $[a,b]$.
 Then we call $Q$ a refinement of $P$ if $P\subseteq Q$.
 (cf. \cref{def:stieltjes-partition})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:refinement-inequality}[Monotonicity under refinement]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, let $P$ be a partition of $[a,b]$, let $Q$ be a partition of $[a,b]$ satisfying $P\subseteq Q$, and let $L$ and $U$ denote the lower and upper Darboux sums.
 Then it holds that
@@ -90,6 +93,7 @@ Then it holds that
 \end{equation}
 (cf. \cref{def:darboux-sums,def:refinement})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Insert one point $s\in(u,v)$ into a partition interval $[u,v]$. Write $m,M$ for its infimum and supremum of $f$, and $m_1,M_1$ and $m_2,M_2$ for those on $[u,s]$ and $[s,v]$. Put $h_1=\alpha(s)-\alpha(u)$ and $h_2=\alpha(v)-\alpha(s)$.
 For every $j\in\{1,2\}$ it holds that $m\leq m_j\leq M_j\leq M$ and $h_j\geq0$.
@@ -101,6 +105,7 @@ For every $j\in\{1,2\}$ it holds that $m\leq m_j\leq M_j\leq M$ and $h_j\geq0$.
 \argument{addition of the contributions from all other intervals}{that the lower sum increases weakly and the upper sum decreases weakly. Inserting the finitely many points of $Q\setminus P$ proves the claim.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:darboux-bounds}[Comparison across arbitrary partitions]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, and let $L,U$ denote the lower and upper Darboux sums and $\underline I_\alpha(f),\overline I_\alpha(f)$ the corresponding lower and upper integrals.
 Then for all partitions $P,Q$ of $[a,b]$ it holds that
@@ -109,6 +114,7 @@ Then for all partitions $P,Q$ of $[a,b]$ it holds that
 \end{equation}
 (cf. \cref{def:darboux-sums,def:darboux-integrals})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Write $L_P=L(P,f,\alpha)$ and $U_P=U(P,f,\alpha)$. For any $P,Q$, let $R=P\cup Q$.
 \argument{refinement monotonicity}{that $L_P\leq L_R\leq U_R\leq U_Q$.}
@@ -137,6 +143,7 @@ For every $\varepsilon\in(0,\infty)$ let $P$ be a partition satisfying $U_P-L_P<
 \argument{the preceding bound}{that $\underline I_\alpha(f)=\overline I_\alpha(f)$.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:tagged-sum}[Tagged sum]\index{tagged sum}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, let $n\in\N$, let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$ with $a=t_0<\cdots<t_n=b$, and for every $i\in\{1,\ldots,n\}$ let $\xi_i\in[t_{i-1},t_i]$.
 Then we call $\xi=(\xi_1,\ldots,\xi_n)$ a choice of tags and denote the tagged sum by
@@ -145,7 +152,9 @@ Then we call $\xi=(\xi_1,\ldots,\xi_n)$ a choice of tags and denote the tagged s
 \end{equation}
 (cf. \cref{def:stieltjes-partition})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:tagged-approximation}[Uniform approximation over refinements and tags]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f\in\mathcal R_\alpha[a,b]$, and let $S(Q,f,\alpha;\xi)$ denote the sum of the tagged values of $f$ weighted by the increments of $\alpha$ on $Q$.
 Then for all $\varepsilon\in(0,\infty)$ there exists a partition $P$ such that for every refinement $Q$ of $P$ and every choice of tags $\xi$ on $Q$ it holds that
@@ -154,6 +163,7 @@ Then for all $\varepsilon\in(0,\infty)$ there exists a partition $P$ such that f
 \end{equation}
 (cf. \cref{def:tagged-sum,def:stieltjes-integrability,def:refinement})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Let $I=\int_a^b f\,d\alpha$, let $L_Q=L(Q,f,\alpha)$ and $U_Q=U(Q,f,\alpha)$ denote the Darboux sums of a partition $Q$, let $\varepsilon\in(0,\infty)$, and let $P$ be a partition of $[a,b]$ satisfying $D(P,f,\alpha)<\varepsilon$. For every refinement $Q$ of $P$ and every family $\xi$ of tags on $Q$ let $S=S(Q,f,\alpha;\xi)$.
 \argument{nonnegativity of the weights}{that $L_Q\leq S\leq U_Q$. By \cref{prop:darboux-bounds}, $L_Q\leq I\leq U_Q$ as well.}

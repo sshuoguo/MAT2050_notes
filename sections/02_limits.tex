@@ -20,10 +20,12 @@ $\exists\,\varepsilon_0>0\ \forall\,N\in\N\ \exists\,n\geq N\colon
 |u_n-u|\geq\varepsilon_0$.
 To prove divergence, every candidate $u$ must be ruled out.
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:arbitrary-error}[Arbitrarily small error]
 Let $a\in\R$ and assume that for all $\varepsilon\in(0,\infty)$ it holds that $|a|\leq\varepsilon$.
 Then $a=0$.
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 \argument{the bound at $\varepsilon=|a|/2$ if $a\neq0$}
 {that $a\neq0$ would imply $0<|a|\leq |a|/2$, a contradiction.}

@@ -5,11 +5,13 @@ Let $d\in\N$, let $E\subseteq\R^d$, and let $x,y\in E$.
 Then we denote the segment between $x$ and $y$ by $[x,y]=\{(1-t)x+ty\colon t\in[0,1]\}$. We call a finite list $z_0=x,\ldots,z_m=y$ a polygonal connection in $E$ if for every $i\in\{1,\ldots,m\}$ it holds that $[z_{i-1},z_i]\subseteq E$. We call $E$ polygonally connected if for every $x,y\in E$ there exists a polygonal connection from $x$ to $y$ in $E$.
 \end{athm}
 \end{tcolorbox}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:segment-connected}[Connectedness of a segment]
 Let $d\in\N$ and let $x,y\in\R^d$.
 Then the line segment $[x,y]=\{(1-t)x+ty:t\in[0,1]\}$ is connected.
 (cf. \cref{def:polygonal,def:connected})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Let $h\colon[0,1]\to\R^d$ be given by $t\mapsto(1-t)x+ty$, and suppose that $(U,V)$ separates $[x,y]$.
 \argument{the equality $h([0,1])=[x,y]$;the estimate $\|h(s)-h(t)\|=|s-t|\|y-x\|$}

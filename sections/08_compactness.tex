@@ -1,23 +1,29 @@
 \section{Compactness in spaces of functions}\label{sec:arzela-ascoli}
 
 \subsection{Equicontinuity}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:uniformly-bounded}[Uniformly bounded family]\index{uniform boundedness}
 Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and let $\mathcal F\subseteq C(K)$.
 Then we call $\mathcal F$ uniformly bounded if there exists $M\in[0,\infty)$ such that for every $f\in\mathcal F$ and every $x\in K$ it holds that $|f(x)|\leq M$.
 (cf. \cref{def:continuous-functions})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:equicontinuity}[Equicontinuous family on a compact metric space]\index{equicontinuity}
 Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and let $\mathcal F\subseteq C(K)$.
 Then we call $\mathcal F$ equicontinuous on $K$ if for all $\varepsilon\in(0,\infty)$ there exists $\delta\in(0,\infty)$ such that for all $f\in\mathcal F$ and $x,y\in K$ with $d(x,y)<\delta$ it holds that $|f(x)-f(y)|<\varepsilon$.
 (cf. \cref{def:continuous-functions})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:relative-compactness}[Relative compactness in the uniform metric]\index{compactness!relative}
 Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and let $\mathcal F\subseteq C(K)$.
 Then we call $\mathcal F$ relatively compact in the uniform metric if every sequence $(f_n)_{n\in\N}$ in $\mathcal F$ admits a subsequence $(f_{n_j})_{j\in\N}$ that converges uniformly on $K$ to some $f\in C(K)$.
 (cf. \cref{def:continuous-functions})
 \end{athm}
+\end{tcolorbox}
 
 \begin{athm}{example}{ex:nonprecompact-powers}[Powers on the unit interval]
 Let $(f_n)_{n\in\N}$ be the sequence of functions $[0,1]\to\R$ such that for every $n\in\N$ and every $x\in[0,1]$ it holds that $f_n(x)=x^n$, and for every function $h\colon[0,1]\to\R$ let $\|h\|_{\infty,[0,1]}=\sup_{x\in[0,1]}|h(x)|$.
@@ -42,11 +48,13 @@ At $x=0$ we have $g_n(0)=0$. For fixed $x>0$, division by $x^2$ gives $g_n(x)=1/
 \argument{the points $0$ and $1/n$}[plural]{that $|1/n-0|\to0$ while $|g_n(1/n)-g_n(0)|=1$. Thus no common equicontinuity radius works for $\varepsilon=1/2$.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:uniform-limit-equicontinuity}[Equicontinuity of a uniformly convergent sequence]
 Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the space of continuous functions $K\to\R$, let $(f_n)_{n\in\N}$ be a sequence in $C(K)$, and assume that $(f_n)_{n\in\N}$ converges uniformly on $K$.
 Then $\{f_n\colon n\in\N\}$ is equicontinuous.
 (cf. \cref{def:continuous-functions,def:equicontinuity})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Let $f$ be the uniform limit, let $\varepsilon\in(0,\infty)$, and let $N\in\N$ be such that for every $n\in\N$ with $n\geq N$ it holds that $\|f_n-f\|_{\infty,K}<\varepsilon/3$.
 \argument{\cref{cor:uniform-continuity-limit,thm:heine-cantor}}[plural]
@@ -60,11 +68,13 @@ For every $n\in\N$ with $n\geq N$ apply the triangle inequality through $f$.
 A common Lipschitz constant $L$ yields the uniform radius $\varepsilon/(1+L)$. In particular \cref{cor:bounded-derivative} gives equicontinuity for a common derivative bound on an interval.
 
 \subsection{The Arzelà--Ascoli theorem}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:compact-separable}[Finite nets and a countable dense subset]
 Let $(K,d)$ be a nonempty compact metric space.
 Then there exists a countable $D\subseteq K$ such that for every $x\in K$ and $r>0$ there exists $y\in D$ with $d(x,y)<r$.
 (cf. \cref{def:countability,def:dense})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 For every $n\in\N$ let $F_n\subseteq K$ be a finite set satisfying $K\subseteq\bigcup_{z\in F_n}B_{1/n}(z)$. Let $D=\bigcup_{n=1}^{\infty}F_n$.
 \argument{the countable-union theorem}{that $D$ is countable.}
@@ -73,11 +83,13 @@ Let $x\in K$ and $r\in(0,\infty)$, and let $n\in\N$ satisfy $1/n<r$.
 \argument{the covering property of $F_n$}{that there exists $z\in F_n$ with $d(x,z)<1/n<r$, so $B_r(x)\cap D\ne\varnothing$. Hence $D$ is dense.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:dense-diagonal}[Diagonal extraction on a countable set]
 Let $D$ be a nonempty countable set, let $(f_n)_{n\in\N}$ be a sequence of functions $D\to\R$, and assume that for all $x\in D$ the sequence $(f_n(x))_{n\in\N}$ is bounded.
 Then there exists a strictly increasing sequence $(n_j)_{j\in\N}$ in $\N$ such that for all $x\in D$ the sequence $(f_{n_j}(x))_{j\in\N}$ converges.
 (cf. \cref{def:countability,def:subsequence})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Let $D=\{x_1,x_2,\ldots\}$, with repetitions if $D$ is finite.
 \argument{\cref{thm:bw} successively at $x_1,x_2,\ldots$}

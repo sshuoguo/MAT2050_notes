@@ -23,16 +23,20 @@ Then we write $f_n\rightrightarrows f$ on $E$ and say that $f_n$ converges unifo
 \end{athm}
 \end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:sup-norm}[Supremum norm]\index{supremum norm}
 Let $E$ be a nonempty set and let $h\colon E\to\R$.
 Then we write $\|h\|_{\infty,E}=\sup_{x\in E}|h(x)|\in[0,\infty]$ and call this quantity the supremum norm of $h$ when it is finite.
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:sup-error}[Supremum criterion]\index{supremum norm}
 Let $E$ be a nonempty set, let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$, let $f\colon E\to\R$, and for every function $h\colon E\to\R$ let $\|h\|_{\infty,E}=\sup_{x\in E}|h(x)|$, with values in $[0,\infty]$.
 Then $f_n$ converges uniformly to $f$ on $E$, written $f_n\rightrightarrows f$, if and only if $\|f_n-f\|_{\infty,E}\to0$. Uniform convergence fails if and only if there exist $\varepsilon_0>0$, a strictly increasing sequence $(n_j)_{j\in\N}$ in $\N$, and a sequence $(x_j)_{j\in\N}$ in $E$ such that for every $j\in\N$ it holds that $|f_{n_j}(x_j)-f(x_j)|\geq\varepsilon_0$.
 (cf. \cref{def:function-convergence,def:sup-norm})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 For every $n\in\N$ let $e_n=\sup_{x\in E}|f_n(x)-f(x)|$. Let $\varepsilon\in(0,\infty)$ and let $n\in\N$. If $e_n<\varepsilon$, then for every $x\in E$ it holds that $|f_n(x)-f(x)|<\varepsilon$. Conversely, if for every $x\in E$ it holds that $|f_n(x)-f(x)|<\varepsilon/2$, then $e_n\leq\varepsilon/2$.
 \argument{the two estimates}[plural]{that uniform convergence is equivalent to $e_n\to0$, whether or not a supremum is attained.}
@@ -124,11 +128,13 @@ For every $x\in[0,1)$ it holds that $x^n\to0$.
 {that for every $n\in\N$ it holds that $\|g_n\|_{\infty,[0,1]}=1/4$.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:continuous-functions}[Space of continuous real functions]\index{space of continuous functions}
 Let $(K,d)$ be a metric space.
 Then we write $C(K)=\{f\colon K\to\R\mid f\text{ is continuous at every }x\in K\}$.
 (cf. \cref{def:continuity})
 \end{athm}
+\end{tcolorbox}
 
 \begin{athm}{cor}{cor:complete-continuous}[Completeness of \texorpdfstring{$C(K)$}{C(K)} under the supremum metric]
 Let $K$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and for every function $h\colon K\to\R$ let $\|h\|_{\infty,K}=\sup_{x\in K}|h(x)|$.

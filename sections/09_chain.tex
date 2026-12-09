@@ -58,11 +58,13 @@ and
 \end{aproof}
 
 \subsection{Products and differential operators}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:gradient-product}[Product rule for gradients]
 Let $n\in\N$, let $U\subseteq\R^n$ be open, let $f,g\colon U\to\R$ be differentiable, and let $x\in U$.
 Then $fg$ is differentiable at $x$ and $\nabla(fg)(x)=g(x)\nabla f(x)+f(x)\nabla g(x)$.
 (cf. \cref{def:partial-derivative})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 For every $z\in U$ let $H(z)=(f(z),g(z))$, and for every $(s,t)\in\R^2$ let $p(s,t)=st$.
 \argument{\cref{prop:jacobian-components,thm:continuous-partials}}[plural]
@@ -72,23 +74,29 @@ For every $z\in U$ let $H(z)=(f(z),g(z))$, and for every $(s,t)\in\R^2$ let $p(s
 {that the gradient has the stated product rule.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:divergence}[Divergence]\index{divergence!vector fields}
 Let $n\in\N$, let $U\subseteq\R^n$ be open, and let $X\colon U\to\R^n$ be differentiable with components $X_1,\ldots,X_n$.
 Then we denote the divergence of $X$ by $\operatorname{div}X$, where for every $x\in U$ it holds that $\operatorname{div}X(x)=\sum_{j=1}^n\partial_j X_j(x)$.
 (cf. \cref{def:partial-derivative})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:laplacian}[Laplacian]\index{Laplacian}
 Let $n\in\N$, let $U\subseteq\R^n$ be open, let $g\colon U\to\R$ be twice continuously differentiable, and let $\nabla g=(\partial_1 g,\ldots,\partial_n g)$ be its gradient.
 Then we denote the Laplacian of $g$ by $\Delta g$, where for every $x\in U$ it holds that $\Delta g(x)=\operatorname{div}(\nabla g)(x)=\sum_{j=1}^n\partial_j^2g(x)$.
 (cf. \cref{def:partial-derivative,def:divergence})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:divergence-product}[Product rule for divergence]
 Let $n\in\N$, let $U\subseteq\R^n$ be open, and let $f\colon U\to\R$ and $X\colon U\to\R^n$ be differentiable.
 Then it holds on $U$ that $\operatorname{div}(fX)=\nabla f\cdot X+f\,\operatorname{div}X$.
 (cf. \cref{def:partial-derivative,def:divergence})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Write $X=(X_1,\ldots,X_n)$. Differentiability of $fX$ follows by applying the scalar product rule to each component $fX_j$.
 \argument{the coordinate product rule}{that
@@ -116,6 +124,7 @@ and
 {that the divergence of $g\nabla f+f\nabla g$ yields the second identity.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:multiindex-product}[Higher-order Leibniz rule]
 Let $n\in\N$, let $U\subseteq\R^n$ be open, let $\alpha=(\alpha_1,\ldots,\alpha_n)\in(\N\cup\{0\})^n$, let $f,g\colon U\to\R$ have continuous partial derivatives through order $|\alpha|=\sum_{j=1}^n\alpha_j$, and for every multi-index $\gamma\in\N_0^n$ let $\partial^\gamma=\partial_1^{\gamma_1}\cdots\partial_n^{\gamma_n}$.
 Then it holds on $U$ that
@@ -128,6 +137,7 @@ Then it holds on $U$ that
 with the inequalities on the summation index interpreted coordinatewise.
 (cf. \cref{def:partial-derivative})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 \argument{\cref{prop:gradient-product} at each application of a coordinate derivative}
 {that each term is obtained by assigning every successive derivative to one of the two factors, in the order of application.}

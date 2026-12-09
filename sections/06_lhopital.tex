@@ -9,6 +9,7 @@ Then we write $\lim_{x\to a,\,x\in E}f(x)=\sigma\infty$ if for every $M\in(0,\in
 \end{athm}
 \end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:secant-ratio}[Nonvanishing derivative and secant ratios]
 Let $a,b\in\R$ with $a<b$, let $f,g\colon(a,b)\to\R$ be differentiable, and assume that for all $t\in(a,b)$ it holds that $g'(t)\neq0$.
 Then $g$ is injective and for all $x,y\in(a,b)$ with $x<y$ there exists $\xi\in(x,y)$ such that
@@ -16,6 +17,7 @@ Then $g$ is injective and for all $x,y\in(a,b)$ with $x<y$ there exists $\xi\in(
  \frac{f(x)-f(y)}{g(x)-g(y)}=\frac{f'(\xi)}{g'(\xi)}.
 \end{equation}
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Fix $x<y$ in $(a,b)$. The mean value theorem gives $\eta\in(x,y)$ with $g(y)-g(x)=g'(\eta)(y-x)\ne0$. Thus $g$ is injective.
 \argument{\cref{thm:cauchy-mvt}}{that for some $\xi\in(x,y)$, $(f(y)-f(x))g'(\xi)=(g(y)-g(x))f'(\xi)$.}

@@ -1,6 +1,7 @@
 \section{Polynomial approximation}\label{sec:weierstrass-approximation}
 
 \subsection{Polynomial kernels}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:polynomial-kernel}[Concentration of normalized powers]
 Let $(c_n)_{n\in\N}$ be the real sequence such that for every $n\in\N$ it holds that $c_n=(\int_{-1}^1(1-t^2)^n\,dt)^{-1}$, and for every $n\in\N$ and every $t\in[-1,1]$ let $Q_n(t)=c_n(1-t^2)^n$.
 Then for every $n\in\N$ it holds that $Q_n\geq0$ on $[-1,1]$ and $\int_{-1}^1 Q_n(t)\,dt=1$, and for every $\delta\in(0,1)$ and every $n\in\N$ it holds that
@@ -9,6 +10,7 @@ Then for every $n\in\N$ it holds that $Q_n\geq0$ on $[-1,1]$ and $\int_{-1}^1 Q_
  \leq\frac{3\sqrt n}{2}(1-\delta^2)^n .
 \end{equation}
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Let $n\in\N$. For every $t\in(-1,1)$ it holds that $(1-t^2)^n>0$.
 \argument{this positivity;the normalization}

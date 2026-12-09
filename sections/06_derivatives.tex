@@ -11,11 +11,13 @@ Then we call $f$ differentiable at $x$ if the finite limit $f'(x)=\lim_{t\to x}(
 \end{tcolorbox}
 For $f(t)=ct+d$ the difference quotient equals $c$, so $f'=c$.
 For $f(t)=t^2$ it equals $t+x$, so $f'(x)=2x$.
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:linear-approximation}[Equivalent linear approximation]\index{linear approximation}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $x\in I$, and let $A\in\R$.
 Then $f$ is differentiable at $x$ with $f'(x)=A$ if and only if for all $\varepsilon\in(0,\infty)$ there is $\delta>0$ such that for all $t\in I$ with $|t-x|<\delta$ it holds that $|f(t)-f(x)-A(t-x)|\leq\varepsilon|t-x|$, equivalently if and only if $\lim_{t\to x}[f(t)-f(x)-A(t-x)]/(t-x)=0$.
 (cf. \cref{def:derivative})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Write $R(t)=f(t)-f(x)-A(t-x)$, so $R(x)=0$.
 Let $t\in I\setminus\{x\}$.

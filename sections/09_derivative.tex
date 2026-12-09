@@ -1,17 +1,21 @@
 \section{Differentiability}\label{sec:multivariate-derivative}
 
 \subsection{The Fréchet derivative and operator norm}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:operator-norm}[Operator norm]\index{operator norm}
 Let $n,m\in\N$ and let $A\colon\R^n\to\R^m$ be linear.
 Then we denote its Euclidean operator norm by $\|A\|_{\mathrm{op}}=\sup_{\|v\|_2=1}\|Av\|_2$.
 (cf. \cref{def:euclidean-norm})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:operator-norm}[Operator norm estimates]
 Let $n,m,k\in\N$, let $A\colon\R^n\to\R^m$ and $B\colon\R^m\to\R^k$ be linear, let $(a_{ij})$ be the standard matrix of $A$, and let $\|T\|_{\mathrm{op}}=\sup_{\|v\|_2=1}\|Tv\|_2$ for a linear map $T$ between the relevant Euclidean spaces.
 Then for all $v\in\R^n$ it holds that $\|Av\|_2\leq\|A\|_{\mathrm{op}}\|v\|_2$, $\|BA\|_{\mathrm{op}}\leq\|B\|_{\mathrm{op}}\|A\|_{\mathrm{op}}$, and $\|A\|_{\mathrm{op}}\leq(\sum_{i=1}^m\sum_{j=1}^n a_{ij}^2)^{1/2}$.
 (cf. \cref{def:operator-norm})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 If $v\ne0$, its normalization $w=v/\|v\|_2$ has norm one.
 \argument{the defining supremum}{that $\|Av\|_2=\|v\|_2\|Aw\|_2\leq\|A\|_{\mathrm{op}}\|v\|_2$, also valid at $v=0$.}
@@ -38,17 +42,21 @@ and denote the linear derivative by $DF(a)=A$.
 \end{athm}
 \end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:little-o}[Little-o remainder]\index{little-o notation}
 Let $n,m\in\N$, let $V\subseteq\R^n$ be an open neighbourhood of $0$, let $R\colon V\to\R^m$, and let $\|\cdot\|_2$ denote the Euclidean norm in each dimension.
 Then we write $R(h)=o(\|h\|_2)$ as $h\to0$ if $\lim_{h\to0,\,h\ne0}\|R(h)\|_2/\|h\|_2=0$.
 (cf. \cref{def:euclidean-norm})
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:frechet-unique-continuous}[Uniqueness and continuity]
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, and let $F\colon U\to\R^m$ be differentiable at $a$.
 Then the map $DF(a)$ is unique and $F$ is continuous at $a$.
 (cf. \cref{def:frechet-derivative})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 \emph{Uniqueness.} Suppose linear maps $A$ and $B$ both satisfy the derivative condition. For every $T\in\{A,B\}$ and every $h\in\R^n$ with $a+h\in U$ let $R_T(h)=F(a+h)-F(a)-Th$. Let $v\in\R^n$ be a unit vector and let $h=tv$ with $t\ne0$ sufficiently small.
 \argument{the identity $(A-B)tv=R_B(tv)-R_A(tv)$}{that
@@ -137,11 +145,13 @@ If $h_j=0$, take $z_j=y_j$. If $h_j\ne0$, existence follows from \cref{cor:mvt} 
 \argument{\cref{def:frechet-derivative}}{that $f$ is differentiable at $a$ with derivative $h\mapsto\nabla f(a)\cdot h$.}
 \end{aproof}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:c-one}[The class \texorpdfstring{$C^1$}{C1}]
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, and let $F=(F_1,\ldots,F_m)\colon U\to\R^m$.
 Then we write $F\in C^1(U,\R^m)$ if for all $i\in\{1,\ldots,m\}$ and $j\in\{1,\ldots,n\}$ the function $\partial_j F_i$ exists and is continuous on $U$.
 (cf. \cref{def:partial-derivative})
 \end{athm}
+\end{tcolorbox}
 
 \begin{athm}{cor}{cor:c-one-operator}[Continuous dependence of the derivative]
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, and let $F\in C^1(U,\R^m)$ be a map with continuous first partial derivatives.

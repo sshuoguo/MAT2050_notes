@@ -13,16 +13,20 @@ If $x\neq0$, then for every $n\in\N_0$ it holds that $|(x^{n+1}/(n+1)!)/(x^n/n!)
 
 \argument{the vanishing terms of index $n\geq1$ at $x=0$}[plural]{that the series converges at $x=0$ as well.}
 \end{aproof}
+\begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:exponential-series}[Exponential series and the number \texorpdfstring{$e$}{e}]
 Let $x\in\R$.
 Then we denote $\sum_{n=0}^\infty x^n/n!$ by $E(x)$ and write $e=E(1)$.
 \end{athm}
+\end{tcolorbox}
 
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:e-remainder}[Factorial remainder estimate]
 Let $n\in\N$, let $e=\sum_{k=0}^\infty 1/k!$, and let $S_n=\sum_{k=0}^n1/k!$.
 Then $0<e-S_n\leq1/(n\,n!)$.
 (cf. \cref{def:exponential-series})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 For every $j\in\N$ it holds that $(n+j)!=n!\prod_{i=1}^{j}(n+i)\geq n!(n+1)^j$.
 \argument{summation of the resulting geometric bound}{that

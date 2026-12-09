@@ -1,8 +1,10 @@
+\begin{tcolorbox}[resultbox]
 \begin{athm}{lemma}{lem:rolle}[Rolle's theorem]\index{Rolle's theorem}
 Let $a,b\in\R$ with $a<b$, let $h\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, and assume that $h(a)=h(b)$.
 Then there exists $\xi\in(a,b)$ such that $h'(\xi)=0$.
 (cf. \cref{def:derivative})
 \end{athm}
+\end{tcolorbox}
 \begin{aproof}
 Let $c=h(a)=h(b)$. If $h$ is constant, take $\xi=(a+b)/2$. Otherwise there is $t\in(a,b)$ with $h(t)>c$ or $h(t)<c$.
 \argument{the extreme value theorem}{that in the first case a maximizer $\xi$ has $h(\xi)\geq h(t)>c$ and lies in $(a,b)$. In the second case a minimizer has $h(\xi)\leq h(t)<c$ and also lies in $(a,b)$.}
