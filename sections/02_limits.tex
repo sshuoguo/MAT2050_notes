@@ -1,6 +1,5 @@
-\section{Sequence limits and their algebra}\label{sec:seq-limits}
-\subsection{Convergence and its quantifiers}
-\subsubsection{Sequences, convergence, and the negation of convergence}
+\section{Convergence of sequences}\label{sec:seq-limits}
+\subsection{Limits and uniqueness}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:sequence}[Numerical sequence]
 Let $\N=\{1,2,\ldots\}$ and let $u\colon\N\to\R$.
@@ -21,7 +20,6 @@ $\exists\,\varepsilon_0>0\ \forall\,N\in\N\ \exists\,n\geq N\colon
 |u_n-u|\geq\varepsilon_0$.
 To prove divergence, every candidate $u$ must be ruled out.
 
-\subsubsection{Uniqueness and elementary examples}
 \begin{athm}{lemma}{lem:arbitrary-error}[Arbitrarily small error]
 Let $a\in\R$ and assume that for all $\varepsilon\in(0,\infty)$ it holds that $|a|\leq\varepsilon$.
 Then $a=0$.
@@ -57,8 +55,7 @@ Assume for contradiction that $v_n\to v$ and let $N$ be a threshold at accuracy 
 {that $2=|1-(-1)|\leq|1-v|+|v+1|<1$, a contradiction.}
 \end{aproof}
 
-\subsection{Boundedness and limit operations}
-\subsubsection{Boundedness of convergent sequences}
+\subsection{Limit laws and order}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:bounded-sequence}[Bounded sequence]
 Let $(u_n)_{n\in\N}$ be a sequence in $\R$.
@@ -77,7 +74,6 @@ Then there exists $C\in(0,\infty)$ such that for all $n\in\N$ it holds that $|u_
 Let $u_n\to u$. Choose $N\in\N$ so that $n\geq N$ implies $|u_n-u|<1$, and let $C=\max\bigl(\{|u|+1\}\cup\{|u_j|:1\leq j<N\}\bigr)$.
 \argument{the triangle inequality}{that $|u_n|\leq |u|+|u_n-u|<|u|+1\leq C$ for $n\geq N$. For $n<N$ the definition of $C$ gives the bound.}
 \end{aproof}
-\subsubsection{Algebraic operations and shifts}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequence-algebra}[Algebra of sequence limits]\index{limits!algebra}
 Let $(u_n)_{n\in\N}$ and $(v_n)_{n\in\N}$ be real sequences, let $u,v,c\in\R$, and assume that $u_n\to u$ and $v_n\to v$.
@@ -116,7 +112,6 @@ Then $u_n\to w$ if and only if $v_n\to w$, and $u_n\to w$ if and only if $u_{n+k
 \argument{the inequality $n+k\geq n$;the fact that every integer $m\geq N+k$ is $n+k$ for some $n\geq N$}
 {that a threshold $N$ for $(u_n)$ works for $(u_{n+k})$, and a threshold $N$ for $(u_{n+k})$ yields threshold $N+k$ for $(u_n)$.}
 \end{aproof}
-\subsubsection{Order preservation and squeezing}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:order-limits}[Order preservation and squeezing]\index{squeeze theorem}
 Let $(u_n)$, $(v_n)$, and $(w_n)$ be real sequences, let $u,v\in\R$, and assume that $u_n\to u$ and $v_n\to v$.

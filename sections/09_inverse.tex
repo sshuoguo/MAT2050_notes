@@ -1,6 +1,6 @@
-\section{Contractions and local inversion}\label{sec:local-inversion}
+\section{The inverse function theorem}\label{sec:local-inversion}
 
-\subsection{Contraction mappings on complete metric spaces}
+\subsection{Contractions and fixed points}
 \begin{athm}{prop}{prop:euclidean-completeness}[Completeness of closed Euclidean subsets]\index{completeness!Euclidean space}
 Let $n\in\N$ and let $K\subseteq\R^n$ be closed in the Euclidean metric.
 Then $K$ with its restricted metric is complete.
@@ -44,7 +44,7 @@ This tends to zero uniformly in $m>k$ as $k\to\infty$. Completeness gives $x_k\t
 
 For $T(x)=x/2$ on the incomplete metric space $(0,1)$, all iterates tend to $0$ and $T$ has no fixed point in its domain.
 
-\subsection{The inverse function theorem}
+\subsection{Local inverses}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:inverse-function}[Inverse function theorem]\index{inverse function theorem}
 Let $n\in\N$, let $\Omega\subseteq\R^n$ be open, let $F\colon\Omega\to\R^n$ be continuously differentiable, let $a\in\Omega$, and assume that the derivative $DF(a)$ is invertible.
@@ -78,7 +78,6 @@ Let $\rho=r/(2\|A^{-1}\|_{\mathrm{op}})$ and $V=B_\rho(b)$. For $y\in V$ one has
 Thus $DG(y)=[DF(G(y))]^{-1}$. Continuity of $G$, $DF$, and matrix inversion on invertible matrices gives $G\in C^1(V,\R^n)$.
 \end{aproof}
 
-\subsection{Recovering polar coordinates locally}
 \begin{athm}{example}{ex:inverse-polar}[Local inverse of the polar-coordinate map]
 Let $F(r,\theta)=(r\cos\theta,r\sin\theta)$ for all $(r,\theta)\in(0,\infty)\times\R$ and let $a=(2,\pi/2)$.
 Then $F$ has a continuously differentiable local inverse $G$ near $F(a)=(0,2)$ with $G(0,2)=a$ and

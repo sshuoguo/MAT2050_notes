@@ -1,6 +1,6 @@
-\section{Algebra and bounds for the integral}\label{sec:stieltjes-operations}
+\section{Properties of the integral}\label{sec:stieltjes-operations}
 
-\subsection{Linearity in the integrand}
+\subsection{Linearity and order}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-linearity}[Linearity in the integrand]\index{Riemann--Stieltjes integral!linearity}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f,g\in\mathcal R_\alpha[a,b]$, and let $r,s\in\R$.
@@ -22,7 +22,6 @@ For the same tags on $P_n$, write $S_n(h)$ for the sum of an integrand $h$.
 \argument{the tagged-sum criterion}{that $rf+sg$ is integrable with integral $rI_f+sI_g$.}
 \end{aproof}
 
-\subsection{Order, constant bounds, and absolute values}
 \begin{athm}{prop}{prop:stieltjes-order}[Order and constant bounds]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that $m\leq f(t)\leq g(t)\leq M$ for all $t\in[a,b]$.
 Then it holds that
@@ -58,7 +57,7 @@ Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\
 {that the asserted absolute-value bound holds.}
 \end{aproof}
 
-\subsection{Restriction and additivity over adjacent intervals}
+\subsection{Additivity in the interval and the integrator}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-interval-additivity}[Additivity over adjacent intervals]\index{Riemann--Stieltjes integral!additivity over intervals}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $c\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
@@ -79,7 +78,6 @@ Write $g(H)=\overline I(H)-\underline I(H)\geq0$.
 \argument{the identity $g(J)=g(J_1)+g(J_2)$}{that $g(J)=0$ exactly when $g(J_1)=g(J_2)=0$, and in that case the common integral values add.}
 \end{aproof}
 
-\subsection{Nonnegative linear combinations of integrators}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-integrator-linearity}[Linearity in nondecreasing integrators]\index{Riemann--Stieltjes integral!linearity in the integrator}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\beta\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\gamma[a,b]$ denote the class of real functions Riemann--Stieltjes integrable with respect to a nondecreasing $\gamma\colon[a,b]\to\R$, let $f\in\mathcal R_\alpha[a,b]\cap\mathcal R_\beta[a,b]$, and let $r,s\in[0,\infty)$.

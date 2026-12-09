@@ -1,6 +1,3 @@
-\section{Mean value theorems and their consequences}\label{sec:mean-value}
-\subsection{Rolle's theorem and the mean value identities}
-\subsubsection{Rolle's theorem}
 \begin{athm}{lemma}{lem:rolle}[Rolle's theorem]\index{Rolle's theorem}
 Let $a,b\in\R$ with $a<b$, let $h\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, and assume that $h(a)=h(b)$.
 Then there exists $\xi\in(a,b)$ such that $h'(\xi)=0$.
@@ -12,7 +9,7 @@ Let $c=h(a)=h(b)$. If $h$ is constant, take $\xi=(a+b)/2$. Otherwise there is $t
 
 \argument{\cref{thm:fermat}}{that $h'(\xi)=0$ in either case.}
 \end{aproof}
-\subsubsection{Cauchy and Lagrange mean value theorems}
+\subsection{Scalar mean value theorems}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:cauchy-mvt}[Cauchy mean value theorem]\index{mean value theorem!Cauchy}
 Let $a,b\in\R$ with $a<b$ and let $f,g\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
@@ -42,7 +39,6 @@ Then there exists $\xi\in(a,b)$ such that $f(b)-f(a)=f'(\xi)(b-a)$.
 \argument{\cref{thm:cauchy-mvt} with $g(t)=t$ for all $t\in[a,b]$}
 {that the required $\xi$ exists.}
 \end{aproof}
-\subsection{Zero derivative and Lipschitz estimates}
 \begin{athm}{cor}{cor:zero-derivative}[Zero derivative and equal derivatives]
 Let $I\subseteq\R$ be an open interval, let $f,g\colon I\to\R$ be differentiable, and assume that for all $x\in I$ it holds that $f'(x)=g'(x)$.
 Then $f-g$ is constant on $I$, and in particular $f$ is constant whenever $f'=0$ on $I$.

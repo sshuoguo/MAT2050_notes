@@ -1,7 +1,7 @@
-\section{Derivatives and linear approximation}\label{sec:derivatives}
+\section{Derivatives and differentiation rules}\label{sec:derivatives}
 Unless stated otherwise, $I\subseteq\R$ is a nonempty open interval
 and $f:I\to\R$.
-\subsection{Definition and elementary examples}
+\subsection{Derivatives and linear approximation}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:derivative}[Derivative]\index{derivative}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, and let $x\in I$.
@@ -11,7 +11,6 @@ Then we call $f$ differentiable at $x$ if the finite limit $f'(x)=\lim_{t\to x}(
 \end{tcolorbox}
 For $f(t)=ct+d$ the difference quotient equals $c$, so $f'=c$.
 For $f(t)=t^2$ it equals $t+x$, so $f'(x)=2x$.
-\subsection{The affine approximation and continuity}
 \begin{athm}{lemma}{lem:linear-approximation}[Equivalent linear approximation]\index{linear approximation}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $x\in I$, and let $A\in\R$.
 Then $f$ is differentiable at $x$ with $f'(x)=A$ if and only if for all $\varepsilon\in(0,\infty)$ there is $\delta>0$ such that for all $t\in I$ with $|t-x|<\delta$ it holds that $|f(t)-f(x)-A(t-x)|\leq\varepsilon|t-x|$, equivalently if and only if $\lim_{t\to x}[f(t)-f(x)-A(t-x)]/(t-x)=0$.
@@ -46,7 +45,7 @@ Then $f$ is continuous at $x$.
 The converse fails: $|t|$ is continuous by the reverse triangle
 inequality, but its difference quotient at $0$ is $1$ from the right
 and $-1$ from the left.
-\subsection{Sum, product, and quotient rules}
+\subsection{Algebraic rules}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:derivative-algebra}[Algebraic differentiation rules]
 Let $I\subseteq\R$ be an open interval, let $x\in I$, let $f,g\colon I\to\R$ be differentiable at $x$, and let $c\in\R$.

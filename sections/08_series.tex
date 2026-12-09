@@ -1,6 +1,5 @@
-\section{Series of functions and uniform estimates}\label{sec:function-series}
+\subsection{Series of functions and the Weierstrass M-test}\label{sec:function-series}
 
-\subsection{Uniform Cauchy estimates for series and the Weierstrass M-test}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:uniform-series}[Uniform convergence of a series]
 Let $E$ be a nonempty set, let $(u_k)_{k\in\N}$ be a sequence of functions $E\to\R$, and let $S_n=\sum_{k=1}^n u_k$ for all $n\in\N$.
@@ -38,7 +37,6 @@ Then $S_n$ converges uniformly on $\R$ to a continuous function $S$ with $\|S-S_
 \argument{\cref{cor:uniform-continuity-limit}}{that $S$ is continuous.}
 \end{aproof}
 
-\subsection{Power series on closed intervals inside the radius}
 \begin{athm}{cor}{cor:uniform-power-series}[Uniform convergence inside the radius]
 Let $(c_k)_{k\geq0}$ be a sequence in $\R$, let $R\in(0,\infty]$ be the radius of convergence $\sup\{t\ge0:\sum_{k=0}^\infty |c_k|t^k<\infty\}$ of $\sum_{k=0}^\infty c_kx^k$, and let $r\in(0,R)$.
 Then the series converges uniformly on $[-r,r]$ to a continuous function $S$ and for all integers $n\geq0$ it holds that

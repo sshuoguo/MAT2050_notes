@@ -1,5 +1,5 @@
-\section{Uniform continuity and continuous extension}\label{sec:uniform}
-\subsection{One radius for every pair}
+\section{Uniform continuity}\label{sec:uniform}
+\subsection{Uniform continuity and compactness}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:uniform-continuity}[Uniform continuity]\index{uniform continuity}
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, and let $f\colon E\to Y$.
@@ -27,7 +27,6 @@ Conversely, suppose such sequences exist.
 \end{aproof}
 For $f(x)=1/x$ on $(0,1)$, use $x_n=1/(n+1)$ and $y_n=1/(n+2)$.
 Their distances tend to zero, but the output differences equal $1$.
-\subsection{Compactness makes continuity uniform}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:heine-cantor}[Heine--Cantor theorem]\index{Heine--Cantor theorem}
 Let $K$ be a compact metric space, let $Y$ be a metric space, and let $f\colon K\to Y$ be continuous.
@@ -47,8 +46,7 @@ For $d_K(x,y)<\delta$, choose $i$ with $d_K(x,p_i)<r_i/2$.
  d_Y(f(x),f(y))\leq d_Y(f(x),f(p_i))+d_Y(f(p_i),f(y))<\varepsilon.
 \end{equation}}
 \end{aproof}
-\subsection{Cauchy sequences and endpoint extension}
-\subsubsection{Completeness and preservation of Cauchy sequences}
+\subsection{Continuous extensions}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-cauchy}[Cauchy sequences and completeness]
 Let $(X,d)$ be a metric space.
@@ -70,7 +68,6 @@ Let $\varepsilon\in(0,\infty)$ and let $\delta>0$ be a uniform input radius at a
 
 \argument{the choice of $\delta$}{that $d_Y(f(x_m),f(x_n))<\varepsilon$ for all such $m,n$.}
 \end{aproof}
-\subsubsection{Existence and uniqueness of continuous extensions}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:interval-extension}[Unique continuous extension to the endpoints]\index{continuous extension}
 Let $a,b\in\R$ with $a<b$, let $Y$ be a complete metric space, and let $f\colon(a,b)\to Y$ be uniformly continuous.
@@ -95,7 +92,6 @@ Let $F$ equal $f$ on $(a,b)$ and let $F(p)=L_p$ at each endpoint.
 \end{aproof}
 Completeness of the target supplies the limits used for the new endpoint
 values. The proof also works for a complete metric target.
-\subsection{Uniform continuity without compactness}
 \begin{athm}{example}{ex:sqrt-uniform}[Square root on an unbounded interval]
 Let $f\colon[0,\infty)\to\R$ satisfy $f(x)=\sqrt x$ for every $x\geq0$.
 Then $f$ is uniformly continuous and for all $x,y\in[0,\infty)$ it holds that $|\sqrt x-\sqrt y|\leq\sqrt{|x-y|}$.

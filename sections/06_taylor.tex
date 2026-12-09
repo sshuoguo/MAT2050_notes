@@ -1,6 +1,5 @@
-\section{The Darboux property and Taylor's theorem}\label{sec:taylor}
+\subsection{The intermediate value property of derivatives}
 
-\subsection{Intermediate values of derivatives}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:darboux-derivative}[Darboux's theorem for derivatives]\index{Darboux property}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be differentiable, let $a,b\in I$ with $a<b$, and let $L\in(\min\{f'(a),f'(b)\},\max\{f'(a),f'(b)\})$.
@@ -16,7 +15,6 @@ Suppose $f'(a)<L<f'(b)$ and let $h(t)=f(t)-Lt$. Then $h'(a)<0<h'(b)$.
 If $f'(a)>L>f'(b)$, apply the first case to $-f$ and $-L$.
 \end{aproof}
 
-\subsection{Finite one-sided limits of derivatives}
 \begin{athm}{cor}{cor:derivative-one-sided}[Absence of discontinuities of the first kind]
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be differentiable, and let $c\in I$.
 Then each finite one-sided limit of $f'$ at $c$ equals $f'(c)$, and if both one-sided limits exist in $\R$, then $f'$ is continuous at $c$.
@@ -47,7 +45,8 @@ Let $t_n=((2n+1)\pi)^{-1/2}$ for all $n\in\N$.
 {that $h'(t_n)=-1+2/t_n>0$ for all sufficiently large $n$.}
 \end{aproof}
 
-\subsection{Higher derivatives and Taylor polynomials}
+\section{Taylor's theorem}\label{sec:taylor}
+\subsection{Taylor polynomials}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:taylor-polynomial}[Higher derivatives and Taylor polynomials]\index{Taylor polynomial}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $a\in I$, and let $m\in\N\cup\{0\}$.
@@ -59,7 +58,7 @@ Then we take $f^{(0)}=f$, call $f$ $k$ times differentiable on $I$ for $k\in\N$ 
 \end{athm}
 \end{tcolorbox}
 
-\subsection{Lagrange remainder and its bound}
+\subsection{The Lagrange remainder}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:taylor}[Taylor's theorem with Lagrange remainder]\index{Taylor's theorem}
 Let $n\in\N$, let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be $n$ times differentiable, let $a,b\in I$ satisfy $a\neq b$, and let $P_{n-1,a}(t)=\sum_{k=0}^{n-1}f^{(k)}(a)(t-a)^k/k!$ for all $t\in\R$, with $f^{(0)}=f$.

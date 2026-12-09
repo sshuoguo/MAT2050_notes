@@ -1,6 +1,6 @@
-\section{Jump integrators and differentiable integrators}\label{sec:integrators}
+\section{Integrators}\label{sec:integrators}
 
-\subsection{A single jump and the value at the jump}
+\subsection{Jump integrators}
 \begin{athm}{definition}{def:jump-integrator}[Unit jump]\index{jump integrator}
 Let $a,b\in\R$ with $a<b$ and let $s\in(a,b)$.
 Then we denote by $\alpha_s\colon[a,b]\to\R$ the function given by $\alpha_s(t)=\mathbf{1}_{[s,b]}(t)$ for all $t\in[a,b]$.
@@ -36,7 +36,6 @@ Then $f\in\mathcal R[a,b]$ with $\int_a^b f(t)\,dt=0$ and $f\notin\mathcal R_{\a
 \argument{the infimum $0$ and supremum $1$ on $[t_{i-1},t_i]$}{that $L(P,f,\alpha_s)=0$ and $U(P,f,\alpha_s)=1$ for every $P$, so the two Darboux integrals differ.}
 \end{aproof}
 
-\subsection{Finite and countably many weighted jumps}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:countable-jumps}[Integrals against countably many jumps]\index{jump integrator!countably many jumps}
 Let $a,b\in\R$ satisfy $a<b$, let $(s_n)_{n\in\N}$ be a sequence of distinct points of $(a,b)$, let $(c_n)_{n\in\N}$ be a sequence in $[0,\infty)$ with $\sum_{n=1}^\infty c_n<\infty$, let $\alpha(t)=\sum_{n=1}^\infty c_n\mathbf{1}_{[s_n,b]}(t)$ for all $t\in[a,b]$, and let $f\colon[a,b]\to\R$ be continuous.
@@ -70,7 +69,7 @@ Let $\beta_N=\sum_{n=1}^N c_n\alpha_{s_n}$, let $\gamma_N=\sum_{n>N}c_n\alpha_{s
 {that the resulting series converges absolutely.}
 \end{aproof}
 
-\subsection{Reduction to a weighted Riemann integral}
+\subsection{Differentiable integrators}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:differentiable-integrator}[Integrators with an integrable derivative]\index{Riemann--Stieltjes integral!differentiable integrator}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, assume that $\alpha$ is continuous on $[a,b]$ and differentiable on $(a,b)$, let the Riemann integrable function $w\in\mathcal R[a,b]$ satisfy $w(t)=\alpha'(t)$ for all $t\in(a,b)$, and let $f\colon[a,b]\to\R$ be bounded.
@@ -100,7 +99,6 @@ Let $M=\sup_{t\in[a,b]}|f(t)|$, let $P=\{t_0,\ldots,t_n\}$ be a partition, and l
 {that the other integral exists and has the same value.}
 \end{aproof}
 
-\subsection{An integrator with a continuous part and jumps}
 \begin{athm}{example}{ex:continuous-and-atomic-integrator}[A differentiable weight and countably many jumps]
 Let $f\colon[0,1]\to\R$ be continuous and let $\alpha(t)=t^2+\sum_{n=1}^\infty 2^{-n}\mathbf{1}_{[1/(n+1),1]}(t)$ for all $t\in[0,1]$.
 Then $f$ is Riemann--Stieltjes integrable with respect to $\alpha$ on $[0,1]$ and

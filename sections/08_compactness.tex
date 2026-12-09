@@ -1,6 +1,6 @@
-\section{Equicontinuity and the Arzelà--Ascoli theorem}\label{sec:arzela-ascoli}
+\section{Compactness in spaces of functions}\label{sec:arzela-ascoli}
 
-\subsection{Uniform boundedness, equicontinuity, and relative compactness}
+\subsection{Equicontinuity}
 \begin{athm}{definition}{def:uniformly-bounded}[Uniformly bounded family]\index{uniform boundedness}
 Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the set of continuous functions $K\to\R$, and let $\mathcal F\subseteq C(K)$.
 Then we call $\mathcal F$ uniformly bounded if there exists $M\in[0,\infty)$ such that $|f(x)|\leq M$ for all $f\in\mathcal F$ and $x\in K$.
@@ -19,7 +19,6 @@ Then we call $\mathcal F$ relatively compact in the uniform metric if every sequ
 \textnormal{(cf.~Def.~\ref{def:continuous-functions})}
 \end{athm}
 
-\subsection{Bounded sequences without uniformly convergent subsequences}
 \begin{athm}{example}{ex:nonprecompact-powers}[Powers on the unit interval]
 Let $f_n(x)=x^n$ for all $n\in\N$ and $x\in[0,1]$ and let $\|h\|_{\infty,[0,1]}=\sup_{x\in[0,1]}|h(x)|$ for functions $h\colon[0,1]\to\R$.
 Then $\|f_n\|_{\infty,[0,1]}=1$ for every $n\in\N$ and $(f_n)_{n\in\N}$ has no uniformly convergent subsequence on $[0,1]$.
@@ -42,7 +41,6 @@ At $x=0$ we have $g_n(0)=0$. For fixed $x>0$, division by $x^2$ gives $g_n(x)=1/
 \argument{the points $0$ and $1/n$}[plural]{that $|1/n-0|\to0$ while $|g_n(1/n)-g_n(0)|=1$. Thus no common equicontinuity radius works for $\varepsilon=1/2$.}
 \end{aproof}
 
-\subsection{Uniform convergence implies equicontinuity}
 \begin{athm}{prop}{prop:uniform-limit-equicontinuity}[Equicontinuity of a uniformly convergent sequence]
 Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the space of continuous functions $K\to\R$, let $(f_n)_{n\in\N}$ be a sequence in $C(K)$, and assume that $(f_n)_{n\in\N}$ converges uniformly on $K$.
 Then $\{f_n\colon n\in\N\}$ is equicontinuous.
@@ -59,7 +57,7 @@ Let $f$ be the uniform limit, let $\varepsilon\in(0,\infty)$, and choose $N$ wit
 
 A common Lipschitz constant $L$ yields the uniform radius $\varepsilon/(1+L)$. In particular \cref{cor:bounded-derivative} gives equicontinuity for a common derivative bound on an interval.
 
-\subsection{A countable dense set and diagonal subsequences}
+\subsection{The Arzelà--Ascoli theorem}
 \begin{athm}{lemma}{lem:compact-separable}[Finite nets and a countable dense subset]
 Let $(K,d)$ be a nonempty compact metric space.
 Then there exists a countable $D\subseteq K$ such that for every $x\in K$ and $r>0$ there exists $y\in D$ with $d(x,y)<r$.
@@ -87,7 +85,6 @@ Choose $n_j\in I_j$ with $n_j>n_{j-1}$, starting with $n_0=0$.
 {that $(f_{n_j}(x_i))_{j\in\N}$ converges for every $i\in\N$.}
 \end{aproof}
 
-\subsection{Uniform Cauchy estimates on a finite net}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:arzela-ascoli}[Arzelà--Ascoli theorem]\index{Arzelà--Ascoli theorem}
 Let $(K,d)$ be a nonempty compact metric space, let $C(K)$ be the space of continuous functions $K\to\R$, let $\mathcal F\subseteq C(K)$ be uniformly bounded and equicontinuous, and let $d_\infty(f,g)=\sup_{x\in K}|f(x)-g(x)|$ for $f,g\in C(K)$.

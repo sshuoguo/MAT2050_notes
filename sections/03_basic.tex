@@ -1,5 +1,5 @@
-\section{Series, partial sums, and the Cauchy criterion}\label{sec:series-basic}
-\subsection{Partial sums and the term test}
+\section{Convergence criteria}\label{sec:series-basic}
+\subsection{Partial sums and the Cauchy criterion}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:series}[Series and partial sums]\index{series!convergence}
 Let $(a_n)_{n\in\N\cup\{0\}}$ be a real sequence and let $S\in\R$.
@@ -27,7 +27,6 @@ Let $S_n=\sum_{k=0}^n a_k$ and $T_n=\sum_{k=0}^n b_k$.
 \emph{Terms and sums.} If $S_n\to A$, then $a_n=S_n-S_{n-1}\to A-A=0$.
 \argument{the identity $\sum_{k=0}^n(\alpha a_k+\beta b_k)=\alpha S_n+\beta T_n$}{that its limit is $\alpha A+\beta B$ when $T_n\to B$ as well.}
 \end{aproof}
-\subsection{The Cauchy criterion for the tails}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:series-cauchy}[Cauchy criterion for series]\index{Cauchy criterion!series}
 Let $(a_n)_{n\geq0}$ be a real sequence.
@@ -42,7 +41,6 @@ Then $\sum_{n=0}^\infty a_n$ converges if and only if for all $\varepsilon\in(0,
 Let $S_n=\sum_{k=0}^n a_k$. For $m>n$, $S_m-S_n=\sum_{k=n+1}^m a_k$.
 \argument{\cref{thm:cauchy}}{that $S_n$ converges exactly when, for every $\varepsilon\in(0,\infty)$, all these differences satisfy $|S_m-S_n|<\varepsilon$ for $m>n$ sufficiently large. Putting $q=m$ and $p=n+1$ gives the stated tails.}
 \end{aproof}
-\subsection{Geometric, telescoping, and harmonic series}
 \begin{athm}{example}{ex:standard-series}[Geometric, telescoping, and harmonic series]
 Let $r\in\R$.
 Then $\sum_{n=0}^\infty r^n=1/(1-r)$ if $|r|<1$, the series $\sum_{n=0}^\infty r^n$ diverges if $|r|\geq1$, the sum $\sum_{n=1}^\infty 1/[n(n+1)]$ equals $1$, and the partial sums of $\sum_{n=1}^\infty 1/n$ tend to $+\infty$.
@@ -61,7 +59,7 @@ Then $\sum_{n=0}^\infty r^n=1/(1-r)$ if $|r|<1$, the series $\sum_{n=0}^\infty r
 \emph{Harmonic series.} For $1\leq j\leq m$, there are $2^{j-1}$ integers $n$ with $2^{j-1}<n\leq2^j$ and each $1/n\geq2^{-j}$.
 \argument{summing the lower bounds for the blocks}{that $\sum_{n=1}^{2^m}1/n\geq1+m/2\to+\infty$. The partial sums are nondecreasing.}
 \end{aproof}
-\subsection{Absolute convergence and nonnegative terms}
+\subsection{Absolute convergence}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:absolute-series}[Absolute and conditional convergence]\index{absolute convergence}\index{conditional convergence}
 Let $(a_n)_{n\geq0}$ be a real sequence.

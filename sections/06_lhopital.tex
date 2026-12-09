@@ -1,6 +1,6 @@
-\section{Infinite limits and L'Hôpital's rule}\label{sec:lhopital}
+\section{Applications of the mean value theorem}
+\subsection{L'Hôpital's rule}\label{sec:lhopital}
 
-\subsection{Infinite limits at finite points}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:infinite-function-limit}[Infinite function limits]\index{infinite limits!functions}
 Let $E\subseteq\R$, let $E'=\{z\in\R:\forall r\in(0,\infty)\;\exists x\in E\colon 0<|x-z|<r\}$ be its set of accumulation points, let $a\in E'$, let $f\colon E\to\R$, and let $\sigma\in\{-1,1\}$.
@@ -9,7 +9,6 @@ Then we write $\lim_{x\to a,\,x\in E}f(x)=\sigma\infty$ if for all $M>0$ there e
 \end{athm}
 \end{tcolorbox}
 
-\subsection{The quotient form of the Cauchy mean value theorem}
 \begin{athm}{lemma}{lem:secant-ratio}[Nonvanishing derivative and secant ratios]
 Let $a,b\in\R$ with $a<b$, let $f,g\colon(a,b)\to\R$ be differentiable, and assume that for all $t\in(a,b)$ it holds that $g'(t)\neq0$.
 Then $g$ is injective and for all $x,y\in(a,b)$ with $x<y$ there exists $\xi\in(x,y)$ such that
@@ -24,7 +23,6 @@ Fix $x<y$ in $(a,b)$. The mean value theorem gives $\eta\in(x,y)$ with $g(y)-g(x
 \argument{division by $(g(y)-g(x))g'(\xi)\ne0$}{that $(f(y)-f(x))/(g(y)-g(x))=f'(\xi)/g'(\xi)$.}
 \end{aproof}
 
-\subsection{Vanishing numerators and denominators, and unbounded denominators}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:lhopital}[L'Hôpital's rule]\index{L'Hôpital's rule}
 Let $a,b\in\R$ with $a<b$, let $f,g\colon(a,b)\to\R$ be differentiable, let $L\in\Rbar=\R\cup\{-\infty,+\infty\}$, assume that $g'(x)\neq0$ for all $x\in(a,b)$, assume that $\lim_{x\to a+}f'(x)/g'(x)=L$, and assume that either $\lim_{x\to a+}f(x)=\lim_{x\to a+}g(x)=0$ or $\lim_{x\to a+}|g(x)|=+\infty$.

@@ -1,7 +1,6 @@
-\section{Pointwise and uniform convergence}\label{sec:uniform-convergence}
+\section{Uniform convergence}\label{sec:uniform-convergence}
 
-\subsection{Quantifier order and the supremum of the error}
-\subsubsection{Pointwise and uniform definitions}
+\subsection{Pointwise and uniform convergence}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:pointwise-convergence}[Pointwise convergence]\index{convergence!pointwise}
 Let $E$ be a nonempty set, let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$, and let $f\colon E\to\R$.
@@ -24,7 +23,6 @@ Then we write $f_n\rightrightarrows f$ on $E$ and say that $f_n$ converges unifo
 \end{athm}
 \end{tcolorbox}
 
-\subsubsection{The supremum criterion and a moving evaluation point}
 \begin{athm}{definition}{def:sup-norm}[Supremum norm]\index{supremum norm}
 Let $E$ be a nonempty set and let $h\colon E\to\R$.
 Then we write $\|h\|_{\infty,E}=\sup_{x\in E}|h(x)|\in[0,\infty]$ and call this quantity the supremum norm of $h$ when it is finite.
@@ -59,7 +57,6 @@ Then $f_n$ converges pointwise to $f$, the convergence is nonuniform on $[0,\inf
 {that convergence on $[\delta,\infty)$ is uniform.}
 \end{aproof}
 
-\subsection{Uniform Cauchy criterion}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:uniform-cauchy}[Uniform Cauchy criterion]\index{Cauchy criterion!uniform convergence}
 Let $E$ be a nonempty set and let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$.
@@ -75,8 +72,7 @@ Then there exists $f\colon E\to\R$ with $f_n\rightrightarrows f$ uniformly on $E
 \argument{passage to the limit in $m$ with $n\geq N$ fixed}{that for every $x\in E$, $|f_n(x)-f(x)|=\lim_m |f_n(x)-f_m(x)|\leq\varepsilon/2<\varepsilon$.}
 \end{aproof}
 
-\subsection{Interchanging limits and preserving continuity}
-\subsubsection{The limit at an accumulation point}
+\subsection{Uniform limits and continuity}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:uniform-exchange}[Interchange with a limit at a point]\index{interchange of limits}
 Let $(X,d)$ be a metric space, let $E\subseteq X$, let $E'=\{z\in X:\forall r\in(0,\infty)\;\exists x\in E\colon 0<d(x,z)<r\}$ be the set of accumulation points of $E$, let $p\in E'$, let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$, let $f\colon E\to\R$, assume that $f_n\rightrightarrows f$ (uniform convergence on $E$), and assume that for all $n\in\N$ there exists $A_n=\lim_{x\to p,\,x\in E}f_n(x)\in\R$.
@@ -101,7 +97,6 @@ Given $\varepsilon\in(0,\infty)$, fix $n$ with $\|f_n-f\|_{\infty,E}<\varepsilon
 
 Let $f_n(x)=e^{-nx}$ for all $n\in\N$ and $x\in(0,\infty)$. Then $\lim_{n\to\infty}\lim_{x\downarrow0}f_n(x)=1$ and $\lim_{x\downarrow0}\lim_{n\to\infty}f_n(x)=0$.
 
-\subsubsection{Uniform limits of continuous functions}
 \begin{athm}{cor}{cor:uniform-continuity-limit}[Continuity of a uniform limit]
 Let $(X,d)$ be a metric space, let $E\subseteq X$, let $p\in E$, let $f\colon E\to\R$, and let $(f_n)_{n\in\N}$ be a sequence of functions $E\to\R$ continuous at $p$ with $f_n\rightrightarrows f$ uniformly on $E$.
 Then $f$ is continuous at $p$.
@@ -126,7 +121,6 @@ Then $g_n\to0$ pointwise on $[0,1]$ and $\|g_n\|_{\infty,[0,1]}=1/4$ for all $n\
 {that the supremum is $1/4$ for every $n$.}
 \end{aproof}
 
-\subsubsection{Completeness of the space of continuous functions}
 \begin{athm}{definition}{def:continuous-functions}[Space of continuous real functions]\index{space of continuous functions}
 Let $(K,d)$ be a metric space.
 Then we write $C(K)=\{f\colon K\to\R\mid f\text{ is continuous at every }x\in K\}$.

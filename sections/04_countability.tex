@@ -1,5 +1,5 @@
-\section{Countable sets and the Cantor set}\label{sec:countability}
-\subsection{Finite sets, enumerations, unions, and products}
+\section{Countability}\label{sec:countability}
+\subsection{Countable unions and products}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:countability}[Finite and countable sets]\index{countable set}
 Let $A$ be a set.
@@ -50,7 +50,7 @@ Then $A\times B$ is countable and $\Q$ is countably infinite.
 \argument{the surjection $(p,q)\mapsto p/q$ from $\Z\times\N$ onto $\Q$;\cref{prop:countable-subset}}
 {that $\Q$ is countable, and $\N\subseteq\Q$ ensures it is infinite.}
 \end{aproof}
-\subsection{Uncountability by nested intervals}
+\subsection{Uncountability and the Cantor set}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:uncountable}[Uncountability of the real line]\index{uncountability}
 Let $I=[0,1]$.
@@ -67,7 +67,6 @@ Assume for contradiction that $I=\{r_n\colon n\in\N\}$ and let $I_0=I$.
 
 \argument{this contradiction;\cref{prop:countable-subset}}{that both $I$ and $\R$ are uncountable.}
 \end{aproof}
-\subsection{The middle-thirds Cantor set}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:cantor}[Cantor set]\index{Cantor set}
 Let $C_0=[0,1]$, and let $C_{n+1}=\{t/3:t\in C_n\}\cup\{(2+t)/3:t\in C_n\}$ for every integer $n\geq0$.

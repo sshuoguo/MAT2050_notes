@@ -1,6 +1,6 @@
-\section{The multivariable chain rule and the mean value inequality}\label{sec:multivariate-rules}
+\section{Differentiation rules and estimates}\label{sec:multivariate-rules}
 
-\subsection{Composition of derivatives and pullback of a gradient}
+\subsection{The chain rule}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:multivariable-chain}[Chain rule for linear derivatives]\index{chain rule!in several variables}
 Let $n,m,k\in\N$, let $U\subseteq\R^n$ and $V\subseteq\R^m$ be open, let $F\colon U\to V$, let $G\colon V\to\R^k$, let $a\in U$, and assume that $F$ is differentiable at $a$ and $G$ is differentiable at $F(a)$.
@@ -56,8 +56,7 @@ and
 {that $D(G\circ F)(r,\theta)$ has zero angular coordinate and radial coordinate $2r$.}
 \end{aproof}
 
-\subsection{Product rules for gradients, divergence, and the Laplacian}
-\subsubsection{The scalar Leibniz rule}
+\subsection{Products and differential operators}
 \begin{athm}{prop}{prop:gradient-product}[Product rule for gradients]
 Let $n\in\N$, let $U\subseteq\R^n$ be open, let $f,g\colon U\to\R$ be differentiable, and let $x\in U$.
 Then $fg$ is differentiable at $x$ and $\nabla(fg)(x)=g(x)\nabla f(x)+f(x)\nabla g(x)$.
@@ -72,7 +71,6 @@ Let $H(x)=(f(x),g(x))$ and let $p(s,t)=st$ for $(s,t)\in\R^2$.
 {that the gradient has the stated product rule.}
 \end{aproof}
 
-\subsubsection{Divergence of a scalar multiple}
 \begin{athm}{definition}{def:divergence}[Divergence]\index{divergence!vector fields}
 Let $n\in\N$, let $U\subseteq\R^n$ be open, and let $X\colon U\to\R^n$ be differentiable with components $X_1,\ldots,X_n$.
 Then we denote the divergence of $X$ by $\operatorname{div}X$, where $\operatorname{div}X(x)=\sum_{j=1}^n\partial_j X_j(x)$ for every $x\in U$.
@@ -98,7 +96,6 @@ Write $X=(X_1,\ldots,X_n)$. Differentiability of $fX$ follows by applying the sc
 \end{equation}}
 \end{aproof}
 
-\subsubsection{Laplacian of a product and higher partial derivatives}
 \begin{athm}{cor}{cor:laplacian-product}[Product rule for the Laplacian]
 Let $n\in\N$, let $U\subseteq\R^n$ be open, and let $f,g\colon U\to\R$ be twice continuously differentiable.
 Then it holds on $U$ that
@@ -138,7 +135,7 @@ with the inequalities on the summation index interpreted coordinatewise.
 {that the coefficient of $(\partial^\beta f)(\partial^{\alpha-\beta}g)$ is the product of those binomial coefficients.}
 \end{aproof}
 
-\subsection{Operator norm bounds along line segments}
+\subsection{The mean value inequality}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:multivariable-mvt}[Mean value inequality]\index{mean value theorem!several variables}
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $F\colon U\to\R^m$ be differentiable, let $p,q\in U$ with $[p,q]=\{(1-t)p+tq:t\in[0,1]\}\subseteq U$, let $DF(x)$ denote the derivative of $F$ at $x\in U$, let $\|T\|_{\mathrm{op}}=\sup_{\|v\|_2=1}\|Tv\|_2$ for linear $T\colon\R^n\to\R^m$, let $M\in[0,\infty)$, and assume that $\|DF(x)\|_{\mathrm{op}}\leq M$ for all $x\in[p,q]$.

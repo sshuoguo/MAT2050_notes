@@ -1,6 +1,6 @@
-\section{Darboux sums and Riemann--Stieltjes integrability}\label{sec:stieltjes-criteria}
+\section{The Riemann--Stieltjes integral}\label{sec:stieltjes-criteria}
 
-\subsection{Partitions, mesh, and weighted upper and lower sums}
+\subsection{Partitions and Darboux sums}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:stieltjes-partition}[Partition and mesh]\index{partition!of an interval}\index{mesh of a partition}
 Let $a,b\in\R$ with $a<b$, let $n\in\N$, and let $t_0,\ldots,t_n\in[a,b]$ satisfy $a=t_0<t_1<\cdots<t_n=b$.
@@ -26,7 +26,6 @@ and
 \end{athm}
 \end{tcolorbox}
 
-\subsection{Lower and upper integrals}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:darboux-integrals}[Lower and upper Darboux integrals]\index{Darboux integrals}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, let $\mathcal P$ be the set of all partitions of $[a,b]$, and let $L(P,f,\alpha)$ and $U(P,f,\alpha)$ denote the lower and upper Darboux sums for $P\in\mathcal P$.
@@ -76,7 +75,7 @@ Then the constant function $c$ is integrable with $\int_a^b c\,d\alpha=c(\alpha(
 {that each infimum of $f$ is $0$ and each supremum is $1$, so every lower sum is $0$ and every upper sum is $\alpha(b)-\alpha(a)$.}
 \end{aproof}
 
-\subsection{Refinement and bounds for the integrals}
+\subsection{Integrability criteria}
 \begin{athm}{definition}{def:refinement}[Refinement of partitions]
 Let $a,b\in\R$ satisfy $a<b$ and let $P,Q$ be partitions of $[a,b]$.
 Then we call $Q$ a refinement of $P$ if $P\subseteq Q$.
@@ -116,7 +115,6 @@ Write $L_P=L(P,f,\alpha)$ and $U_P=U(P,f,\alpha)$. For any $P,Q$, let $R=P\cup Q
 \argument{taking the supremum in $P$ and then the infimum in $Q$}{that $L_P\leq\sup_{P'}L_{P'}=\underline I_\alpha(f)\leq\overline I_\alpha(f)=\inf_{Q'}U_{Q'}\leq U_Q$.}
 \end{aproof}
 
-\subsection{The Darboux criterion}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:darboux-criterion}[Darboux criterion]\index{Darboux criterion}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f\colon[a,b]\to\R$ be bounded, and let $D(P,f,\alpha)=U(P,f,\alpha)-L(P,f,\alpha)$ be the upper Darboux sum minus the lower sum for each partition $P$ of $[a,b]$.
@@ -137,7 +135,6 @@ Write $L_P=L(P,f,\alpha)$ and $U_P=U(P,f,\alpha)$.
 \argument{the existence of a partition with $U_P-L_P<\varepsilon$ for every $\varepsilon\in(0,\infty)$}{that $\underline I_\alpha(f)=\overline I_\alpha(f)$.}
 \end{aproof}
 
-\subsection{Tagged sums and a common sequence of partitions}
 \begin{athm}{definition}{def:tagged-sum}[Tagged sum]\index{tagged sum}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $f\colon[a,b]\to\R$ be bounded, let $n\in\N$, let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$ with $a=t_0<\cdots<t_n=b$, and let $\xi_i\in[t_{i-1},t_i]$ for all $i\in\{1,\ldots,n\}$.
 Then we call $\xi=(\xi_1,\ldots,\xi_n)$ a choice of tags and denote the tagged sum by
@@ -181,8 +178,7 @@ Conversely, let $(P_n)$ satisfy the convergence property and let $A=\alpha(b)-\a
 
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing with $\alpha(b)>\alpha(a)$, and let $f=\mathbf{1}_{[a,b]\cap\Q}$ on $[a,b]$. Then on every partition of $[a,b]$ the tagged sum of $f$ is $0$ if all tags are irrational and $\alpha(b)-\alpha(a)$ if all tags are rational.
 
-\subsection{Continuous functions and continuous compositions}
-\subsubsection{Uniform continuity and the mesh}
+\subsection{Continuous integrands}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:continuous-integrable}[Integrability of continuous functions]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, and let $f\colon[a,b]\to\R$ be continuous.
@@ -202,7 +198,6 @@ Choose a partition $P$ whose longest interval has length less than $\delta$. Wri
 The Darboux criterion now gives integrability.
 \end{aproof}
 
-\subsubsection{Oscillation estimates for compositions}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-composition}[Continuous composition]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$ with $m\leq M$, assume that $f(t)\in[m,M]$ for all $t\in[a,b]$, and let $\varphi\colon[m,M]\to\R$ be continuous.

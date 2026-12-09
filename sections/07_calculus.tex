@@ -1,7 +1,6 @@
-\section{The fundamental theorem, integration by parts, and substitution}\label{sec:integral-calculus}
+\section{Fundamental theorem and change of variables}\label{sec:integral-calculus}
 
-\subsection{The two parts of the fundamental theorem of calculus}
-\subsubsection{Differentiating an indefinite integral}
+\subsection{The fundamental theorem of calculus}
 We use $\int_x^x f(t)\,dt=0$ and $\int_y^x f(t)\,dt=-\int_x^y f(t)\,dt$ for $x<y$.
 
 \begin{tcolorbox}[resultbox]
@@ -37,7 +36,6 @@ Then $f$ is discontinuous at $s$ and $F'(s)=0$.
 {that $\int_a^x f(t)\,dt=0$ for all $x\in[a,b]$, hence $F'(s)=0$.}
 \end{aproof}
 
-\subsubsection{Evaluating an integral with a primitive}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:fundamental-integral}[Evaluation by a primitive]\index{fundamental theorem of calculus!evaluation}
 Let $a,b\in\R$ with $a<b$, let $f\in\mathcal R[a,b]$ be Riemann integrable, let $F\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, and assume that $F'(t)=f(t)$ for all $t\in(a,b)$.
@@ -56,8 +54,7 @@ Let $P=\{t_0,\ldots,t_n\}$ be any partition. For every $i$ choose $\xi_i\in(t_{i
 Taking the supremum of the lower sums and the infimum of the upper sums gives the claimed equality.
 \end{aproof}
 
-\subsection{Ordinary and Stieltjes integration by parts}
-\subsubsection{The product rule for ordinary integration}
+\subsection{Integration by parts}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:ordinary-parts}[Ordinary integration by parts]\index{integration by parts!Riemann}
 Let $a,b\in\R$ with $a<b$, let $F,G\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, let $f,g\in\mathcal R[a,b]$ be Riemann integrable, and assume that $F'(t)=f(t)$ and $G'(t)=g(t)$ for all $t\in(a,b)$.
@@ -78,7 +75,6 @@ Then $Fg,fG\in\mathcal R[a,b]$ and
 \argument{linearity}{that rearrangement yields the stated formula.}
 \end{aproof}
 
-\subsubsection{Stieltjes integration by parts for nondecreasing functions}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-parts}[Stieltjes integration by parts]\index{integration by parts!Stieltjes}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be continuous and nondecreasing, let $\beta\colon[a,b]\to\R$ be nondecreasing, and let $\mathcal R_\gamma[a,b]$ denote the class of real functions Riemann--Stieltjes integrable with respect to a nondecreasing $\gamma\colon[a,b]\to\R$.
@@ -111,8 +107,7 @@ Then $\beta\in\mathcal R_\alpha[a,b]$, $\alpha\in\mathcal R_\beta[a,b]$, and
 {that the telescoping value equals the sum of the two integrals.}
 \end{aproof}
 
-\subsection{Change of variable}
-\subsubsection{Transforming the integrator and partition}
+\subsection{Change of variables}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:stieltjes-substitution}[Stieltjes change of variable]\index{change of variable!Stieltjes}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $A,B\in\R$ with $A<B$, let $\varphi\colon[A,B]\to[a,b]$ be continuous, strictly increasing, and surjective, and let $f\in\mathcal R_\alpha[a,b]$.
@@ -131,7 +126,6 @@ Let $g=f\circ\varphi$ and $\beta=\alpha\circ\varphi$. For any partition $Q=\{u_0
 Taking the supremum of the first identity and the infimum of the second over all corresponding partitions gives $\underline I_\beta(g)=\underline I_\alpha(f)=\overline I_\alpha(f)=\overline I_\beta(g)$.
 \end{aproof}
 
-\subsubsection{Ordinary substitution and the derivative factor}
 \begin{athm}{cor}{cor:ordinary-substitution}[Ordinary substitution]\index{change of variable!Riemann}
 Let $a,b,A,B\in\R$ with $a<b$ and $A<B$, let $\varphi\colon[A,B]\to[a,b]$ be continuous, strictly increasing, surjective, and differentiable on $(A,B)$, let the Riemann integrable function $w\in\mathcal R[A,B]$ satisfy $w(t)=\varphi'(t)$ for all $t\in(A,B)$, and let $f\in\mathcal R[a,b]$ be Riemann integrable.
 Then $(f\circ\varphi)w\in\mathcal R[A,B]$ and

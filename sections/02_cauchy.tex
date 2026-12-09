@@ -1,5 +1,5 @@
-\section{Cauchy sequences and rational approximation}\label{sec:cauchy}
-\subsection{Cauchy criterion and completeness}
+\section{Completeness and real powers}\label{sec:cauchy}
+\subsection{The Cauchy criterion}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:cauchy}[Cauchy sequence]\index{Cauchy sequence}
 Let $(u_n)_{n\in\N}$ be a real sequence.
@@ -54,7 +54,6 @@ Fix $p\in\N$.
 
 \argument{the choice $m=4n$}{that $|u_m-u_n|=\sqrt n\geq1$ for every $n\in\N$. Thus no Cauchy threshold works for $\varepsilon=1$.}
 \end{aproof}
-\subsection{An iteration converging to the square root of two}
 Set $g(t)=t/2+1/t$ for $t>0$, $x_1=1$, and $x_{n+1}=g(x_n)$.
 \begin{athm}{lemma}{lem:newton-estimate}[Invariant interval and contraction]
 Let $g\colon(0,\infty)\to\R$ satisfy $g(t)=t/2+1/t$ for all $t>0$, and let $(x_n)_{n\in\N}$ satisfy $x_1=1$ and $x_{n+1}=g(x_n)$ for all $n\in\N$.
@@ -88,7 +87,6 @@ Solving a prospective fixed-point equation does not prove convergence:
 $z_{n+1}=1/z_n$, $z_1=2$, alternates between $2$ and $1/2$ even though
 the equation $z=1/z$ has positive solution $1$.
 
-\subsection{Rational sequences approximating a real number}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:rational-approx}[Rational approximation of every real number]
 Let $x\in\R$.

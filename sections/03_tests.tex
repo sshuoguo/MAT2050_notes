@@ -1,5 +1,4 @@
-\section{Convergence tests and the radius of a power series}\label{sec:series-tests}
-\subsection{Comparison of eventually nonnegative terms}
+\subsection{Comparison, root, and ratio tests}\label{sec:series-tests}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:comparison}[Comparison test]\index{comparison test}
 Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, and assume that there exists $N_0\in\N$ such that for all $n\geq N_0$ it holds that $0\leq a_n\leq b_n$.
@@ -16,7 +15,6 @@ Then convergence of $\sum_{n=0}^\infty b_n$ implies convergence of $\sum_{n=0}^\
 For $0<p\leq1$, $n^{-p}\geq n^{-1}$, so $\sum n^{-p}$ diverges.
 For real $p$, the inequality follows by approximating $p$ by rational
 exponents and using the construction in \cref{sec:powers}.
-\subsection{Root limsup and the boundary value one}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:root-test}[Root test]\index{root test}
 Let $(a_n)_{n\geq0}$ be a real sequence, let $u_n=|a_n|^{1/n}$ for $n\geq1$, and let $\alpha=\limsup_{n\to\infty}u_n=\inf_{N\geq1}\sup_{n\geq N}u_n$ in $[0,+\infty]$.
@@ -46,7 +44,6 @@ Then $\limsup_{n\to\infty}a_n^{1/n}=\limsup_{n\to\infty}b_n^{1/n}=1$, $\sum_{n=1
 \argument{\cref{ex:standard-series}}{that the two series have the stated convergence behaviour.}
 \end{aproof}
 
-\subsection{Ratio test and its asymmetry}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:ratio-test}[Ratio test]\index{ratio test}
 Let $(a_n)_{n\geq0}$ be a real sequence, let $N_0\in\N$, assume that $a_n\ne0$ for $n\geq N_0$, let $r_n=|a_{n+1}/a_n|$ for $n\geq N_0$, and assume that $\limsup_{n\to\infty}r_n=\inf_{N\geq N_0}\sup_{n\geq N} r_n <1$.
@@ -82,7 +79,8 @@ For $k\geq1$ the pair of terms sums to $3\cdot4^{-k}$.
 
 \argument{the two successive ratios $a_{2k}/a_{2k-1}=2$ and $a_{2k+1}/a_{2k}=1/8$}[plural]{that the supremum of every ratio tail is $2$.}
 \end{aproof}
-\subsection{Radius of convergence}\label{sec:power-series}
+\section{Power series}\label{sec:power-series}
+\subsection{The radius of convergence}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:power-series}[Power series]\index{power series}
 Let $(c_n)_{n\geq0}$ be a real sequence and let $z\in\R$.

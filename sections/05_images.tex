@@ -1,6 +1,5 @@
-\section{Continuous images, extrema, and intermediate values}\label{sec:continuous-images}
-\subsection{Compact images and extreme values}
-\subsubsection{Continuity preserves compactness}
+\section{Continuous images}\label{sec:continuous-images}
+\subsection{Compactness and extrema}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:compact-image}[Continuous image of a compact set]
 Let $K$ be a compact metric space, let $(Y,d_Y)$ be a metric space, and let $f\colon K\to Y$ be continuous.
@@ -24,7 +23,6 @@ Then there exists $M\in[0,\infty)$ such that $|f(x)|\leq M$ for all $x\in K$.
 \argument{\cref{thm:compact-image,thm:compact-closed-bounded}}[plural]
 {that $f(K)$ is bounded in $\R$.}
 \end{aproof}
-\subsubsection{Attainment of minima and maxima}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:evt}[Extreme value theorem]\index{extreme value theorem}
 Let $K$ be a nonempty compact metric space and let $f\colon K\to\R$ be continuous.
@@ -42,8 +40,7 @@ The domain $(0,1)$ is bounded but not compact.
 On it, $1/x$ is continuous and unbounded, while $x$ is bounded and
 continuous but attains neither its infimum nor its supremum.
 The extreme value theorem asserts existence, not uniqueness, of optimizers.
-\subsection{Connected images and intermediate values}
-\subsubsection{Continuity preserves connectedness}
+\subsection{Connectedness and intermediate values}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:connected-image}[Continuous image of a connected set]
 Let $E$ be a connected metric space, let $(Y,d_Y)$ be a metric space, and let $f\colon E\to Y$ be continuous.
@@ -55,7 +52,6 @@ Then $f(E)$ is connected.
 Suppose $(U,V)$ separates $f(E)$. Regard $f$ as a continuous map from $E$ onto the subspace $f(E)$. Then $A=f^{-1}(U)$ and $B=f^{-1}(V)$ are open in $E$ and nonempty.
 \argument{the preimage identities}[plural]{that $A\cap B=f^{-1}(U\cap V)=\varnothing$ and $A\cup B=f^{-1}(U\cup V)=E$. This would separate the connected space $E$.}
 \end{aproof}
-\subsubsection{The intermediate value theorem and zeros}
 \begin{athm}{cor}{cor:ivt}[Intermediate value theorem]\index{intermediate value theorem}
 Let $E$ be a connected metric space, let $f\colon E\to\R$ be continuous, let $a,b\in E$, and let $c\in[\min\{f(a),f(b)\},\max\{f(a),f(b)\}]$.
 Then there exists $p\in E$ such that $f(p)=c$.

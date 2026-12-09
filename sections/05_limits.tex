@@ -1,8 +1,7 @@
-\section{Function limits and continuity in metric spaces}\label{sec:function-limits}
-Throughout this part $(X,d_X)$ and $(Y,d_Y)$ are metric spaces,
+\section{Limits and continuity}\label{sec:function-limits}
+Throughout this chapter $(X,d_X)$ and $(Y,d_Y)$ are metric spaces,
 $E\subseteq X$, and $f:E\to Y$, unless another domain or codomain is specified.
-\subsection{Punctured limits and continuity at a point}
-\subsubsection{Limits on a punctured domain and uniqueness}
+\subsection{Limits and continuity at a point}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:function-limit}[Limit at a limit point]\index{limits!functions}
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $E'=\{z\in X:\forall r\in(0,\infty)\;\exists x\in E\colon 0<d_X(x,z)<r\}$ be the set of accumulation points of $E$, let $f\colon E\to Y$, let $p\in E'$, and let $\ell\in Y$.
@@ -32,7 +31,6 @@ Suppose $\ell_1,\ell_2$ are limits and $D=d_Y(\ell_1,\ell_2)>0$. For $i=1,2$ cho
 \end{equation}}
 This contradiction gives uniqueness, and existence is a hypothesis.
 \end{aproof}
-\subsubsection{Continuity at isolated points and limit points}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:continuity}[Continuity at a point]\index{continuity!pointwise}
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, and let $f\colon E\to Y$.
@@ -70,7 +68,6 @@ Suppose $f$ is continuous at $p$ and $x_n\to p$ in $E$. Fix $\varepsilon\in(0,\i
 Conversely, if $f$ is discontinuous at $p$, fix $\varepsilon_0>0$ witnessing failure of continuity.
 \argument{the failure at radius $1/n$}{that for every $n$ there is $x_n\in E$ with $d_X(x_n,p)<1/n$ and $d_Y(f(x_n),f(p))\geq\varepsilon_0$. This sequence violates the sequential condition.}
 \end{aproof}
-\subsection{Examples and the role of the domain}
 \begin{athm}{example}{ex:function-limits}[Elementary limits and path tests]
 Let $f(t)=t^2$ for all $t\in\R$, let $g$ equal $f$ on $\R\setminus\{0\}$ with $g(0)=1$, and let $h\colon\R^2\to\R$ satisfy $h(0,0)=0$ and $h(u,v)=uv/(u^2+v^2)$ for all $(u,v)\neq(0,0)$.
 Then $f$ is continuous, $\lim_{t\to0}g(t)=0\neq g(0)$, and $h$ vanishes on the coordinate axes and is discontinuous at $(0,0)$.

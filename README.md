@@ -6,17 +6,17 @@ and subject index.
 
 ## Topic order
 
-| Part | Topics |
+| Chapter | Topics |
 | --- | --- |
-| I | Real numbers, order, and completeness |
-| II | Sequences, Cauchy criterion, and real powers |
-| III | Infinite series, convergence tests, and rearrangements |
-| IV | Countability, metric spaces, compactness, and connectedness |
-| V | Limits, continuity, extensions, and discontinuities |
-| VI | Differentiation on intervals, L’Hôpital’s rule, and Taylor’s theorem |
-| VII | Riemann and Riemann–Stieltjes integration |
-| VIII | Function sequences, series, Arzelà–Ascoli, and polynomial approximation |
-| IX | Multivariable differentiation, contractions, and the inverse function theorem |
+| 1 | Real numbers, order, and completeness |
+| 2 | Sequences, Cauchy criterion, and real powers |
+| 3 | Infinite series, convergence tests, and rearrangements |
+| 4 | Countability, metric spaces, compactness, and connectedness |
+| 5 | Limits, continuity, extensions, and discontinuities |
+| 6 | Differentiation on intervals, L’Hôpital’s rule, and Taylor’s theorem |
+| 7 | Riemann and Riemann–Stieltjes integration |
+| 8 | Function sequences, series, Arzelà–Ascoli, and polynomial approximation |
+| 9 | Multivariable differentiation, contractions, and the inverse function theorem |
 
-The linked contents show parts, sections, subsections, and subsubsections.
+The linked contents list chapters, sections, and subsections.
 The notes include the proof of the Riemann rearrangement theorem.

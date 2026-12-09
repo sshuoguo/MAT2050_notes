@@ -1,6 +1,6 @@
-\part{Real numbers and completeness}\label{ch:reals}
+\chapter{Real Numbers}\label{ch:reals}
 
-\section{Order, absolute value, and distance}\label{sec:order}
+\section{Order and absolute value}\label{sec:order}
 \subsection{Number systems and order}
 We write $\N=\{1,2,\ldots\}$ and $\N_0=\{0,1,2,\ldots\}$. We use $\N\subsetneq\Z\subsetneq\Q\subsetneq\R$ and $\Q=\{p/q\colon p\in\Z,\ q\in\N\}$.
 The ordered-field axioms of $\R$ are assumed.
@@ -36,7 +36,7 @@ Suppose $x^2=2$. Write $|x|=p/q$ with $p,q\in\N$ and $\gcd(p,q)=1$.
 \argument{the equation $p^2=2q^2$}{that $p=2k$ for some $k\in\N$, whence $q^2=2k^2$ and $q$ is even as well. This contradicts $\gcd(p,q)=1$.}
 \end{aproof}
 
-\subsection{Absolute values and triangle inequalities}
+\subsection{Absolute value and distance}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:absolute}[Absolute value]\index{absolute value}
 Let $x\in\R$.
@@ -110,8 +110,8 @@ Then it holds for all $\sigma\in\{-1,1\}$ that $\bigl||x|-|y|\bigr|\leq |x+\sigm
 \end{aproof}
 
 %\clearpage
-\section{Bounds, suprema, and the completeness axiom}\label{sec:completeness}
-\subsection{Bounds versus extrema}
+\section{Completeness of the real line}\label{sec:completeness}
+\subsection{Bounds and the least-upper-bound property}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:bounds}[Upper and lower bounds]\index{bounded set!in the real line}
 Let $A\subseteq\R$ and let $M,m\in\R$.
@@ -138,7 +138,6 @@ $(-\infty,0]$ & none in $\R$ & none & $0$ & $0$\\ \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Completeness and approximation from inside}
 \begin{axiom}[Least-upper-bound property]\label{ax:complete}\index{completeness!least-upper-bound property}
 Let $A\subseteq\R$ be nonempty and bounded above.
 Then there exists $s\in\R$ such that $s=\sup A$.
@@ -191,9 +190,7 @@ Conversely, fix a single $a\in A$ with these inequalities. If $a<s$, take $\vare
 \argument{substitution into the strict lower bound}{that $a=s-\varepsilon<a$, a contradiction. Thus $a=s=\max A$.}
 \end{aproof}
 
-
-\section{Constructing positive roots}\label{sec:roots}
-\subsection{Existence of the positive square root of two}
+\subsection{Positive roots}\label{sec:roots}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sqrt2}[Existence of the positive square root of two]\index{square root of two}
 Let $A$ be the set given by $A=\{x\in[0,\infty)\colon x^2<2\}$.
@@ -218,7 +215,6 @@ Assume next that $s^2>2$ and let $h\in(0,\min\{s/2,(s^2-2)/(2s)\})$.
 \argument{the two contradictions;strict monotonicity of the square on $(0,\infty)$}
 {that $s$ is the unique positive square root of $2$.}
 \end{aproof}
-\subsection{Positive integer roots and the product formula}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:integer-roots}[Positive integer roots]\index{roots!positive integer}
 Let $k\in\N$ and let $c,d\in(0,\infty)$.
@@ -257,9 +253,8 @@ If $u^k>c$, let $h\in(0,\min\{1,u/2,(u^k-c)/C\})$.
 %Only algebra and order are used, so continuity is not assumed in constructing
 %these numbers.}
 
-
-\section{Archimedean property, integer part, and density}\label{sec:density}
-\subsection{Archimedean property and the floor function}
+\section{The Archimedean property and density}\label{sec:density}
+\subsection{Integer parts}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:archimedean}[Archimedean property]\index{Archimedean property}
 Let $x\in(0,\infty)$ and let $y\in\R$.
@@ -285,7 +280,7 @@ Choose $N\in\N$ with $N>|a|$ and let $F=\{k\in\Z:-N\leq k\leq a\}$. This is a fi
 
 \argument{the integer gap $m<k\Rightarrow m+1\leq k$}{that two distinct integers cannot both satisfy these bounds.}
 \end{aproof}
-\subsection{Rational and irrational approximation}
+\subsection{Density of the rationals and irrationals}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:rational-density}[Density of the rational numbers]\index{density!of rational numbers}
 Let $a,b\in\R$ and assume that $a<b$.

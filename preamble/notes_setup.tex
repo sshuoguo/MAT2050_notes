@@ -5,20 +5,26 @@
 \usepackage{booktabs,longtable,array,needspace}
 \makeindex[title={Subject index},intoc,columns=3]
 \usepackage{bookmark}
-\setcounter{tocdepth}{3}
-\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+% The title and contents share the opening page of the notes.
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \section*{\contentsname}%
+  \@starttoc{toc}%
+}
+\makeatother
 \setlength{\emergencystretch}{2em}
 \hypersetup{pdftitle={Notes in Mathematical Analysis},pdfauthor={Shuo Guo},
   bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
 \crefname{prop}{Proposition}{Propositions}
 \crefname{cor}{Corollary}{Corollaries}
-\crefname{part}{Part}{Parts}
+\crefname{chapter}{Chapter}{Chapters}
 \theoremstyle{definition}
 \newtheorem{axiom}[theorem]{Axiom}
 % Use the same resultbox style as Kolmogrov_1.tex.
 \tcbset{resultbox/.style={colback=white!95!gray,colframe=black,boxrule=0.5pt,sharp corners,enhanced,breakable=false,frame code={\draw[black,line width=0.5pt] (frame.south west) rectangle (frame.north east);}}}
 % Reserve room for each heading and the opening lines of the section.
-\AddToHook{cmd/part/before}{\Needspace{18\baselineskip}}
 \AddToHook{cmd/section/before}{\Needspace{10\baselineskip}}
 \newcommand{\strategy}[1]{\par\noindent\textbf{Idea.} #1\par}
 \newcommand{\caution}[1]{\par\noindent\textbf{Keep in mind.} #1\par}

@@ -1,6 +1,6 @@
-\section{Uniform approximation by polynomials}\label{sec:weierstrass-approximation}
+\section{Polynomial approximation}\label{sec:weierstrass-approximation}
 
-\subsection{Normalized polynomial kernels and concentration}
+\subsection{Polynomial kernels}
 \begin{athm}{lemma}{lem:polynomial-kernel}[Concentration of normalized powers]
 Let $c_n=(\int_{-1}^1(1-t^2)^n\,dt)^{-1}$ and $Q_n(t)=c_n(1-t^2)^n$ for all $n\in\N$ and $t\in[-1,1]$.
 Then $Q_n\geq0$, $\int_{-1}^1 Q_n(t)\,dt=1$, and for all $\delta\in(0,1)$ and $n\in\N$ it holds that
@@ -56,7 +56,6 @@ Let $\varepsilon\in(0,\infty)$, let $M=\sup_{\R}|g|$, and choose $\delta\in(0,1)
 \argument{geometric decay of the last term}{that $\|P_n-f\|_{\infty,[0,1]}<\varepsilon$ for all sufficiently large $n$.}
 \end{aproof}
 
-\subsection{Approximation of a nondifferentiable function}
 \begin{athm}{example}{ex:polynomial-derivative-failure}[Polynomial approximations to the absolute value]
 Let $(P_n)_{n\in\N}$ be a sequence of polynomials converging uniformly to the absolute-value function on $[-1,1]$.
 Then $(P_n')_{n\in\N}$ has no uniformly convergent subsequence on $(-1,1)$.

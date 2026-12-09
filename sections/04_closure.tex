@@ -1,5 +1,4 @@
-\section{Boundedness, convergence, closure, and density}\label{sec:closure}
-\subsection{Bounded sets and finite unions}
+\subsection{Boundedness, convergence, and density}\label{sec:closure}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-bounded}[Bounded subset]\index{bounded set!in a metric space}
 Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_R(p)=\{x\in X:d(x,p)<R\}$ for $p\in X$ and $R>0$.
@@ -20,8 +19,6 @@ If every $A_i$ is empty, the union is empty. Otherwise fix $p\in X$. For each no
 
 \argument{the inclusions $B\subseteq A\subseteq B_R(p)$ and $\{x\}\subseteq B_1(x)$}[plural]{that subsets of bounded sets are bounded, and so are finite unions of singletons.}
 \end{aproof}
-\subsection{Metric convergence, closure, and density}
-\subsubsection{Metric convergence}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-convergence}[Metric convergence]\index{convergence!in a metric space}
 Let $(X,d)$ be a metric space, let $(x_n)_{n\in\N}$ be a sequence in $X$, and let $x\in X$.
@@ -29,7 +26,6 @@ Then we write $x_n\to x$ in $X$ if for all $\varepsilon\in(0,\infty)$ there exis
 \end{athm}
 \end{tcolorbox}
 
-\subsubsection{Sequential characterization of closure and closedness}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-closure}[Sequential characterization of closure]
 Let $(X,d)$ be a metric space, let $A\subseteq X$, let $\overline A$ be its closure in $X$, and let $p\in X$.
@@ -44,7 +40,6 @@ Then $p\in\overline A$ if and only if there exists a sequence $(p_n)_{n\in\N}$ i
 \emph{From a sequence to balls.} Suppose $p_n\in A$ and $p_n\to p$. Given $r>0$, choose $N$ with $d(p_N,p)<r$.
 \argument{membership of $p_N$ in $A\cap B_r(p)$}{that every such ball meets $A$, hence $p\in\overline A$.}
 \end{aproof}
-\subsubsection{Sequences converging to an accumulation point}
 \begin{athm}{prop}{prop:sequential-derived}[Sequential characterization of accumulation points]
 Let $(X,d)$ be a metric space, let $A\subseteq X$, let $A'$ be the set of accumulation points of $A$ in $X$, and let $p\in X$.
 Then $p\in A'$ if and only if there is a sequence $(x_n)_{n\in\N}$ in $A\setminus\{p\}$ such that $x_n\to p$.
@@ -57,7 +52,6 @@ Suppose $p\in A'$. For every $n\in\N$, choose $x_n\in A$ with $0<d(x_n,p)<1/n$.
 Conversely, suppose $x_n\to p$ with every $x_n\in A\setminus\{p\}$. Given $r>0$, take $n$ with $d(x_n,p)<r$.
 \argument{$x_n\ne p$}{that $0<d(x_n,p)<r$. This holds for every $r>0$, hence $p\in A'$.}
 \end{aproof}
-\subsubsection{Closed sets and sequence limits}
 \begin{athm}{cor}{cor:sequential-closed}[Sequential characterization of closedness]
 Let $(X,d)$ be a metric space and let $A\subseteq X$.
 Then $A$ is closed if and only if for every sequence $(x_n)_{n\in\N}$ in $A$ and every $x\in X$ with $x_n\to x$ it holds that $x\in A$.
@@ -66,7 +60,6 @@ Then $A$ is closed if and only if for every sequence $(x_n)_{n\in\N}$ in $A$ and
 \begin{aproof}
 \argument{\cref{thm:sequential-closure}}{that the stated property is equivalent to $\overline A\subseteq A$, hence to $\overline A=A$.}
 \end{aproof}
-\subsubsection{Density and sequential approximation}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:dense}[Dense subset]\index{density!in a metric space}
 Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $\overline A$ be the closure of $A$ in $X$.
@@ -83,7 +76,6 @@ Then $A$ is dense in $X$ if and only if for every $x\in X$ there exists a sequen
 \argument{\cref{thm:sequential-closure} for every $x\in X$}{that the stated property is equivalent to $\overline A=X$.}
 \end{aproof}
 For a singleton $A=\{p\}$ the constant sequence $x_n=p$ gives $p\in\overline A$, whereas $A\setminus\{p\}=\varnothing$ gives $A'=\varnothing$.
-\subsection{Coordinates and equivalent Euclidean metrics}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:coordinate-convergence}[Convergence in coordinates]
 Let $m\in\N$, let $(x_n)_{n\in\N}$ be a sequence in $\R^m$, let $x\in\R^m$, and let $d_\infty(u,v)=\max_{1\leq i\leq m}|u_i-v_i|$ for all $u,v\in\R^m$.

@@ -1,5 +1,5 @@
-\section{Open covers and compactness}\label{sec:compact}
-\subsection{The open-cover definition}
+\section{Compactness}\label{sec:compact}
+\subsection{Open covers and compact sets}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:compact}[Open cover and compact set]\index{compactness!open covers}
 Let $(X,d)$ be a metric space and let $K\subseteq X$.
@@ -13,7 +13,6 @@ The empty set is covered by the empty subfamily.
 The interval $(0,1)$ is not compact, since
 $\{(1/n,1):n\geq2\}$ covers it but every finite subfamily misses
 sufficiently small positive points.
-\subsection{Closedness, boundedness, and inheritance}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:compact-closed-bounded}[Compact sets are closed and bounded]
 Let $(X,d)$ be a metric space and let $K\subseteq X$ be compact.
@@ -48,7 +47,6 @@ Let $(G_i)_{i\in I}$ be an open cover of $F$. Since $F$ is closed, $X\setminus F
  F\subseteq K\cap F\subseteq F\cap\bigl((X\setminus F)\cup\bigcup_{i\in J}G_i\bigr)\subseteq\bigcup_{i\in J}G_i.
 \end{equation}}
 \end{aproof}
-\subsection{Heine--Borel in the real line}
 \begin{athm}{lemma}{lem:interval-compact}[Compactness of a closed bounded interval]
 Let $a,b\in\R$ and assume that $a\leq b$.
 Then $[a,b]$ is compact in $\R$ with its usual metric.

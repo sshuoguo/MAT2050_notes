@@ -1,5 +1,5 @@
-\section{Metrics, neighbourhoods, and points of a set}\label{sec:metric-topology}
-\subsection{Metrics and open balls}
+\section{Metric topology}\label{sec:metric-topology}
+\subsection{Metrics and balls}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric}[Metric space]\index{metric space}
 Let $X$ be a set and let $d\colon X\times X\to[0,\infty)$.
@@ -46,8 +46,7 @@ When $v\neq0$, let $t=\langle u,v\rangle/\|v\|_2^2$.
 \argument{the norm inequality;symmetry and positive definiteness of the formula for distance}
 {that $(u,v)\mapsto\|u-v\|_2$ is a metric, with the usual real and complex distances in dimensions one and two.}
 \end{aproof}
-\subsection{Interior, closure, and types of points}\label{sec:types-of-points}
-\subsubsection{Interior and exterior}
+\subsection{Interior, closure, and boundary}\label{sec:types-of-points}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:interior}[Interior and interior points]\index{interior}\index{interior point}
@@ -73,8 +72,6 @@ and call its elements exterior points of $A$.
 \end{athm}
 \end{tcolorbox}
 
-\subsubsection{Closure and accumulation points}
-
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:closure}[Closure and adherent points]\index{closure}\index{adherent point}
 Let $(X,d)$ be a metric space and let $A\subseteq X$.
@@ -98,8 +95,6 @@ and call its elements accumulation points (or limit points) of $A$.
 \textnormal{(cf.~Def.~\ref{def:metric})}
 \end{athm}
 \end{tcolorbox}
-
-\subsubsection{Boundary and isolated points}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:boundary}[Boundary and boundary points]\index{boundary}\index{boundary point}
@@ -161,7 +156,6 @@ $\interior A=(1,2)$, $\overline A=\{0\}\cup[1,2]$,
 $A'=[1,2]$, and $\partial A=\{0,1,2\}$.
 The point $0$ is adherent, isolated, and on the boundary, but is not a
 limit point. Membership in $A$ and being a limit point are independent.
-\subsection{Open and closed sets}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:open-closed}[Open and closed sets]\index{open set}\index{closed set}
 Let $(X,d)$ be a metric space, let $A\subseteq X$, let $\interior A$ be its interior, and let $\overline A$ be its closure in $X$.
