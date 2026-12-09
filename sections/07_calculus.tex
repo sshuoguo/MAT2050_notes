@@ -16,7 +16,7 @@ Let $M=\sup_{t\in[a,b]}|f(t)|$. For every $u,v\in[a,b]$ with $u<v$ the order bou
 \begin{equation}
  |F(v)-F(u)|=\left|\int_u^v f(t)\,dt\right|\leq M(v-u).
 \end{equation}
-Fix a continuity point $x\in(a,b)$ and let $\varepsilon\in(0,\infty)$. Let $\delta\in(0,\infty)$ be such that for every $t\in[a,b]$ with $|t-x|<\delta$ it holds that $|f(t)-f(x)|<\varepsilon/2$. For every $h\in\R$ with $0<|h|<\delta$ and $x+h\in[a,b]$ let $u_h=\min\{x,x+h\}$ and $v_h=\max\{x,x+h\}$.
+Let $x\in(a,b)$ be a point at which $f$ is continuous, and let $\varepsilon\in(0,\infty)$. Let $\delta\in(0,\infty)$ be such that for every $t\in[a,b]$ with $|t-x|<\delta$ it holds that $|f(t)-f(x)|<\varepsilon/2$. For every $h\in\R$ with $0<|h|<\delta$ and $x+h\in[a,b]$ let $u_h=\min\{x,x+h\}$ and $v_h=\max\{x,x+h\}$.
 \argument{the integral estimate applied to $f-f(x)$}{that
 \begin{equation}
  \left|\frac{F(x+h)-F(x)}{h}-f(x)\right|\leq\frac{1}{|h|}\int_{u_h}^{v_h}|f(t)-f(x)|\,dt\leq\varepsilon/2<\varepsilon.
@@ -29,7 +29,8 @@ Then $f$ is discontinuous at $s$ and $F'(s)=0$.
 (cf. \cref{def:riemann-integrability,def:indicator})
 \end{athm}
 \begin{aproof}
-\argument{$f(s)=1$;the punctured limit of $f$ at $s$ equal to zero}
+For every $r\in(0,\infty)$ let $t=s+\min\{r,b-s\}/2$. Then $t\in(s,b)$, $|t-s|<r$, and $|f(t)-f(s)|=1$.
+\argument{failure of the continuity implication at $\varepsilon=1/2$}
 {that $f$ is discontinuous at $s$.}
 
 \argument{\cref{ex:single-point-integrability,thm:stieltjes-interval-additivity,prop:stieltjes-order}}[plural]
@@ -55,7 +56,7 @@ Such points exist by \cref{cor:mvt} applied to $F$ on each subinterval.
 \begin{equation}
  L(P,f)\leq\sum_{i=1}^{n} f(\xi_i)(t_i-t_{i-1})=F(b)-F(a)\leq U(P,f),
 \end{equation} where the sums use the identity integrator.}
-Taking the supremum of the lower sums and the infimum of the upper sums gives the claimed equality.
+Since the partition was arbitrary, $\underline I(f)=\sup_P L(P,f)\leq F(b)-F(a)\leq\inf_P U(P,f)=\overline I(f)$. Both endpoint values equal $\int_a^b f(t)\,dt$ by the assumed integrability.
 \end{aproof}
 
 \subsection{Integration by parts}
@@ -76,7 +77,7 @@ Then $Fg,fG\in\mathcal R[a,b]$ and
 \argument{\cref{thm:derivative-algebra,thm:fundamental-integral} for $FG$}[plural]
 {that $\int_a^b (fG+Fg)(t)\,dt=F(b)G(b)-F(a)G(a)$.}
 
-\argument{linearity}{that rearrangement yields the stated formula.}
+\argument{linearity and subtraction of $\int_a^b F(t)g(t)\,dt$ from both sides}{that $\int_a^b f(t)G(t)\,dt=F(b)G(b)-F(a)G(a)-\int_a^b F(t)g(t)\,dt$.}
 \end{aproof}
 
 \begin{tcolorbox}[resultbox]
@@ -107,8 +108,9 @@ Then $\beta\in\mathcal R_\alpha[a,b]$, $\alpha\in\mathcal R_\beta[a,b]$, and
 \end{split}
 \end{equation}}
 
-\argument{the bounds on each integral by its lower and upper sums;the existence of partitions with both gaps arbitrarily small}
-{that the telescoping value equals the sum of the two integrals.}
+Let $I=\int_a^b\beta\,d\alpha$, $J=\int_a^b\alpha\,d\beta$, and $T=\alpha(b)\beta(b)-\alpha(a)\beta(a)$. Let $\varepsilon\in(0,\infty)$. By the Darboux criterion let $P$ satisfy $D(P,\alpha,\beta)<\varepsilon/2$. Its other gap is equal to this one.
+\argument{the telescoping identity and the two Darboux bounds}{that $|T-(I+J)|\leq |U(P,\beta,\alpha)-I|+|L(P,\alpha,\beta)-J|\leq2D(P,\alpha,\beta)<\varepsilon$.}
+Since $\varepsilon$ was arbitrary, $T=I+J$.
 \end{aproof}
 
 \subsection{Change of variables}
@@ -123,7 +125,7 @@ Then $f\circ\varphi\in\mathcal R_{\alpha\circ\varphi}[A,B]$ and
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $g=f\circ\varphi$ and $\beta=\alpha\circ\varphi$. Let $n\in\N$ and let $Q=\{u_0,\ldots,u_n\}$ be a partition of $[A,B]$ with $A=u_0<\cdots<u_n=B$. For every $i\in\{0,\ldots,n\}$ let $t_i=\varphi(u_i)$, and let $P=\{t_0,\ldots,t_n\}$. As $\varphi$ is a strictly increasing bijection, this is a bijection between the two partition families.
+Let $g=f\circ\varphi$ and $\beta=\alpha\circ\varphi$. Let $n\in\N$ and let $Q=\{u_0,\ldots,u_n\}$ be a partition of $[A,B]$ with $A=u_0<\cdots<u_n=B$. For every $i\in\{0,\ldots,n\}$ let $t_i=\varphi(u_i)$, and let $P=\{t_0,\ldots,t_n\}$. Conversely, for every partition $P=\{t_0,\ldots,t_n\}$ of $[a,b]$ the points $u_i=\varphi^{-1}(t_i)$ satisfy $A=u_0<\cdots<u_n=B$ and give the unique partition mapped to $P$. Thus the correspondence is bijective.
 For every $i\in\{1,\ldots,n\}$ it holds that $\varphi([u_{i-1},u_i])=[t_{i-1},t_i]$.
 \argument{these identities}[plural]{that $g$ on the first interval and $f$ on the second have identical infima and suprema.}
 
@@ -144,7 +146,7 @@ Then $(f\circ\varphi)w\in\mathcal R[A,B]$ and
 {that $f\circ\varphi$ is integrable with respect to $\varphi$ and its integral is $\int_a^b f(x)\,dx$.}
 
 \argument{\cref{thm:differentiable-integrator} for $\varphi$ with derivative extension $w$}
-{that this integral equals the displayed ordinary integral.}
+{that $(f\circ\varphi)w$ is Riemann integrable and $\int_A^B(f\circ\varphi)\,d\varphi=\int_A^B f(\varphi(y))w(y)\,dy$.}
 \end{aproof}
 
 \begin{athm}{example}{ex:square-substitution}[The substitution $x=y^2$]
@@ -154,6 +156,6 @@ Then $\int_0^1 f(x)\,dx=\int_0^1 2y f(y^2)\,dy$.
 \end{athm}
 \begin{aproof}
 For every $y\in[0,1]$ let $\varphi(y)=y^2$ and $w(y)=2y$.
-\argument{\cref{cor:ordinary-substitution} applied to $\varphi$ and $w$}
-{that the identity holds.}
+For every $0\leq u<v\leq1$ it holds that $\varphi(v)-\varphi(u)=(v-u)(v+u)>0$. For every $t\in[0,1]$ we have $\varphi(\sqrt t)=t$, and $\varphi'(y)=w(y)$ on $(0,1)$. The continuous functions $f$ and $w$ are integrable.
+\argument{\cref{cor:ordinary-substitution} with these data}{that $\int_0^1 f(x)\,dx=\int_0^1 2y f(y^2)\,dy$.}
 \end{aproof}

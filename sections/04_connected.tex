@@ -24,7 +24,7 @@ Write $B^A_r(p)=A\cap B^X_r(p)$ for the ball in the restricted metric.
  U\subseteq A\cap V=\bigcup_{p\in U}B^A_{r_p}(p)\subseteq U.
 \end{equation}}
 
-\emph{Reverse direction.} Let $U=A\cap V$ with $V$ open in $X$. For $p\in U$, take $r>0$ with $B^X_r(p)\subseteq V$.
+\emph{Reverse direction.} Let $U=A\cap V$ with $V$ open in $X$. For every $p\in U$ let $r\in(0,\infty)$ satisfy $B^X_r(p)\subseteq V$, using $p\in V$ and openness of $V$.
 \argument{intersection with $A$}{that $p\in B^A_r(p)\subseteq A\cap V=U$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
@@ -40,7 +40,7 @@ Write a relatively open set of $A$ as $A\cap V$ with $V$ open in $X$. Since $K\s
 \begin{equation}
  K\subseteq\bigcup_{i\in J}V_i\iff K\subseteq\bigcup_{i\in J}(A\cap V_i).
 \end{equation}
-\argument{the same equivalence for the whole family}{that a cover in $X$ restricts to a cover in $A$, and every relative cover is obtained in this way. The equivalence for finite $J$ transfers a finite subcover in either direction.}
+\argument{the same equivalence for the whole family}{that any open cover $(V_i)_{i\in I}$ in $X$ gives the relative cover $(A\cap V_i)_{i\in I}$, and for every relative open cover $(U_i)_{i\in I}$ we may take open $V_i\subseteq X$ with $U_i=A\cap V_i$ by \cref{prop:relative-open}. In both cases the displayed equivalence transfers the same finite $J\subseteq I$ from one cover to the other.}
 \end{aproof}
 For $A=[0,1)$, the set $[0,1/2)=A\cap(-1,1/2)$ is open in $A$
 but not in $\R$. The set $A$ itself is both open and closed in $A$,
@@ -79,6 +79,6 @@ Then $A$ is connected if and only if it is an interval.
 If $s\in U$, then $s<b$. Let $r\in(0,\infty)$ satisfy $(s-r,s+r)\cap A\subseteq U$.
 \argument{the choice $t=s+\frac12\min\{r,b-s\}$}{that $t\in U\cap[a,b]$ and $t>s$, a contradiction.}
 
-If $s\in V$, let $r\in(0,\infty)$ satisfy $(s-r,s+r)\cap A\subseteq V$.
+If $s\in V$, then $s\ne a$ since $a\in U$ and $U\cap V=\varnothing$. By relative openness let $r\in(0,\infty)$ satisfy $(s-r,s+r)\cap A\subseteq V$.
 \argument{the supremum property}{that some $u\in U\cap[a,b]$ has $s-r<u\leq s$, so $u\in U\cap V$, also a contradiction.}
 \end{aproof}

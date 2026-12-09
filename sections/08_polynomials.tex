@@ -24,7 +24,7 @@ Let $n\in\N$. For every $t\in(-1,1)$ it holds that $(1-t^2)^n>0$.
 
 Let $\delta\in(0,1)$. For every $t\in[-1,1]$ with $|t|\geq\delta$ it holds that $Q_n(t)\leq c_n(1-\delta^2)^n$.
 \argument{this bound}
-{that the two tail integrals are at most $2c_n(1-\delta^2)^n\leq(3\sqrt n/2)(1-\delta^2)^n$.}
+{that the sum of the two integrals is at most their combined interval length $2(1-\delta)$ times $c_n(1-\delta^2)^n$, hence at most $2c_n(1-\delta^2)^n\leq(3\sqrt n/2)(1-\delta^2)^n$.}
 \end{aproof}
 
 \subsection{The Weierstrass approximation theorem}
@@ -57,7 +57,8 @@ Let $\varepsilon\in(0,\infty)$, let $M=\sup_{\R}|g|$, and let $\delta\in(0,1)$ b
  |P_n(x)-f(x)|\leq\varepsilon/2+3M\sqrt n(1-\delta^2)^n .
 \end{equation}}
 
-\argument{geometric decay of the last term}{that there exists $N\in\N$ such that for every $n\in\N$ with $n\geq N$ it holds that $\|P_n-f\|_{\infty,[0,1]}<\varepsilon$.}
+Let $q=1-\delta^2\in(0,1)$ and $b=q^{-1}-1>0$. For every $n\in\N$, Bernoulli's inequality gives $q^n\leq(1+nb)^{-1}$. Let $N\in\N$ satisfy $N>(6M/(b\varepsilon))^2$.
+\argument{$3M\sqrt n\,q^n\leq3M/(b\sqrt n)$}{that for every $n\in\N$ with $n\geq N$ and every $x\in[0,1]$ the error is at most $\varepsilon/2+3M/(b\sqrt N)<\varepsilon$.}
 \end{aproof}
 
 \begin{athm}{example}{ex:polynomial-derivative-failure}[Polynomial approximations to the absolute value]
@@ -66,6 +67,6 @@ Then $(P_n')_{n\in\N}$ has no uniformly convergent subsequence on $(-1,1)$.
 (cf. \cref{def:function-convergence})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:uniform-derivatives} with the anchor $x_0=0$ along any subsequence;failure of differentiability of $|x|$ at zero}
-{that uniform convergence of the derivatives of a subsequence is impossible.}
+Suppose there is a strictly increasing $(n_j)$ for which $P_{n_j}'$ converges uniformly on $(-1,1)$. Then $P_{n_j}(0)\to0$. By \cref{thm:uniform-derivatives} the limit of $P_{n_j}$ is differentiable at $0$. The pointwise limit of this subsequence is $x\mapsto |x|$.
+\argument{the quotients $|h|/h=-1$ for $h<0$ and $|h|/h=1$ for $h>0$}{that this function has unequal one-sided derivatives at $0$, a contradiction.}
 \end{aproof}

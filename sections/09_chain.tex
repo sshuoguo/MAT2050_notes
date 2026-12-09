@@ -9,17 +9,23 @@ Then $G\circ F$ is differentiable at $a$ and $D(G\circ F)(a)=DG(F(a))\,DF(a)$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $b=F(a)$, $A=DF(a)$, $B=DG(b)$, and $v=F(a+h)-b$. Write $v=Ah+r(h)$ and $G(b+v)-G(b)=Bv+s(v)$, where $r(h)=o(\|h\|_2)$, $s(v)=o(\|v\|_2)$, and $s(0)=0$.
-Let $C=1+\|A\|_{\mathrm{op}}$.
-\argument{the bound $\|v\|_2\leq\|A\|_{\mathrm{op}}\|h\|_2+\|r(h)\|_2$}{that $\|v\|_2\leq C\|h\|_2$ near zero, so $v\to0$.}
-
-\argument{substitution into the outer expansion}{that
+Let $b=F(a)$, $A=DF(a)$, $B=DG(b)$ and $C=1+\|A\|_{\mathrm{op}}$. Let $H=\{h\in\R^n:a+h\in U\}$ and $W=\{v\in\R^m:b+v\in V\}$. For every $h\in H$ let $v(h)=F(a+h)-b$ and $r(h)=v(h)-Ah$. For every $v\in W$ let $s(v)=G(b+v)-G(b)-Bv$. Then $r(0)=s(0)=0$.
+Let $\varepsilon\in(0,\infty)$. By differentiability of $F$, let $\rho\in(0,\infty)$ satisfy
 \begin{equation}
- G(F(a+h))-G(F(a))-BAh=B r(h)+s(v).
+ (\forall h\in H)\quad
+ \|h\|_2<\rho\ \Longrightarrow\
+ \|r(h)\|_2\leq\min\{1,\varepsilon/(2(1+\|B\|_{\mathrm{op}}))\}\|h\|_2 .
+\end{equation}
+By differentiability of $G$, let $\sigma\in(0,\infty)$ satisfy $(\forall v\in W)(\|v\|_2<\sigma\Rightarrow\|s(v)\|_2\leq\varepsilon\|v\|_2/(2C))$. Let $\delta=\min\{\rho,\sigma/C\}$.
+\argument{$v(h)=Ah+r(h)$}{that for every $h$ with $a+h\in U$ and $\|h\|_2<\delta$ it holds that $\|v(h)\|_2\leq C\|h\|_2<\sigma$.}
+Thus the second bound applies to $v=v(h)$, including $v(h)=0$.
+\argument{the identity $G(F(a+h))-G(b)-BAh=B r(h)+s(v(h))$}{that for every such $h$ it holds that
+\begin{equation}
+ \|G(F(a+h))-G(b)-BAh\|_2
+ \leq\|B\|_{\mathrm{op}}\|r(h)\|_2+\frac{\varepsilon}{2C}\|v(h)\|_2
+ \leq \varepsilon\|h\|_2 .
 \end{equation}}
-
-For any $\varepsilon\in(0,\infty)$, small $h$ gives $\|s(v)\|_2\leq\varepsilon\|v\|_2\leq C\varepsilon\|h\|_2$, including when $v=0$.
-\argument{the estimate $\|B r(h)\|_2\leq\|B\|_{\mathrm{op}}\|r(h)\|_2$}{that both terms on the right are $o(\|h\|_2)$, so the derivative is $BA$.}
+Since $\varepsilon$ was arbitrary, \cref{def:frechet-derivative} gives $D(G\circ F)(a)=BA$.
 \end{aproof}
 
 \begin{athm}{cor}{cor:gradient-chain}[Chain rule for a scalar outer function]
@@ -33,7 +39,7 @@ For any $h\in\R^n$, write the derivative of a scalar function as an inner produc
 \begin{equation}
  D(\varphi\circ F)(x)h=\langle\nabla\varphi(F(x)),DF(x)h\rangle=\langle DF(x)^{\mathsf T}\nabla\varphi(F(x)),h\rangle.
 \end{equation}}
-For every $h\in\R^n$ the two inner products agree. Hence their representing vectors agree.
+Let $w=\nabla(\varphi\circ F)(x)-DF(x)^{\mathsf T}\nabla\varphi(F(x))$. For every $h\in\R^n$ the identity gives $\langle w,h\rangle=0$. Substitution of $h=w$ gives $\|w\|_2^2=0$, hence $w=0$.
 \end{aproof}
 
 \begin{athm}{example}{ex:polar-chain}[Jacobian of polar coordinates]
@@ -50,7 +56,8 @@ and
 (cf. \cref{def:frechet-derivative})
 \end{athm}
 \begin{aproof}
-\argument{the coordinate partial derivatives;\cref{prop:jacobian-components,thm:continuous-partials}}
+For every $(r,\theta)$ in the domain the radial partial is $(\cos\theta,\sin\theta)$ and the angular partial is $(-r\sin\theta,r\cos\theta)$. Both are continuous on the domain.
+\argument{these columns;\cref{prop:jacobian-components,thm:continuous-partials}}
 {that the matrix for $DF(r,\theta)$ holds.}
 
 \argument{the identity $G(F(r,\theta))=r^2$;\cref{thm:multivariable-chain}}
@@ -71,7 +78,7 @@ For every $z\in U$ let $H(z)=(f(z),g(z))$, and for every $(s,t)\in\R^2$ let $p(s
 {that the rows of $DH$ are $Df,Dg$, and $Dp(s,t)=\begin{pmatrix}t&s\end{pmatrix}$.}
 
 \argument{\cref{thm:multivariable-chain} for $p\circ H$;transposition}
-{that the gradient has the stated product rule.}
+{that for every $h\in\R^n$ it holds that $D(fg)(x)h=g(x)Df(x)h+f(x)Dg(x)h$. Evaluation at the standard basis vectors gives $\nabla(fg)(x)=g(x)\nabla f(x)+f(x)\nabla g(x)$.}
 \end{aproof}
 
 \begin{tcolorbox}[resultbox]
@@ -98,7 +105,7 @@ Then it holds on $U$ that $\operatorname{div}(fX)=\nabla f\cdot X+f\,\operatorna
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $X=(X_1,\ldots,X_n)$. Differentiability of $fX$ follows by applying the scalar product rule to each component $fX_j$.
+Write $X=(X_1,\ldots,X_n)$. For every $x\in U$ and every $j\in\{1,\ldots,n\}$ the scalar product rule gives $\partial_j(fX_j)(x)=\partial_j f(x)X_j(x)+f(x)\partial_j X_j(x)$. All components are differentiable by \cref{prop:gradient-product,prop:jacobian-components}.
 \argument{the coordinate product rule}{that
 \begin{equation}
  \operatorname{div}(fX)=\sum_{j=1}^{n}\bigl((\partial_j f)X_j+f\,\partial_j X_j\bigr)=\nabla f\cdot X+f\,\operatorname{div}X.
@@ -121,7 +128,7 @@ and
 \argument{\cref{prop:divergence-product} with $X=\nabla g$}{that the first identity holds.}
 
 \argument{linearity of divergence;\cref{prop:gradient-product,prop:divergence-product}}
-{that the divergence of $g\nabla f+f\nabla g$ yields the second identity.}
+{that $\Delta(fg)=\operatorname{div}(g\nabla f)+\operatorname{div}(f\nabla g)=\nabla g\cdot\nabla f+g\Delta f+\nabla f\cdot\nabla g+f\Delta g$ at every $x\in U$.}
 \end{aproof}
 
 \begin{tcolorbox}[resultbox]
@@ -142,7 +149,8 @@ with the inequalities on the summation index interpreted coordinatewise.
 \argument{\cref{prop:gradient-product} at each application of a coordinate derivative}
 {that each term is obtained by assigning every successive derivative to one of the two factors, in the order of application.}
 
-\argument{the $\binom{\alpha_j}{\beta_j}$ choices of the $\beta_j$ derivatives falling on $f$ in coordinate $j$}[plural]
+For every $\beta$ with $0\leq\beta\leq\alpha$ and every $j\in\{1,\ldots,n\}$, the subset of $\{1,\ldots,\alpha_j\}$ acting on $f$ has cardinality $\beta_j$. There are $\binom{\alpha_j}{\beta_j}$ such subsets, independently for every $j$. When $|\alpha|=0$ the sole summand is $fg$.
+\argument{multiplication of these finite counts}
 {that the coefficient of $(\partial^\beta f)(\partial^{\alpha-\beta}g)$ is the product of those binomial coefficients.}
 \end{aproof}
 
@@ -156,7 +164,7 @@ Then $\|F(q)-F(p)\|_2\leq M\|q-p\|_2$.
 \end{tcolorbox}
 \begin{aproof}
 For every $t\in[0,1]$ let $\gamma(t)=p+t(q-p)$ and $g(t)=F(\gamma(t))$. Then $g$ is continuous on $[0,1]$.
-\argument{the chain rule}{that for $0<t<1$, $g'(t)=DF(\gamma(t))(q-p)$ and $\|g'(t)\|_2\leq M\|q-p\|_2$.}
+\argument{the chain rule}{that for every $t\in(0,1)$ it holds that $g'(t)=DF(\gamma(t))(q-p)$ and $\|g'(t)\|_2\leq\|DF(\gamma(t))\|_{\mathrm{op}}\|q-p\|_2\leq M\|q-p\|_2$, since $\gamma(t)\in[p,q]$.}
 
 \argument{the vector mean value inequality on $[0,1]$}{that for some $\xi\in(0,1)$,
 \begin{equation}
@@ -170,7 +178,7 @@ Then for every $p,q\in C$ it holds that $\|F(q)-F(p)\|_2\le M\|q-p\|_2$.
 (cf. \cref{def:operator-norm,def:lipschitz})
 \end{athm}
 \begin{aproof}
-For every $p,q\in C$ it holds that $[p,q]\subseteq C$.
+Let $p,q\in C$. For every $t\in[0,1]$ the hypothesis gives $(1-t)p+tq\in C$, so $[p,q]\subseteq C\subseteq U$. For every $z\in[p,q]$ it follows that $\|DF(z)\|_{\mathrm{op}}\leq M$.
 \argument{this inclusion;\cref{thm:multivariable-mvt}}
 {that for every $p,q\in C$ it holds that $\|F(q)-F(p)\|_2\leq M\|q-p\|_2$.}
 \end{aproof}

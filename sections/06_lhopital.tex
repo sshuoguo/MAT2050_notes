@@ -4,7 +4,7 @@
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:infinite-function-limit}[Infinite function limits]\index{infinite limits!functions}
 Let $E\subseteq\R$, let $E'=\{z\in\R:\forall r\in(0,\infty)\;\exists x\in E\colon 0<|x-z|<r\}$ be its set of accumulation points, let $a\in E'$, let $f\colon E\to\R$, and let $\sigma\in\{-1,1\}$.
-Then we write $\lim_{x\to a,\,x\in E}f(x)=\sigma\infty$ if for every $M\in(0,\infty)$ there exists $\delta>0$ such that for all $x\in E$ with $0<|x-a|<\delta$ it holds that $\sigma f(x)>M$, and write an infinite right- or left-hand limit if the same condition holds on $E\cap(a,\infty)$ or $E\cap(-\infty,a)$, respectively, and $a$ is a limit point of the corresponding set.
+Then we write $\lim_{x\to a,\,x\in E}f(x)=\sigma\infty$ if for every $M\in(0,\infty)$ there exists $\delta\in(0,\infty)$ such that for all $x\in E$ with $0<|x-a|<\delta$ it holds that $\sigma f(x)>M$, and write an infinite right- or left-hand limit if the same condition holds on $E\cap(a,\infty)$ or $E\cap(-\infty,a)$, respectively, and $a$ is a limit point of the corresponding set.
 (cf. \cref{def:derived-set})
 \end{athm}
 \end{tcolorbox}
@@ -19,7 +19,7 @@ Then $g$ is injective and for all $x,y\in(a,b)$ with $x<y$ there exists $\xi\in(
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Fix $x<y$ in $(a,b)$. The mean value theorem gives $\eta\in(x,y)$ with $g(y)-g(x)=g'(\eta)(y-x)\ne0$. Thus $g$ is injective.
+Let $x,y\in(a,b)$ satisfy $x<y$. The mean value theorem gives $\eta\in(x,y)$ with $g(y)-g(x)=g'(\eta)(y-x)\ne0$. Thus $g$ is injective.
 \argument{\cref{thm:cauchy-mvt}}{that for some $\xi\in(x,y)$, $(f(y)-f(x))g'(\xi)=(g(y)-g(x))f'(\xi)$.}
 
 \argument{division by $(g(y)-g(x))g'(\xi)\ne0$}{that $(f(y)-f(x))/(g(y)-g(x))=f'(\xi)/g'(\xi)$.}
@@ -33,35 +33,24 @@ Then there exists $r\in(0,b-a)$ such that for every $x\in(a,a+r)$ it holds that 
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{injectivity of $g$ in \cref{lem:secant-ratio}}
-{that $g$ has at most one zero and is nonzero on some interval $(a,a+r)$.}
+By \cref{lem:secant-ratio}, $g$ is injective. If $g$ has no zero let $r=(b-a)/2$; if $z\in(a,b)$ satisfies $g(z)=0$ let $r=(z-a)/2$. In either case $(\forall x\in(a,a+r))\ g(x)\ne0$. For distinct $x,y\in(a,a+r)$ let $Q(x,y)=(f(x)-f(y))/(g(x)-g(y))$. By \cref{lem:secant-ratio}, for every such pair there exists $\xi$ strictly between $x$ and $y$ with $Q(x,y)=f'(\xi)/g'(\xi)$.
 
-Let $Q(x,y)=[f(x)-f(y)]/[g(x)-g(y)]$ for distinct $x,y\in(a,a+r)$.
-\argument{\cref{lem:secant-ratio}}{that any bound for $f'/g'$ on a right neighbourhood of $a$ holds for $Q(x,y)$ when both points lie in that neighbourhood.}
+\emph{The zero-over-zero case.} Assume $f(t),g(t)\to0$ as $t\downarrow a$. For every $x\in(a,a+r)$ it holds that $\lim_{y\downarrow a}Q(x,y)=f(x)/g(x)$, since $g(x)\ne0$. Suppose $L\in\R$ and let $\varepsilon\in(0,\infty)$. Let $s\in(0,r)$ satisfy $(\forall t\in(a,a+s))\ |f'(t)/g'(t)-L|<\varepsilon/2$.
+\argument{the secant identity}{that for every $x\in(a,a+s)$ and every $y\in(a,x)$ it holds that $|Q(x,y)-L|<\varepsilon/2$.}
+For every $x\in(a,a+s)$, taking $y\downarrow a$ gives $|f(x)/g(x)-L|\leq\varepsilon/2<\varepsilon$. If $L=+\infty$, for every $T\in(0,\infty)$ let $s\in(0,r)$ satisfy $(\forall t\in(a,a+s))\ f'(t)/g'(t)>T+1$. For every $a<y<x<a+s$ we have $Q(x,y)>T+1$, hence $f(x)/g(x)\geq T+1>T$ on $(a,a+s)$.
 
-\emph{The two limits are zero.}
-\argument{the limit $Q(x,y)\to f(x)/g(x)$ when $x$ is fixed and $y\to a+$}
-{that a bound $|Q(x,y)-L|<\varepsilon/2$ implies $|f(x)/g(x)-L|\leq\varepsilon/2$ when $L$ is finite, and a bound $Q(x,y)>T+1$ implies $f(x)/g(x)\geq T+1$ when $L=+\infty$.}
-
-\argument{the preceding bounds and the limit of $f'/g'$}[plural]{that $f/g\to L$ in these two cases.}
-
-\emph{The denominator has unbounded magnitude in the limit.}
-\argument{rearrangement of the equality $f(x)-f(y)=[g(x)-g(y)]Q(x,y)$}
-{that for every $x,y\in(a,a+r)$ with $x<y$ it holds that
+\emph{The case $|g(x)|\to+\infty$.} For every $a<x<y<a+r$ the definition of $Q$ gives
 \begin{equation}\llabel{eq:fixed-point}
- \frac{f(x)}{g(x)}
- =\left(1-\frac{g(y)}{g(x)}\right)Q(x,y)+\frac{f(y)}{g(x)}.
+ \frac{f(x)}{g(x)}=\left(1-\frac{g(y)}{g(x)}\right)Q(x,y)+\frac{f(y)}{g(x)} .
+\end{equation}
+Suppose $L\in\R$, let $\varepsilon\in(0,\infty)$, and let $s\in(0,r)$ satisfy $(\forall t\in(a,a+s))\ |f'(t)/g'(t)-L|<\varepsilon/4$. Let $y=a+s/2$ and let $M=1+|g(y)|+2|f(y)-Lg(y)|/\varepsilon$. By $|g(x)|\to+\infty$, let $\delta\in(0,y-a)$ satisfy $(\forall x\in(a,a+\delta))\ |g(x)|>M$. For every such $x$ it holds that $|Q(x,y)-L|<\varepsilon/4$.
+\argument{\lref{eq:fixed-point} after subtraction of $L$}{that for every $x\in(a,a+\delta)$ it holds that
+\begin{equation}
+ \left|f(x)/g(x)-L\right|
+ \leq (1+|g(y)/g(x)|)\,|Q(x,y)-L|+
+ \frac{|f(y)-Lg(y)|}{|g(x)|}<\varepsilon .
 \end{equation}}
-
-For finite $L$ and given $\varepsilon\in(0,\infty)$, fix $y$ sufficiently close to $a$ that $|Q(x,y)-L|<\varepsilon/4$ whenever $a<x<y$.
-\argument{\lref{eq:fixed-point};$|g(x)|\to+\infty$}
-{that when $x$ is sufficiently close to $a$, the factor $1-g(y)/g(x)$ has absolute value less than $2$ and the error $|f(y)-Lg(y)|/|g(x)|$ is less than $\varepsilon/2$, so $|f(x)/g(x)-L|<\varepsilon$.}
-
-If $L=+\infty$, let $T\in(0,\infty)$ and let $y\in(a,b)$ be such that for every $x\in(a,y)$ it holds that $Q(x,y)>2(T+1)$.
-\argument{\lref{eq:fixed-point};$|g(x)|\to+\infty$}
-{that for $x$ sufficiently close to $a$ the factor exceeds $1/2$ and the last term exceeds $-1$, so $f(x)/g(x)>T$.}
-
-\argument{the result for $-f$ and $g$ when $L=-\infty$}{that the negative infinite case holds in both denominator regimes.}
+If $L=+\infty$, let $T\in(0,\infty)$, let $s\in(0,r)$ satisfy $(\forall t\in(a,a+s))\ f'(t)/g'(t)>2(T+1)$, and let $y=a+s/2$. Let $\delta\in(0,y-a)$ satisfy $(\forall x\in(a,a+\delta))\ |g(x)|>1+2|g(y)|+|f(y)|$. For every such $x$, $Q(x,y)>2(T+1)$, $1-g(y)/g(x)>1/2$, and $f(y)/g(x)>-1$. Substitution in \lref{eq:fixed-point} gives $f(x)/g(x)>(T+1)-1=T$. If $L=-\infty$, the already proved positive-infinite case applied to $-f$ gives $(-f)/g\to+\infty$, hence $f/g\to-\infty$ in both regimes.
 \end{aproof}
 
 For a left-hand limit, replace $f(t)$ and $g(t)$ by $f(-t)$ and $g(-t)$ on the reflected interval. A two-sided limit at a finite point follows if the two one-sided results agree.

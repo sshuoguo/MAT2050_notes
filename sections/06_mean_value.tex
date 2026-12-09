@@ -6,7 +6,7 @@ Then there exists $\xi\in(a,b)$ such that $h'(\xi)=0$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $c=h(a)=h(b)$. If $h$ is constant, take $\xi=(a+b)/2$. Otherwise there is $t\in(a,b)$ with $h(t)>c$ or $h(t)<c$.
+Let $c=h(a)=h(b)$. If $h$ is constant, let $\xi=(a+b)/2\in(a,b)$. For every $t\in[a,b]\setminus\{\xi\}$ the quotient $(h(t)-h(\xi))/(t-\xi)$ is zero, so $h'(\xi)=0$. Otherwise there is $t\in(a,b)$ with $h(t)>c$ or $h(t)<c$.
 \argument{the extreme value theorem}{that in the first case a maximizer $\xi$ has $h(\xi)\geq h(t)>c$ and lies in $(a,b)$. In the second case a minimizer has $h(\xi)\leq h(t)<c$ and also lies in $(a,b)$.}
 
 \argument{\cref{thm:fermat}}{that $h'(\xi)=0$ in either case.}
@@ -23,7 +23,7 @@ Then there exists $\xi\in(a,b)$ such that
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $A=f(b)-f(a)$ and $B=g(b)-g(a)$. Let $H(t)=A(g(t)-g(a))-B(f(t)-f(a))$ on $[a,b]$.
+Write $A=f(b)-f(a)$ and $B=g(b)-g(a)$. For every $t\in[a,b]$ let $H(t)=A(g(t)-g(a))-B(f(t)-f(a))$. The linear-combination rules give continuity on $[a,b]$, and for every $t\in(a,b)$ they give $H'(t)=Ag'(t)-Bf'(t)$.
 \argument{the endpoint values $H(a)=0$ and $H(b)=AB-BA=0$}[plural]{that Rolle's theorem gives $\xi\in(a,b)$ with $H'(\xi)=0$.}
 
 \argument{differentiation of $H$}{that $0=Ag'(\xi)-Bf'(\xi)$, which gives the identity without dividing by either derivative.}
@@ -39,7 +39,7 @@ Then there exists $\xi\in(a,b)$ such that $f(b)-f(a)=f'(\xi)(b-a)$.
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:cauchy-mvt} with the identity map $g\colon[a,b]\to\R$, $t\mapsto t$}
-{that the required $\xi$ exists.}
+{that there exists $\xi\in(a,b)$ such that $(f(b)-f(a))\cdot 1=(b-a)f'(\xi)$, since $g(b)-g(a)=b-a$ and $g'(\xi)=1$.}
 \end{aproof}
 \begin{athm}{cor}{cor:zero-derivative}[Zero derivative and equal derivatives]
 Let $I\subseteq\R$ be an open interval, let $f,g\colon I\to\R$ be differentiable, and assume that for all $x\in I$ it holds that $f'(x)=g'(x)$.
@@ -51,7 +51,7 @@ For every $s,t\in I$ with $s<t$ apply \cref{thm:derivative-algebra,cor:mvt} to $
 \argument{the resulting derivative and mean value identities}[plural]
 {that $(f-g)(t)-(f-g)(s)=(f-g)'(\xi)(t-s)=0$ for some $\xi\in(s,t)$.}
 
-\argument{the choice $g=0$}{that the special case holds.}
+If $f'=0$ on $I$, let $g\colon I\to\R$ be the constant zero function. \argument{$(\forall t\in I)\ g'(t)=0=f'(t)$}{that $f=f-g$ is constant.}
 \end{aproof}
 If the functions extend continuously to finite endpoints, the constant
 difference extends to those endpoints as well.
@@ -70,5 +70,5 @@ Then for all $s,t\in I$ it holds that $|f(s)-f(t)|\leq M|s-t|$, and $f$ is unifo
 Let $s,t\in I$ satisfy $s<t$. By \cref{cor:mvt}, let $\xi\in(s,t)$ satisfy $f(t)-f(s)=f'(\xi)(t-s)$.
 \argument{the derivative bound}{that $|f(t)-f(s)|=|f'(\xi)|(t-s)\leq M|t-s|$. By symmetry, for every $s,t\in I$ it holds that $|f(t)-f(s)|\leq M|t-s|$.}
 
-\argument{the choice $\delta=\varepsilon/(M+1)$}{that $|s-t|<\delta$ implies $|f(s)-f(t)|\leq M\delta<\varepsilon$.}
+Let $\varepsilon\in(0,\infty)$ and let $\delta=\varepsilon/(M+1)$. \argument{the Lipschitz bound}{that for every $s,t\in I$ with $|s-t|<\delta$ it holds that $|f(s)-f(t)|\leq M\delta<\varepsilon$.}
 \end{aproof}

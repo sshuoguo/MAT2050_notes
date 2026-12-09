@@ -4,7 +4,7 @@ In this section $I\subseteq\R$ is a nonempty open interval and $f:I\to\R$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:one-sided}[One-sided limits]\index{one-sided limits}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $p\in I$, let $L\in\R$, and let $\sigma\in\{-1,1\}$.
-Then we write $f(p+)=L$ when $\sigma=1$ and $f(p-)=L$ when $\sigma=-1$ if for all $\varepsilon\in(0,\infty)$ there exists $\delta>0$ such that for all $x\in I$ with $0<\sigma(x-p)<\delta$ it holds that $|f(x)-L|<\varepsilon$.
+Then we write $f(p+)=L$ when $\sigma=1$ and $f(p-)=L$ when $\sigma=-1$ if for all $\varepsilon\in(0,\infty)$ there exists $\delta\in(0,\infty)$ such that for all $x\in I$ with $0<\sigma(x-p)<\delta$ it holds that $|f(x)-L|<\varepsilon$.
 (cf. \cref{def:function-limit})
 \end{athm}
 \end{tcolorbox}
@@ -16,11 +16,11 @@ Then $\lim_{x\to p}f(x)=L$ if and only if $f(p-)=f(p+)=L$, and $f$ is continuous
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{restriction of the two-sided estimate to either side}{that a limit $L$ yields the two one-sided limits $L$.}
+Assume $\lim_{x\to p}f(x)=L$ and let $\varepsilon\in(0,\infty)$. Let $\delta\in(0,\infty)$ satisfy $(\forall x\in I)(0<|x-p|<\delta\Rightarrow|f(x)-L|<\varepsilon)$. Restricting $x$ to $(p-\delta,p)\cap I$ and to $(p,p+\delta)\cap I$ gives the two one-sided estimates.
 
-\argument{the minimum of the two one-sided radii at each accuracy}{that equal one-sided limits give the two-sided limit.}
-
-\argument{\cref{def:continuity} at $p$}{that continuity is equivalent to the two-sided limit equalling $f(p)$.}
+Conversely, assume both one-sided limits equal $L$ and let $\varepsilon\in(0,\infty)$. Let $\delta_-,\delta_+>0$ satisfy $(\forall x\in I)(0<p-x<\delta_-\Rightarrow|f(x)-L|<\varepsilon)$ and $(\forall x\in I)(0<x-p<\delta_+\Rightarrow|f(x)-L|<\varepsilon)$. Let $\delta=\min\{\delta_-,\delta_+\}$.
+\argument{the alternatives $x<p$ and $x>p$}{that for every $x\in I$ with $0<|x-p|<\delta$ it holds that $|f(x)-L|<\varepsilon$.}
+For $L=f(p)$ the bound also holds at $x=p$ because $|f(p)-f(p)|=0$. By \cref{def:continuity} this gives the assertion about continuity.
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:discontinuity-types}[Types of discontinuity]\index{discontinuity!removable}\index{discontinuity!jump}\index{discontinuity!second kind}
@@ -61,8 +61,8 @@ Let $x\in I$ and let $L$ be the supremum of the values to its left.
 \argument{\cref{prop:sup-approx};monotonicity}
 {that for every $\varepsilon\in(0,\infty)$ there exists $t_0\in I$ with $t_0<x$ such that for every $t\in I$ with $t_0<t<x$ it holds that $L-\varepsilon<f(t_0)\leq f(t)\leq L$.}
 
-\argument{the last estimate;its counterpart for $-f(-t)$ on $-I$}
-{that the two one-sided limits exist and have the asserted values and bounds.}
+For the left limit use $\delta_-=x-t_0$. Let $R=\inf\{f(t):t\in I,\ t>x\}$. This set is nonempty since $I$ is open, and $f(x)$ is a lower bound. Let $t_1\in I$ satisfy $t_1>x$ and $f(t_1)<R+\varepsilon$.
+\argument{monotonicity and the infimum bound}{that for every $t\in I$ with $0<t-x<t_1-x$ it holds that $R\leq f(t)\leq f(t_1)<R+\varepsilon$. Thus $f(x-)=L\leq f(x)\leq R=f(x+)$.}
 
 Let $x,y\in I$ satisfy $x<y$ and let $z\in(x,y)$.
 \argument{the two formulas applied at $z$}
@@ -80,7 +80,7 @@ First suppose $f$ is nondecreasing. At every $x\in I$, $f(x-)\leq f(x)\leq f(x+)
 For every $x,y$ in the interior of $I$ with $x<y$ it holds that $f(x+)\leq f(y-)$.
 \argument{this inequality}{that for every pair of distinct discontinuities $x,y$ it holds that $J_x\cap J_y=\varnothing$.}
 
-Fix an enumeration $(q_n)_{n\geq1}$ of $\Q$. At each discontinuity let $k(x)=\min\{n:q_n\in J_x\}$, which exists by rational density.
+Let $(q_n)_{n\in\N}$ be a bijective enumeration of $\Q$. At each discontinuity let $k(x)=\min\{n:q_n\in J_x\}$, which exists by rational density.
 \argument{disjointness of the intervals}{that $k(x)=k(y)$ implies $x=y$. This injects the set of discontinuities into $\N$. For nonincreasing $f$ apply the result to $-f$.}
 \end{aproof}
 \begin{athm}{example}{ex:dirichlet-function}[Dirichlet function]\index{Dirichlet function}
@@ -90,8 +90,8 @@ Then for all $p\in\R$ neither finite one-sided limit of $f$ exists at $p$, and $
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:rational-density,cor:irrational-density}}[plural]
-{that for every $p\in\R$ each left or right interval at $p$ contains points with both values $0$ and $1$.}
+{that for every $p\in\R$, every $r\in(0,\infty)$, and every $J\in\{(p-r,p),(p,p+r)\}$ there exist $u\in J\cap\Q$ and $v\in J\setminus\Q$ with $f(u)=1$ and $f(v)=0$.}
 
 \argument{the triangle inequality at accuracy $1/3$ for any proposed one-sided limit;\cref{prop:two-sided}}
-{that neither finite one-sided limit exists and for every $p\in\R$ the function $f$ is discontinuous at $p$.}
+{that if $L$ were a limit on either side, its radius at accuracy $1/3$ would give $1=|f(u)-f(v)|\leq |f(u)-L|+|L-f(v)|<2/3$. Thus neither one-sided limit exists and $f$ is discontinuous at $p$.}
 \end{aproof}

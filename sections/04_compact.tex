@@ -12,7 +12,7 @@ Let $K$ be finite and let $\mathcal U$ be an open cover of $K$. For every $x\in 
 The empty set is covered by the empty subfamily.
 The interval $(0,1)$ is not compact, since
 $\{(1/n,1):n\geq2\}$ covers it but every finite subfamily misses
-sufficiently small positive points.
+the point $1/(2\max(F\cup\{2\}))$, where $F\subseteq\{2,3,\ldots\}$ is the finite set of selected indices.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:compact-closed-bounded}[Compact sets are closed and bounded]
 Let $(X,d)$ be a metric space and let $K\subseteq X$ be compact.
@@ -21,7 +21,7 @@ Then $K$ is closed and bounded in $X$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-The empty set is closed and bounded. Assume $K\ne\varnothing$ and fix $a\in K$.
+The empty set is closed and bounded. Assume $K\ne\varnothing$ and let $a\in K$.
 
 \emph{Boundedness.} The balls $B_n(a)$, $n\in\N$, form an increasing cover of $K$.
 \argument{compactness}{that for some finite nonempty $F\subseteq\N$, $K\subseteq\bigcup_{n\in F}B_n(a)=B_{\max F}(a)$.}
@@ -41,7 +41,7 @@ Then $F$ is compact.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $(G_i)_{i\in I}$ be an open cover of $F$. Since $F$ is closed, $X\setminus F$ is open.
+Let $(G_i)_{i\in I}$ be any open cover of $F$. For every $x\in K$, either $x\in F$ and $x\in G_i$ for some $i\in I$, or $x\in X\setminus F$. The additional set $X\setminus F$ is open since $F$ is closed.
 \argument{compactness applied to $K\subseteq (X\setminus F)\cup\bigcup_{i\in I}G_i$}{that for some finite $J\subseteq I$,
 \begin{equation}
  F\subseteq K\cap F\subseteq F\cap\bigl((X\setminus F)\cup\bigcup_{i\in J}G_i\bigr)\subseteq\bigcup_{i\in J}G_i.
@@ -61,9 +61,9 @@ Assume for contradiction that an open cover of $[a,b]$ has no finite subcover.
 
 \argument{\cref{thm:nested}}{that some $x$ belongs to all $I_n$.}
 
-Let $G$ be a covering member containing $x$ and let $r>0$ satisfy $(x-r,x+r)\subseteq G$.
+Let $G$ be a covering member containing $x$ and let $r\in(0,\infty)$ satisfy $(x-r,x+r)\subseteq G$.
 \argument{the lengths of $I_n$ tending to zero;$x\in I_n$}
-{that for some $n$ it holds that $I_n\subseteq G$, a contradiction.}
+{that for every $n\in\N$ with $(b-a)/2^n<r$ and every $y\in I_n$ it holds that $|y-x|\leq (b-a)/2^n<r$. Such an $n$ exists since $2^{-n}\to0$, so $I_n\subseteq G$, a contradiction.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:heine-borel-real}[Heine--Borel in \texorpdfstring{$\R$}{R}]\index{Heine--Borel theorem}
@@ -75,7 +75,8 @@ Then $A$ is compact in the usual metric if and only if it is closed and bounded.
 \begin{aproof}
 \argument{\cref{thm:compact-closed-bounded}}{that compactness implies closedness and boundedness.}
 
-\argument{inclusion of any bounded $A$ in $[-M,M]$ for some $M>0$;\cref{lem:interval-compact,thm:closed-subset-compact}}
+Suppose $A$ is closed and bounded. If $A=\varnothing$, the empty subfamily covers $A$. Otherwise let $p\in\R$ and $r>0$ satisfy $A\subseteq B_r(p)$ and let $M=|p|+r$. For every $x\in A$ it holds that $|x|\leq |x-p|+|p|<M$.
+\argument{the inclusion $A\subseteq[-M,M]$;\cref{lem:interval-compact,thm:closed-subset-compact}}
 {that a closed and bounded $A$ is compact.}
 \end{aproof}
 \caution{Closed and bounded is not sufficient in an arbitrary metric

@@ -15,7 +15,7 @@ Then the line segment $[x,y]=\{(1-t)x+ty:t\in[0,1]\}$ is connected.
 \begin{aproof}
 Let $h\colon[0,1]\to\R^d$ be given by $t\mapsto(1-t)x+ty$, and suppose that $(U,V)$ separates $[x,y]$.
 \argument{the equality $h([0,1])=[x,y]$;the estimate $\|h(s)-h(t)\|=|s-t|\|y-x\|$}
-{that the two preimages are nonempty and relatively open in $[0,1]$.}
+{that both preimages are nonempty. For every $W\in\{U,V\}$ and $t\in h^{-1}(W)$ let $r\in(0,\infty)$ satisfy $B_r(h(t))\cap[x,y]\subseteq W$. For every $s\in[0,1]$ with $|s-t|<r/(1+\|y-x\|)$ the estimate gives $h(s)\in W$. Thus both preimages are relatively open.}
 
 \argument{disjointness and coverage of the original separation;\cref{thm:connected-real}}
 {that the preimages would separate the connected interval $[0,1]$, a contradiction.}
@@ -35,7 +35,7 @@ Assume first that $(U,V)$ separates a polygonally connected $E$, and let $z_0,\l
 \argument{induction starting at $z_0=x\in U$}
 {that $z_m\in U$, in contradiction to $y\in V$.}
 
-Assume next that $E$ is nonempty, open and connected, fix $x\in E$, and let $P$ be the set of points reachable by polygonal connections in $E$ starting at $x$.
+Assume next that $E$ is nonempty, open and connected, let $x\in E$, and let $P$ be the set of points reachable by polygonal connections in $E$ starting at $x$.
 \argument{convexity of a ball $B_r(y)\subseteq E$ around any $y\in E$}
 {that every $z\in B_r(y)$ belongs to $P$ if and only if $y$ does, by adjoining the segment $[y,z]$.}
 

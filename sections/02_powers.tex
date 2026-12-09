@@ -16,7 +16,8 @@ Then for every $m,p\in\Z$ and every $n,q\in\N$ with $mq=np$ it holds that $a^{m/
 \argument{the equality $(a^{m/n})^{nq}=a^{mq}=a^{np}=(a^{p/q})^{nq}$;\cref{prop:integer-roots}}
 {that the positive numbers $a^{m/n}$ and $a^{p/q}$ agree.}
 
-\argument{a common denominator $d$ for $r$ and $s$;uniqueness of the positive $d$th root}
+For every $r,s\in\Q$ let $m,l\in\Z$ and $d\in\N$ satisfy $r=m/d$ and $s=l/d$. Both $(a^ra^s)^d=a^ma^l=a^{m+l}$ and $(a^{r+s})^d=a^{m+l}$ hold.
+\argument{positivity of both bases;uniqueness of the positive $d$th root}
 {that $a^ra^s=a^{r+s}$.}
 
 \argument{the addition law at $s=-r$ and at $(r,-s)$}
@@ -34,14 +35,13 @@ Then $a^{1/n}\to1$ and $(a^{r_n})_{n\in\N}$ is Cauchy in $\R$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{the inequality $(1+\varepsilon)^n\geq1+n\varepsilon$}
-{that for all $\varepsilon\in(0,\infty)$ and $n>(a-1)/\varepsilon$ it holds that $1<a^{1/n}<1+\varepsilon$.}
-
-Let $M\in\N$ be such that for every $n\in\N$ it holds that $|r_n|\leq M$, let $\varepsilon\in(0,\infty)$, and let $K\in\N$ satisfy $a^{1/K}-1<\varepsilon/a^M$.
-\argument{\cref{prop:rational-powers};the Cauchy property at accuracy $1/K$}
-{that for $m,n$ on a common tail, with $r=\min\{r_m,r_n\}$ and $s=\max\{r_m,r_n\}$, it holds that
+Let $\eta\in(0,\infty)$ and let $N_0\in\N$ satisfy $N_0>(a-1)/\eta$.
+\argument{Bernoulli's inequality}{that for every $n\in\N$ with $n\geq N_0$ it holds that $(1+\eta)^n\geq1+n\eta>a$, hence $1<a^{1/n}<1+\eta$.}
+By \cref{prop:cauchy-basic,prop:archimedean}, let $M\in\N$ satisfy $(\forall n\in\N)\ |r_n|\leq M$. Let $\varepsilon\in(0,\infty)$ and let $K\in\N$ satisfy $a^{1/K}-1<\varepsilon/a^M$, using the first conclusion at accuracy $\varepsilon/a^M$. By the Cauchy hypothesis let $N\in\N$ satisfy $(\forall m,n\in\N)(\min\{m,n\}\geq N\Rightarrow |r_m-r_n|<1/K)$.
+For every $m,n\in\N$ with $m,n\geq N$ let $r=\min\{r_m,r_n\}$ and $s=\max\{r_m,r_n\}$.
+\argument{$r\leq M$ and $0\leq s-r<1/K$;\cref{prop:rational-powers}}{that
 \begin{equation}
- |a^{r_m}-a^{r_n}|=a^r(a^{s-r}-1)\leq a^M(a^{1/K}-1)<\varepsilon.
+ |a^{r_m}-a^{r_n}|=a^r(a^{s-r}-1)\leq a^M(a^{1/K}-1)<\varepsilon .
 \end{equation}}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
@@ -57,6 +57,7 @@ Let $(r_n)$ be any rational sequence converging to $x$ and let $M\in\N$ bound $|
 {that $(a^{r_n})$ has a limit $L\geq a^{-M}>0$.}
 
 Let $(s_n)$ be another rational sequence tending to $x$. For every $n\in\N$ let $t_{2n-1}=r_n$ and $t_{2n}=s_n$.
+Let $\eta\in(0,\infty)$. By $r_n\to x$ and $s_n\to x$, let $N\in\N$ satisfy $(\forall n\in\N)(n\geq N\Rightarrow\max\{|r_n-x|,|s_n-x|\}<\eta)$. For every $j\in\N$ with $j\geq2N$ it holds that $j=2n$ or $j=2n-1$ for some $n\geq N$, hence $|t_j-x|<\eta$.
 \argument{$t_j\to x$;\cref{lem:small-powers,thm:cauchy,prop:subsequence-limit}}
 {that $(a^{t_j})$ converges and its odd and even subsequences have the common limit $L$.}
 

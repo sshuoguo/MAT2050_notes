@@ -19,7 +19,7 @@ Then $f$ is differentiable at $x$ with $f'(x)=A$ if and only if for all $\vareps
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $R(t)=f(t)-f(x)-A(t-x)$, so $R(x)=0$.
+For every $t\in I$ let $R(t)=f(t)-f(x)-A(t-x)$, so $R(x)=0$. If $f'(x)=A$, then for every $\varepsilon\in(0,\infty)$ there exists $\delta\in(0,\infty)$ such that for every $t\in I$ with $0<|t-x|<\delta$ it holds that $|(f(t)-f(x))/(t-x)-A|<\varepsilon$.
 Let $t\in I\setminus\{x\}$.
 \argument{division by $t-x$}{that
 \begin{equation}
@@ -40,11 +40,11 @@ Then $f$ is continuous at $x$.
 \end{tcolorbox}
 \begin{aproof}
 \argument{\cref{lem:linear-approximation} at accuracy $1$;the triangle inequality}
-{that there exists $r>0$ such that for every $t\in I$ with $|t-x|<r$ it holds that $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|$.}
+{that there exists $r\in(0,\infty)$ such that for every $t\in I$ with $|t-x|<r$ it holds that $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|$.}
 
 Let $\varepsilon\in(0,\infty)$ and let $\delta=\min\{r,\varepsilon/(1+|f'(x)|)\}$.
 \argument{this radius}
-{that the continuity estimate holds at $x$.}
+{that for every $t\in I$ with $|t-x|<\delta$ it holds that $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|<\varepsilon$.}
 \end{aproof}
 The converse fails: $|t|$ is continuous by the reverse triangle
 inequality, but its difference quotient at $0$ is $1$ from the right
@@ -53,12 +53,12 @@ and $-1$ from the left.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:derivative-algebra}[Algebraic differentiation rules]
 Let $I\subseteq\R$ be an open interval, let $x\in I$, let $f,g\colon I\to\R$ be differentiable at $x$, and let $c\in\R$.
-Then $cf+g$ and $fg$ are differentiable at $x$ with $(cf+g)'(x)=cf'(x)+g'(x)$ and $(fg)'(x)=f'(x)g(x)+f(x)g'(x)$, and if $g(x)\neq0$, the quotient $f/g$ is defined near $x$ and differentiable at $x$ with $(f/g)'(x)=[f'(x)g(x)-f(x)g'(x)]/g(x)^2$.
+Then $cf+g$ and $fg$ are differentiable at $x$ with $(cf+g)'(x)=cf'(x)+g'(x)$ and $(fg)'(x)=f'(x)g(x)+f(x)g'(x)$, and if $g(x)\neq0$, there exists $r\in(0,\infty)$ such that for every $t\in I$ with $|t-x|<r$ it holds that $g(t)\ne0$, and $f/g$ is differentiable at $x$ with $(f/g)'(x)=[f'(x)g(x)-f(x)g'(x)]/g(x)^2$.
 (cf. \cref{def:derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-For $t\ne x$ write $Q_h(t)=(h(t)-h(x))/(t-x)$.
+For every function $h\colon I\to\R$ and every $t\in I\setminus\{x\}$ let $Q_h(t)=(h(t)-h(x))/(t-x)$, restricting to the domain of $h$ for a quotient.
 
 \emph{Linear combinations.}
 \argument{the identity $Q_{cf+g}(t)=cQ_f(t)+Q_g(t)$}{that $(cf+g)'(x)=cf'(x)+g'(x)$.}
@@ -70,6 +70,6 @@ For $t\ne x$ write $Q_h(t)=(h(t)-h(x))/(t-x)$.
 \end{equation}}
 Here $g(t)\to g(x)$ by differentiability.
 
-\emph{Quotients.} If $g(x)\ne0$, continuity gives $|g(t)|>|g(x)|/2$ near $x$.
+\emph{Quotients.} Assume $g(x)\ne0$. At accuracy $|g(x)|/2$, continuity gives $r>0$ such that for every $t\in I$ with $|t-x|<r$ it holds that $|g(t)-g(x)|<|g(x)|/2$. For every such $t$ we have $|g(t)|\geq |g(x)|-|g(t)-g(x)|>|g(x)|/2$.
 \argument{the reciprocal identity}{that $Q_{1/g}(t)=-Q_g(t)/(g(t)g(x))\to -g'(x)/g(x)^2$. Applying the product rule to $f(1/g)$ gives $(f/g)'(x)=[f'(x)g(x)-f(x)g'(x)]/g(x)^2$.}
 \end{aproof}

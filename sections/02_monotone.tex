@@ -17,7 +17,7 @@ Then it converges if and only if it is bounded, and in the bounded case it conve
 If $(u_n)$ converges, \cref{prop:convergent-bounded} gives boundedness. Conversely, suppose $(u_n)$ is bounded and nondecreasing. Let $s=\sup_n u_n$, let $\varepsilon\in(0,\infty)$, and let $N\in\N$ satisfy $s-\varepsilon<u_N$.
 \argument{monotonicity}{that
 \begin{equation}
- n\geq N\ \Longrightarrow\ s-\varepsilon<u_N\leq u_n\leq s\ \Longrightarrow\ |u_n-s|<\varepsilon.
+ (\forall n\in\N)\quad n\geq N\ \Longrightarrow\ s-\varepsilon<u_N\leq u_n\leq s\ \Longrightarrow\ |u_n-s|<\varepsilon.
 \end{equation}}
 
 \argument{application to $(-u_n)$ when $(u_n)$ is nonincreasing}{that $-u_n\to\sup_n(-u_n)=-\inf_n u_n$.}
@@ -36,20 +36,19 @@ Then $u_n\to\sigma\infty$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{unboundedness above;monotonicity}
+Let $M\in(0,\infty)$. Unboundedness gives $N\in\N$ with $\sigma u_N>M$. For every $n\in\N$ with $n\geq N$ monotonicity gives $\sigma u_n\geq\sigma u_N$.
+\argument{these two inequalities}
 {that for every $M\in(0,\infty)$ there exists $N\in\N$ such that for every $n\in\N$ with $n\geq N$ it holds that $\sigma u_n\geq\sigma u_N>M$.}
 \end{aproof}
-\begin{athm}{example}{ex:eventually-monotone}[Eventual monotonicity and unbounded oscillation]
+\begin{athm}{example}{ex:eventually-monotone}[Monotonicity from an index onward and unbounded oscillation]
 Let $(u_n)_{n\in\N}$ be a real sequence bounded above, let $n_0\in\N$, and assume that for every $n\in\N$ with $n\ge n_0$ it holds that $u_n\le u_{n+1}$.
 Then $u_n\to\sup\{u_n\colon n\geq n_0\}$, and the sequence $((-1)^n n)_{n\in\N}$ is unbounded on both sides and has neither infinite limit.
 (cf. \cref{def:monotone-sequence,def:infinite-sequence-limit})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:monotone,prop:eventual-agreement} applied to the reindexed tail}[plural]
-{that $u_n\to\sup\{u_n\colon n\geq n_0\}$.}
-
-\argument{the identities $(-1)^{2n}2n=2n$ and $(-1)^{2n-1}(2n-1)=-(2n-1)$}[plural]
-{that the second sequence is unbounded on both sides and has neither infinite limit.}
+For every $j\in\N$ let $v_j=u_{n_0+j-1}$. For every $j\in\N$ it holds that $v_j\leq v_{j+1}$. Let $s=\sup_j v_j=\sup_{n\geq n_0}u_n$. By \cref{thm:monotone}, for every $\varepsilon\in(0,\infty)$ there exists $J\in\N$ such that for every $j\in\N$ with $j\geq J$ it holds that $|v_j-s|<\varepsilon$.
+\argument{the substitution $j=n-n_0+1$}{that for every $n\in\N$ with $n\geq n_0+J-1$ it holds that $|u_n-s|<\varepsilon$.}
+For every $M\in(0,\infty)$ and every $N\in\N$ let $j\in\N$ satisfy $j>N+M+1$. The indices $2j$ and $2j-1$ are at least $N$, and the corresponding terms are $2j>M$ and $-(2j-1)<-M$. This gives unboundedness on both sides and contradicts each proposed infinite limit.
 \end{aproof}
 Let $u_1=10$ and for every $n\in\N$ with $n\geq2$ let $u_n=0$. The tail supremum and limit are $0$. The supremum of all the terms is $10$.
 \begin{tcolorbox}[resultbox]
@@ -68,7 +67,8 @@ Let $a=\sup_n a_n$ and $b=\inf_n b_n$. These are finite since $a_1\leq a_n\leq b
  x\in\bigcap_{n=1}^{\infty}[a_n,b_n]\iff(\forall n\in\N)\ a_n\leq x\leq b_n\iff a\leq x\leq b.
 \end{equation}}
 
-\argument{the bound $0\leq b-a\leq b_n-a_n$}{that $a=b$ whenever $b_n-a_n\to0$.}
+Suppose $b_n-a_n\to0$ and $b>a$. At accuracy $(b-a)/2$ let $N\in\N$ satisfy $b_N-a_N<(b-a)/2$.
+\argument{$a_N\leq a\leq b\leq b_N$}{that $0<b-a\leq b_N-a_N<(b-a)/2$, a contradiction.}
 \end{aproof}
 \caution{The nested families $(0,1/n)$ and $[n,\infty)$ both have empty
 intersection. The first lacks closedness; the second lacks boundedness.

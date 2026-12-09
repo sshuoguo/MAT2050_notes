@@ -22,7 +22,7 @@ Then the convergence of $\sum_{n=0}^\infty a_n$ is invariant under finite change
 Let $S_n=\sum_{k=0}^n a_k$ and $T_n=\sum_{k=0}^n b_k$.
 
 \emph{Finite changes.} After changing or deleting finitely many terms, let $j$ denote the number of deletions and $c$ the net change in the sum. There exists $N\in\N$ such that for every $n\in\N$ with $n\geq N$ the new partial sums satisfy $\widetilde S_n=S_{n+j}+c$.
-\argument{invariance under a fixed shift and addition of a constant}{that $(\widetilde S_n)$ converges exactly when $(S_n)$ converges.}
+\argument{\cref{prop:eventual-agreement,thm:sequence-algebra} applied to $\widetilde S_n=S_{n+j}+c$ for $n\geq N$}{that $(\widetilde S_n)$ converges exactly when $(S_n)$ converges.}
 
 \emph{Terms and sums.} If $S_n\to A$, then $a_n=S_n-S_{n-1}\to A-A=0$.
 \argument{the identity $\sum_{k=0}^n(\alpha a_k+\beta b_k)=\alpha S_n+\beta T_n$}{that its limit is $\alpha A+\beta B$ when $T_n\to B$ as well.}
@@ -39,7 +39,7 @@ Then $\sum_{n=0}^\infty a_n$ converges if and only if for all $\varepsilon\in(0,
 \end{tcolorbox}
 \begin{aproof}
 Let $S_n=\sum_{k=0}^n a_k$. For every $m,n\in\N_0$ with $m>n$ it holds that $S_m-S_n=\sum_{k=n+1}^m a_k$.
-\argument{\cref{thm:cauchy}}{that $S_n$ converges exactly when for every $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for every $m,n\in\N$ with $m>n\geq N$ it holds that $|S_m-S_n|<\varepsilon$. Substitution of $q=m$ and $p=n+1$ gives the stated tails.}
+\argument{\cref{thm:cauchy}}{that $S_n$ converges exactly when for every $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for every $m,n\in\N$ with $m>n\geq N$ it holds that $|S_m-S_n|<\varepsilon$. For a Cauchy index $N$, every $q\geq p\geq N+1$ gives $m=q>n=p-1\geq N$. Conversely, let $P$ be an index for the series inequality. For every $m,n\in\N$ with $m>n\geq P$, substitution of $q=m$ and $p=n+1$ gives $|S_m-S_n|<\varepsilon$.}
 \end{aproof}
 \begin{athm}{example}{ex:standard-series}[Geometric, telescoping, and harmonic series]
 Let $r\in\R$.
@@ -48,7 +48,8 @@ Then $\sum_{n=0}^\infty r^n=1/(1-r)$ if $|r|<1$, the series $\sum_{n=0}^\infty r
 \end{athm}
 \begin{aproof}
 \emph{Geometric series.} For every $r\in(-1,1)$ and every $N\in\N_0$ it holds that $(1-r)\sum_{n=0}^N r^n=1-r^{N+1}$.
-\argument{$r^{N+1}\to0$}{that $\sum_{n=0}^{\infty}r^n=(1-r)^{-1}$. If $|r|\geq1$, the terms have magnitude at least one, so the series diverges.}
+If $0<|r|<1$, let $b=1/|r|-1>0$. For every $\eta\in(0,\infty)$ let $K\in\N$ satisfy $K>1/(b\eta)$. For every $N\in\N$ with $N\geq K$, Bernoulli's inequality gives $|r|^{N+1}\leq 1/(1+(N+1)b)<\eta$. At $r=0$ the remainder vanishes.
+\argument{the limit $r^{N+1}\to0$}{that $\sum_{n=0}^{\infty}r^n=(1-r)^{-1}$. If $|r|\geq1$, the terms have magnitude at least one, so the series diverges.}
 
 \emph{Telescoping series.}
 \argument{cancellation of successive terms}{that
@@ -57,7 +58,7 @@ Then $\sum_{n=0}^\infty r^n=1/(1-r)$ if $|r|<1$, the series $\sum_{n=0}^\infty r
 \end{equation}}
 
 \emph{Harmonic series.} Let $m\in\N$. For every $j\in\{1,\ldots,m\}$ there are $2^{j-1}$ integers $n$ with $2^{j-1}<n\leq2^j$, and for every such $n$ it holds that $1/n\geq2^{-j}$.
-\argument{summing the lower bounds for the blocks}{that $\sum_{n=1}^{2^m}1/n\geq1+m/2\to+\infty$. The partial sums are nondecreasing.}
+\argument{summing the lower bounds for the blocks}{that $\sum_{n=1}^{2^m}1/n\geq1+m/2\to+\infty$. For every $T\in(0,\infty)$ let $m\in\N$ satisfy $1+m/2>T$. For every $N\geq 2^m$ the partial sum is at least $1+m/2>T$.}
 \end{aproof}
 \subsection{Absolute convergence}
 \begin{tcolorbox}[resultbox]
@@ -85,7 +86,7 @@ If $\sum_k|b_k|$ also converges, let $q\geq p$.
 \begin{equation}
  \sum_{k=p}^q|\alpha a_k+\beta b_k|\leq|\alpha|\sum_{k=p}^q|a_k|+|\beta|\sum_{k=p}^q|b_k|.
 \end{equation}}
-Each term on the right tends to zero uniformly in $q\geq p$ as $p\to\infty$.
+Let $\varepsilon\in(0,\infty)$ and let $\eta=\varepsilon/(1+|\alpha|+|\beta|)$. By \cref{thm:series-cauchy} applied to the two absolute series, let $N_a,N_b\in\N$ be indices for accuracy $\eta$. For every $p,q\in\N$ with $q\geq p\geq\max\{N_a,N_b\}$ the two sums on the right are less than $\eta$. The displayed bound is at most $(|\alpha|+|\beta|)\eta<\varepsilon$.
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:positive-series}[Bounded partial sums]
@@ -95,6 +96,7 @@ Then $\sum_{n=0}^\infty a_n$ converges if and only if its partial sums are bound
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{the inequality $S_{N+1}-S_N=a_{N+1}\geq0$;\cref{thm:monotone,prop:monotone-infinity}}
+For every $N\in\N_0$ let $S_N=\sum_{k=0}^N a_k$. If the partial sums are unbounded above, then for every $T\in(0,\infty)$ there is $M\in\N_0$ such that $S_M>T$, and for every $N\in\N$ with $N\geq M$ it holds that $S_N\geq S_M>T$.
+\argument{the inequality $S_{N+1}-S_N=a_{N+1}\geq0$;\cref{thm:monotone}}
 {that the nondecreasing partial sums have a real limit exactly when bounded above and tend to $+\infty$ otherwise.}
 \end{aproof}

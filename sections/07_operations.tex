@@ -12,7 +12,7 @@ Then $rf+sg\in\mathcal R_\alpha[a,b]$ and
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $I_f=\int_a^b f\,d\alpha$ and $I_g=\int_a^b g\,d\alpha$. By \cref{prop:tagged-approximation}, for every $n\in\N$ let $P_n$ be a partition of $[a,b]$ such that for every family $\xi$ of tags on $P_n$ and every $h\in\{f,g\}$ it holds that $|S(P_n,h,\alpha;\xi)-I_h|<1/n$.
+Let $I_f=\int_a^b f\,d\alpha$ and $I_g=\int_a^b g\,d\alpha$. For every $n\in\N$ and $h\in\{f,g\}$ let $P_{n,h}$ be supplied by \cref{prop:tagged-approximation} at accuracy $1/n$. Let $P_n=P_{n,f}\cup P_{n,g}$. Since $P_n$ refines both partitions, for every family $\xi$ of tags on $P_n$ and every $h\in\{f,g\}$ it holds that $|S(P_n,h,\alpha;\xi)-I_h|<1/n$.
 For every $n\in\N$ let $\xi^{(n)}$ be any family of tags on $P_n$. For every $n\in\N$ and every $h\in\{f,g,rf+sg\}$ let $S_n(h)=S(P_n,h,\alpha;\xi^{(n)})$.
 \argument{the identity $S_n(rf+sg)=rS_n(f)+sS_n(g)$}{that
 \begin{equation}
@@ -35,7 +35,7 @@ Then it holds that
 \end{tcolorbox}
 \begin{aproof}
 \argument{monotonicity of the lower sums with respect to the integrand;nonnegative weights}
-{that for each partition the lower sums of $m,f,g,M$ occur in this order.}
+{that for every partition $P$, $L(P,m,\alpha)\leq L(P,f,\alpha)\leq L(P,g,\alpha)\leq L(P,M,\alpha)$, since on every subinterval $J$ one has $m\leq\inf_J f\leq\inf_J g\leq M$.}
 
 \argument{the suprema over all partitions;\cref{ex:constant-dirichlet-integrals}}
 {that the integral bounds hold.}
@@ -50,7 +50,7 @@ Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\
 \end{tcolorbox}
 \begin{aproof}
 \argument{\cref{thm:stieltjes-linearity,thm:stieltjes-composition}}[plural]
-{that $(f+g)^2$, $(f-g)^2$, and $|f|$ are integrable.}
+{that $f+g$ and $f-g$ are integrable, their compositions with the continuous map $u\mapsto u^2$ are integrable, and composition of $f$ with $u\mapsto|u|$ is integrable.}
 
 \argument{the identity $4fg=(f+g)^2-(f-g)^2$;\cref{thm:stieltjes-linearity}}
 {that $fg$ is integrable.}
@@ -71,7 +71,7 @@ Then $f\in\mathcal R_\alpha[a,b]$ if and only if $f|_{[a,c]}\in\mathcal R_{\alph
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $J=[a,b]$, $J_1=[a,c]$, $J_2=[c,b]$, and abbreviate the lower and upper integrals on an interval $H$ by $\underline I(H)$ and $\overline I(H)$. By refinement we may include $c$ in every partition. Such a partition is $P=P_1\cup P_2$, where the $P_i$ are independent partitions of $J_i$.
+Write $J=[a,b]$, $J_1=[a,c]$, $J_2=[c,b]$, and abbreviate the lower and upper integrals on an interval $H$ by $\underline I(H)$ and $\overline I(H)$. For every partition $Q$ of $J$, $Q\cup\{c\}$ is a refinement, so $L(Q)\leq L(Q\cup\{c\})$ and $U(Q\cup\{c\})\leq U(Q)$. Hence the supremum of lower sums and infimum of upper sums may be taken over partitions containing $c$. Such a partition is $P=P_1\cup P_2$, where the $P_i$ are independent partitions of $J_i$.
 \argument{addition of subinterval contributions}{that $L(P)=L(P_1)+L(P_2)$ and $U(P)=U(P_1)+U(P_2)$, with the integrand and integrator restricted on each piece.}
 
 \argument{taking the independent suprema and infima}{that $\underline I(J)=\underline I(J_1)+\underline I(J_2)$ and $\overline I(J)=\overline I(J_1)+\overline I(J_2)$.}
@@ -92,7 +92,7 @@ Then $f\in\mathcal R_{r\alpha+s\beta}[a,b]$ and
 \end{tcolorbox}
 \begin{aproof}
 Let $\gamma=r\alpha+s\beta$. On every partition $P=\{t_0,\ldots,t_m\}$ of $[a,b]$ with $a=t_0<\cdots<t_m=b$, for every $i\in\{1,\ldots,m\}$ it holds that $\Delta_i\gamma=r\Delta_i\alpha+s\Delta_i\beta\geq0$. For every $\eta\in\{\alpha,\beta\}$ let $I_\eta=\int_a^b f\,d\eta$.
-By \cref{prop:tagged-approximation}, for every $n\in\N$ let $P_n$ be a partition of $[a,b]$ such that for every family $\xi$ of tags on $P_n$ and every $\eta\in\{\alpha,\beta\}$ it holds that $|S(P_n,f,\eta;\xi)-I_\eta|<1/n$. For every $n\in\N$ let $\xi^{(n)}$ be any family of tags on $P_n$. For every $n\in\N$ and every $\eta\in\{\alpha,\beta,\gamma\}$ let $S_n^\eta=S(P_n,f,\eta;\xi^{(n)})$.
+For every $n\in\N$ and $\eta\in\{\alpha,\beta\}$ let $P_{n,\eta}$ be the partition in \cref{prop:tagged-approximation} at accuracy $1/n$. Let $P_n=P_{n,\alpha}\cup P_{n,\beta}$. Since $P_n$ refines each of these partitions, for every family $\xi$ of tags on $P_n$ and every $\eta\in\{\alpha,\beta\}$ it holds that $|S(P_n,f,\eta;\xi)-I_\eta|<1/n$. For every $n\in\N$ let $\xi^{(n)}$ be any family of tags on $P_n$. For every $n\in\N$ and every $\eta\in\{\alpha,\beta,\gamma\}$ let $S_n^\eta=S(P_n,f,\eta;\xi^{(n)})$.
 \argument{linearity of the increments}{that for every $n\in\N$ it holds that $S_n^\gamma=rS_n^\alpha+sS_n^\beta$ and $|S_n^\gamma-rI_\alpha-sI_\beta|\leq (r+s)/n$.}
 
 \argument{the tagged-sum criterion}{that $f$ is integrable with respect to $\gamma$, with integral $rI_\alpha+sI_\beta$.}

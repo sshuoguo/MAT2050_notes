@@ -16,7 +16,7 @@ Then $x+a<y+a$, $kx<ky$ if $k>0$, $kx>ky$ if $k<0$, and $x^2<y^2$ and $1/x>1/y$ 
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{the ordered-field axioms}[plural]{that $x+a<y+a$ and $kx<ky$ if $k>0$.}
+Let $h=y-x>0$. \argument{the identities $(y+a)-(x+a)=h$ and $ky-kx=kh$}{that $x+a<y+a$, and for every $k>0$ the positivity of $kh$ gives $kx<ky$.}
 
 \argument{the inequality $y-x>0$}{that $kx-ky=(-k)(y-x)>0$ if $k<0$.}
 
@@ -30,7 +30,7 @@ Then $x^2\neq2$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Suppose $x^2=2$. Write $|x|=p/q$ with $p,q\in\N$ and $\gcd(p,q)=1$.
+Suppose $x^2=2$. Since $x^2=2>0$, let $p,q\in\N$ satisfy $|x|=p/q$ and $\gcd(p,q)=1$ by reducing the fraction. Squaring gives $p^2=2q^2$. For every odd $m\in\Z$ let $j\in\Z$ satisfy $m=2j+1$.
 \argument{the identity $(2j+1)^2=2(2j^2+2j)+1$}{that an integer with even square is even.}
 
 \argument{the equation $p^2=2q^2$}{that $p=2k$ for some $k\in\N$, whence $q^2=2k^2$ and $q$ is even as well. This contradicts $\gcd(p,q)=1$.}
@@ -72,7 +72,7 @@ and
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{def:absolute}}{that $|x-c|<r$ is equivalent to $-r<x-c<r$, with the analogous equivalence for non-strict inequalities.}
+\argument{\cref{def:absolute}}{that $|x-c|<r$ is equivalent to $-r<x-c<r$, and $|x-c|\leq r$ is equivalent to $-r\leq x-c\leq r$.}
 
 \argument{translation by $c$;negation of the two equivalences}{that the four displayed equivalences hold.}
 
@@ -87,7 +87,8 @@ Then $|x+y|\leq |x|+|y|$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{def:absolute};addition of the bounds on $x$ and $y$}{that
+For every $u\in\{x,y\}$ it holds that $-|u|\leq u\leq|u|$ by \cref{def:absolute}.
+\argument{addition of the two lower bounds and of the two upper bounds}{that
 \begin{equation}\llabel{eq:bounds}
  -(|x|+|y|)\leq x+y\leq |x|+|y|.
 \end{equation}}
@@ -100,7 +101,7 @@ Then for every $\sigma\in\{-1,1\}$ it holds that $\bigl||x|-|y|\bigr|\leq |x+\si
 (cf. \cref{def:absolute})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:triangle};the identities $x=(x-y)+y$ and $y=(y-x)+x$}
+\argument{\cref{thm:triangle};the decompositions $|x|\leq|x-y|+|y|$ and $|y|\leq|y-x|+|x|$}
 {that $|x|-|y|\leq|x-y|$ and $|y|-|x|\leq|x-y|$.}
 
 \argument{these inequalities;\cref{thm:triangle}}{that $\bigl||x|-|y|\bigr|\leq|x-y|\leq|x|+|y|$.}
@@ -151,7 +152,7 @@ Then $\inf A$ exists in $\R$ and $\inf A=-\sup(-A)$.
 (cf. \cref{def:sup-inf})
 \end{athm}
 \begin{aproof}
-\argument{\cref{ax:complete};the fact that $-A$ is nonempty and bounded above}
+\argument{\cref{ax:complete};the inclusion $-A\subseteq(-\infty,-b]$ for any lower bound $b$ of the nonempty set $A$}
 {that $u=\sup(-A)$ exists in $\R$.}
 
 \argument{the upper-bound property of $u$}{that for all $a\in A$ it holds that $-a\leq u$ and hence $-u\leq a$.}
@@ -171,9 +172,9 @@ Then $s=\sup A$ if and only if $s$ is an upper bound of $A$ and for all $\vareps
 Suppose $s$ is an upper bound of $A$.
 \argument{the least-upper-bound property}{that
 \begin{equation}
- s=\sup A\iff(\forall M<s)(\exists a\in A)\ M<a\iff(\forall\varepsilon>0)(\exists a\in A)\ s-\varepsilon<a.
+ s=\sup A\iff(\forall M<s)(\exists a\in A)\ M<a\iff(\forall\varepsilon\in(0,\infty))(\exists a\in A)\ s-\varepsilon<a.
 \end{equation}}
-In the last equivalence $M=s-\varepsilon$ ranges over precisely the numbers below $s$.
+For every $\varepsilon\in(0,\infty)$ the number $M=s-\varepsilon$ satisfies $M<s$. Conversely, for every $M<s$ the number $\varepsilon=s-M$ is positive and satisfies $M=s-\varepsilon$.
 
 \argument{the substitution $a\mapsto-a$ in $-A$}{that $t=\inf A$ exactly when $t$ is a lower bound and every $-t-\varepsilon<-t$ is exceeded by some $-a$, equivalently $a<t+\varepsilon$.}
 \end{aproof}
@@ -186,7 +187,7 @@ Then $A$ has a maximum if and only if there exists $a\in A$ such that for all $\
 \end{tcolorbox}
 \begin{aproof}
 If $a=\max A$, then $a=s$, so for every $\varepsilon\in(0,\infty)$ it holds that $s-\varepsilon<a\leq s$.
-Conversely, fix a single $a\in A$ with these inequalities. If $a<s$, take $\varepsilon=s-a$.
+Conversely, let $a\in A$ satisfy $(\forall\varepsilon\in(0,\infty))\ s-\varepsilon<a\leq s$. If $a<s$, let $\varepsilon=s-a>0$.
 \argument{substitution into the strict lower bound}{that $a=s-\varepsilon<a$, a contradiction. Thus $a=s=\max A$.}
 \end{aproof}
 
@@ -206,7 +207,7 @@ Assume first that $s^2<2$ and let $h\in(0,\min\{1,(2-s^2)/(2s+1)\})$.
 \argument{the bound $h^2<h$}{that $(s+h)^2<s^2+(2s+1)h<2$, in contradiction to $s$ being an upper bound.}
 
 Assume next that $s^2>2$ and let $h\in(0,\min\{s/2,(s^2-2)/(2s)\})$.
-\argument{the choice of $h$;\cref{prop:sup-approx}}
+\argument{$(s-h)^2=s^2-2sh+h^2>s^2-(s^2-2)=2$;\cref{prop:sup-approx} at $\varepsilon=h$}
 {that $(s-h)^2>2$ and there exists $a\in A$ with $a>s-h>0$.}
 
 \argument{\cref{prop:order};the inequalities $a>s-h$ and $(s-h)^2>2$}
@@ -234,7 +235,7 @@ Let $A=\{x\in[0,\infty)\colon x^k<c\}$ and let $r=\min\{1,c/2\}$.
  \leq k(u+1)^{k-1}|x-u|.
 \end{equation}}
 
-Let $C=k(u+1)^{k-1}$. If $u^k<c$, let $h\in(0,\min\{1,(c-u^k)/C\})$.
+For every $0\leq v<w$, $w^k-v^k=(w-v)\sum_{j=0}^{k-1}w^{k-1-j}v^j>0$, since the term $w^{k-1}$ is positive. Let $C=k(u+1)^{k-1}>0$. If $u^k<c$, let $h\in(0,\min\{1,(c-u^k)/C\})$.
 \argument{\lref{eq:power-bound}}{that $(u+h)^k<c$, in contradiction to $u$ being an upper bound.}
 
 If $u^k>c$, let $h\in(0,\min\{1,u/2,(u^k-c)/C\})$.
@@ -262,7 +263,7 @@ Then there exists $n\in\N$ such that $nx>y$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Assume for contradiction that $A=\{nx\colon n\in\N\}$ is bounded above by $y$.
+Suppose $(\forall n\in\N)\ nx\leq y$, the negation of the conclusion. Let $A=\{nx:n\in\N\}$. Then $x\in A$ and $(\forall t\in A)\ t\leq y$.
 \argument{\cref{ax:complete,prop:sup-approx};$x>0$}
 {that there exists $n\in\N$ such that $\sup A-x<nx\leq\sup A$.}
 
@@ -275,7 +276,7 @@ Then there exists a unique $m\in\Z$ such that $m\leq a<m+1$, and we denote it by
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $N\in\N$ satisfy $N>|a|$, and let $F=\{k\in\Z:-N\leq k\leq a\}$. This is a finite set containing $-N$. Let $m=\max F$.
+By \cref{prop:archimedean} with $x=1$ let $N\in\N$ satisfy $N>|a|$, and let $F=\{k\in\Z:-N\leq k\leq a\}$. Since $-N\leq a<N$, we have $-N\in F\subseteq\{-N,-N+1,\ldots,N-1\}$. Let $m=\max F$.
 \argument{maximality of $m$}{that $m\leq a<m+1$, since $m+1\leq a$ would give $m+1\in F$.}
 
 \argument{the integer gap $m<k\Rightarrow m+1\leq k$}{that two distinct integers cannot both satisfy these bounds.}
@@ -288,7 +289,7 @@ Then there exists $q\in\Q$ such that $a<q<b$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $n\in\N$ satisfy $n(b-a)>1$. By \cref{prop:floor}, let $m\in\Z$ satisfy $m\leq na<m+1$.
+By \cref{prop:archimedean} with $x=b-a$ and $y=1$, let $n\in\N$ satisfy $n(b-a)>1$. By \cref{prop:floor}, let $m\in\Z$ satisfy $m\leq na<m+1$.
 \argument{the upper bound $m+1\leq na+1<nb$}{that
 \begin{equation}
  a<\frac{m+1}{n}<b.
@@ -299,7 +300,7 @@ Let $a,b\in\R$ and assume that $a<b$.
 Then there exists $x\in\R\setminus\Q$ such that $a<x<b$.
 \end{athm}
 \begin{aproof}
-Let $q\in\Q$ satisfy $a-\sqrt2<q<b-\sqrt2$, and let $x=q+\sqrt2$.
+By \cref{thm:rational-density} on $(a-\sqrt2,b-\sqrt2)$, let $q\in\Q$ satisfy $a-\sqrt2<q<b-\sqrt2$, and let $x=q+\sqrt2$.
 \argument{translation by $\sqrt2$}{that $a<x<b$.}
 
 \argument{\cref{prop:sqrt2-irrational}}{that $x\notin\Q$, since $x\in\Q$ would imply $\sqrt2=x-q\in\Q$.}

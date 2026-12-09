@@ -15,7 +15,7 @@ Then their union is bounded, all subsets of a bounded set are bounded, and every
 \end{tcolorbox}
 \begin{aproof}
 Let $J=\{i\in\{1,\ldots,m\}:A_i\ne\varnothing\}$. If $J=\varnothing$, the union is empty. Otherwise let $p\in X$. For every $i\in J$ let $q_i\in X$ and $r_i\in(0,\infty)$ satisfy $A_i\subseteq B_{r_i}(q_i)$. Let $R=\max_{i\in J}(r_i+d(q_i,p))$.
-\argument{the triangle inequality}{that $x\in A_i$ implies $d(x,p)\leq d(x,q_i)+d(q_i,p)<r_i+d(q_i,p)\leq R$, hence $\bigcup_i A_i\subseteq B_R(p)$.}
+\argument{the triangle inequality}{that for every $x\in\bigcup_{i=1}^m A_i$ there exists $i\in J$ with $x\in A_i$, and for this $i$ we have $d(x,p)\leq d(x,q_i)+d(q_i,p)<r_i+d(q_i,p)\leq R$.}
 
 \argument{the inclusions $B\subseteq A\subseteq B_R(p)$ and $\{x\}\subseteq B_1(x)$}[plural]{that subsets of bounded sets are bounded, and so are finite unions of singletons.}
 \end{aproof}
@@ -35,9 +35,9 @@ Then $p\in\overline A$ if and only if there exists a sequence $(p_n)_{n\in\N}$ i
 \end{tcolorbox}
 \begin{aproof}
 \emph{From balls to a sequence.} Suppose $p\in\overline A$. For every $n\in\N$ let $p_n\in A$ satisfy $d(p_n,p)<1/n$.
-\argument{the distance bound}{that $0\leq d(p_n,p)<1/n\to0$, hence $p_n\to p$.}
+Let $\varepsilon\in(0,\infty)$ and let $N\in\N$ satisfy $N>1/\varepsilon$. \argument{the distance bound}{that for every $n\in\N$ with $n\geq N$ it holds that $0\leq d(p_n,p)<1/n\leq1/N<\varepsilon$, proving $p_n\to p$.}
 
-\emph{From a sequence to balls.} Suppose $p_n\in A$ and $p_n\to p$. Given $r\in(0,\infty)$, let $N\in\N$ satisfy $d(p_N,p)<r$.
+\emph{From a sequence to balls.} Suppose $p_n\in A$ and $p_n\to p$. Let $r\in(0,\infty)$. By convergence let $N\in\N$ satisfy $(\forall n\in\N)(n\geq N\Rightarrow d(p_n,p)<r)$ and apply this inequality at $n=N$.
 \argument{membership of $p_N$ in $A\cap B_r(p)$}{that every such ball meets $A$, hence $p\in\overline A$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
@@ -49,7 +49,8 @@ Then $p\in A'$ if and only if there is a sequence $(x_n)_{n\in\N}$ in $A\setminu
 \end{tcolorbox}
 \begin{aproof}
 Suppose $p\in A'$. For every $n\in\N$ let $x_n\in A$ satisfy $0<d(x_n,p)<1/n$.
-\argument{the two inequalities}[plural]{that for every $n\in\N$ it holds that $x_n\ne p$, and that $d(x_n,p)\to0$.}
+Let $\varepsilon\in(0,\infty)$ and let $N\in\N$ satisfy $N>1/\varepsilon$.
+\argument{the two inequalities}[plural]{that for every $n\in\N$ it holds that $x_n\ne p$ and for every $n\in\N$ with $n\geq N$ it holds that $d(x_n,p)<1/n\leq1/N<\varepsilon$.}
 
 Conversely, let $(x_n)_{n\in\N}$ be a sequence in $A\setminus\{p\}$ converging to $p$. For every $r\in(0,\infty)$ let $n\in\N$ satisfy $d(x_n,p)<r$.
 \argument{$x_n\ne p$}{that for every $r\in(0,\infty)$ there exists $n\in\N$ such that $0<d(x_n,p)<r$, hence $p\in A'$.}
@@ -60,7 +61,8 @@ Then $A$ is closed if and only if for every sequence $(x_n)_{n\in\N}$ in $A$ and
 (cf. \cref{def:open-closed,def:metric-convergence})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:sequential-closure}}{that the stated property is equivalent to $\overline A\subseteq A$, hence to $\overline A=A$.}
+Assume $\overline A=A$. For every sequence $(x_n)$ in $A$ converging to $x\in X$, \cref{thm:sequential-closure} gives $x\in\overline A=A$. Conversely assume every such $x$ belongs to $A$. Let $p\in\overline A$. By the same theorem there exists a sequence $(p_n)$ in $A$ with $p_n\to p$.
+\argument{the assumed implication at $x=p$ and $x_n=p_n$}{that $p\in A$. Thus $\overline A\subseteq A\subseteq\overline A$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:dense}[Dense subset]\index{density!in a metric space}
@@ -75,7 +77,7 @@ Then $A$ is dense in $X$ if and only if for every $x\in X$ there exists a sequen
 (cf. \cref{def:dense,def:metric-convergence})
 \end{athm}
 \begin{aproof}
-For every $x\in X$ apply \cref{thm:sequential-closure} at $x$.
+For every $x\in X$, \cref{thm:sequential-closure} gives $x\in\overline A$ if and only if there exists $(a_n)_{n\in\N}$ in $A$ with $a_n\to x$. By definition, density means $(\forall x\in X)\ x\in\overline A$.
 \argument{the resulting equivalences}[plural]{that the stated property is equivalent to $\overline A=X$.}
 \end{aproof}
 For a singleton $A=\{p\}$ the constant sequence $x_n=p$ gives $p\in\overline A$, whereas $A\setminus\{p\}=\varnothing$ gives $A'=\varnothing$.
@@ -87,14 +89,11 @@ Then $d_\infty$ is a metric, for every $u,v\in\R^m$ it holds that $d_\infty(u,v)
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{the coordinatewise triangle inequality;the definition of the maximum}
-{that $d_\infty(u,w)\leq d_\infty(u,v)+d_\infty(v,w)$, and its symmetry and definiteness are immediate from the formula.}
-
-\argument{comparison of the largest squared coordinate difference with the sum of all $m$ squared differences}
-{that $d_\infty(u,v)\leq\|u-v\|_2\leq\sqrt m\,d_\infty(u,v)$.}
-
-\argument{these inequalities;convergence of a finite maximum of errors which tend to zero}
-{that both metric criteria are equivalent to coordinatewise convergence.}
+For every $u,v,w\in\R^m$ and every $i\in\{1,\ldots,m\}$ it holds that $|u_i-w_i|\leq |u_i-v_i|+|v_i-w_i|\leq d_\infty(u,v)+d_\infty(v,w)$. Taking the maximum over $i$ gives the triangle inequality. Nonnegativity and symmetry follow from those of $|\cdot|$, and $d_\infty(u,v)=0$ is equivalent to $(\forall i\in\{1,\ldots,m\})\ u_i=v_i$.
+\argument{the definition of the maximum}{that $d_\infty(u,v)^2\leq\sum_{i=1}^m|u_i-v_i|^2\leq m\,d_\infty(u,v)^2$.}
+Taking square roots gives the asserted bounds. For every $i$, $|x_{n,i}-x_i|\leq d_\infty(x_n,x)\leq\|x_n-x\|_2$, so convergence in either metric implies convergence of each coordinate.
+Conversely, let every coordinate converge, let $\varepsilon\in(0,\infty)$, and for every $i\in\{1,\ldots,m\}$ let $N_i\in\N$ satisfy $(\forall n\in\N)(n\geq N_i\Rightarrow |x_{n,i}-x_i|<\varepsilon/\sqrt m)$. Let $N=\max_i N_i$.
+\argument{the finite maximum bound}{that for every $n\in\N$ with $n\geq N$ it holds that $d_\infty(x_n,x)\leq\|x_n-x\|_2\leq\sqrt m\max_i|x_{n,i}-x_i|<\varepsilon$.}
 \end{aproof}
 In particular, a complex sequence converges if and only if its real and
 imaginary parts converge to the corresponding parts of the limit.

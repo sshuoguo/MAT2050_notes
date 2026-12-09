@@ -22,7 +22,7 @@ Then $\sum_{k=1}^\infty u_k$ converges absolutely at each point and uniformly on
 Let $S_n(x)=\sum_{k=1}^n u_k(x)$ and $T_n=\sum_{k=n+1}^\infty M_k$, so $T_n\downarrow0$.
 \argument{comparison with $\sum_k M_k$}{that the series converges absolutely at each $x\in E$ to a value $S(x)$.}
 
-\argument{the triangle inequality}{that for every $m,n\in\N$ with $m>n$ and every $x\in E$ it holds that $|S_m(x)-S_n(x)|\leq\sum_{k=n+1}^m M_k\leq T_n$. First let $m\to\infty$ at fixed $x$, then take the supremum to get $\|S-S_n\|_{\infty,E}\leq T_n\to0$.}
+\argument{the triangle inequality}{that for every $m,n\in\N$ with $m>n$ and every $x\in E$ it holds that $|S_m(x)-S_n(x)|\leq\sum_{k=n+1}^m M_k\leq T_n$. For every $n\in\N$ and $x\in E$, passage to the limit as $m\to\infty$ gives $|S(x)-S_n(x)|\leq T_n$. For every $\varepsilon\in(0,\infty)$ there is $N\in\N$ with $T_N<\varepsilon$, and for every $n\in\N$ with $n\geq N$ and every $x\in E$ it holds that $|S(x)-S_n(x)|\leq T_n\leq T_N<\varepsilon$.}
 \end{aproof}
 
 \begin{athm}{example}{ex:sine-series}[A uniform error bound for a trigonometric series]
@@ -33,7 +33,7 @@ Then $S_n$ converges uniformly on $\R$ to a continuous function $S$, and for eve
 \begin{aproof}
 For every $k\in\N$ and every $x\in\R$ it holds that $|\sin(kx)|/k^2\leq1/k^2$. For every $k\in\N$ with $k\geq2$ it holds that $1/k^2\leq 1/(k-1)-1/k$.
 \argument{these bounds;\cref{thm:m-test}}
-{that $S_n$ converges uniformly and the error is bounded by the telescoping tail $1/n$.}
+{that $S_n$ converges uniformly and for every $n\in\N$ it holds that $\|S-S_n\|_{\infty,\R}\leq\sum_{k=n+1}^\infty1/k^2\leq\lim_{m\to\infty}(1/n-1/m)=1/n$.}
 
 \argument{\cref{cor:uniform-continuity-limit}}{that $S$ is continuous.}
 \end{aproof}
@@ -48,7 +48,7 @@ Then the series converges uniformly on $[-r,r]$ to a continuous function $S$ and
 (cf. \cref{def:uniform-series,def:radius})
 \end{athm}
 \begin{aproof}
-For $|x|\leq r<R$ one has $|c_kx^k|\leq M_k=|c_k|r^k$, and the series of $M_k$ converges by the radius theorem.
+For every $k\in\N_0$ let $M_k=|c_k|r^k$. For every $k\in\N_0$ and every $x\in[-r,r]$ it holds that $|c_kx^k|\leq M_k$, and $\sum_k M_k<\infty$ by \cref{thm:radius} at $z=r$.
 \argument{the uniform majorant test}{that the sum $S$ exists uniformly, and for every $n\in\N_0$ it holds that
 \begin{equation}
  \sup_{|x|\leq r}\left|S(x)-\sum_{k=0}^n c_kx^k\right|\leq\sum_{k=n+1}^\infty |c_k|r^k\longrightarrow0.
@@ -65,6 +65,6 @@ Then for every $n\in\N_0$ it holds that $\|S_n-S\|_{\infty,[-r,r]}\leq r^{n+1}/(
 \argument{the geometric remainder $x^{n+1}/(1-x)$}
 {that its absolute value on $[-r,r]$ is bounded by $r^{n+1}/(1-r)$.}
 
-\argument{the equality $\sup_{|x|<1}|S_{n+1}(x)-S_n(x)|=1$;\cref{thm:uniform-cauchy}}
-{that uniform convergence fails on the full open interval.}
+For every $N\in\N$ let $n=N$, $m=N+1$, and $x=2^{-1/(N+1)}\in(0,1)$.
+\argument{the equality $|S_m(x)-S_n(x)|=x^{N+1}=1/2$;\cref{thm:uniform-cauchy}}{that no $N$ can satisfy the uniform Cauchy condition at accuracy $1/2$ on $(-1,1)$.}
 \end{aproof}

@@ -43,7 +43,8 @@ When $v\neq0$, let $t=\langle u,v\rangle/\|v\|_2^2$.
 \argument{expansion of $\|u+v\|_2^2$;the inner-product bound}
 {that $\|u+v\|_2^2\leq(\|u\|_2+\|v\|_2)^2$.}
 
-\argument{the norm inequality;symmetry and positive definiteness of the formula for distance}
+For every $u,v,w\in\R^m$ the preceding inequality at $u-v,v-w$ gives $\|u-w\|_2\leq\|u-v\|_2+\|v-w\|_2$. Also $\|u-v\|_2=\|v-u\|_2$, and the sum of the nonnegative $|u_i-v_i|^2$ is zero exactly when every $u_i=v_i$.
+\argument{these three properties and nonnegativity}
 {that $(u,v)\mapsto\|u-v\|_2$ is a metric, with the usual real and complex distances in dimensions one and two.}
 \end{aproof}
 \subsection{Interior, closure, and boundary}\label{sec:types-of-points}
@@ -137,7 +138,7 @@ and
 Let $p\in X$. For every $r\in(0,\infty)$ it holds that $p\in B_r(p)$. Consequently $\interior A\subseteq A\subseteq\overline A$.
 \argument{the definitions of closure and accumulation point}[plural]{that $A'\subseteq\overline A$ and, for $p\notin A$,
 \begin{equation}
- p\in\overline A\iff(\forall r>0)(\exists a\in A)\;0<d(a,p)<r\iff p\in A'.
+ p\in\overline A\iff(\forall r\in(0,\infty))(\exists a\in A)\;0<d(a,p)<r\iff p\in A'.
 \end{equation}}
 Thus $\overline A=A\cup A'$.
 
@@ -146,7 +147,8 @@ Thus $\overline A=A\cup A'$.
  p\notin\overline A\iff(\exists r>0)\ B_r(p)\cap A=\varnothing\iff p\in\interior(X\setminus A)=\exterior A.
 \end{equation}}
 
-\argument{the two ball conditions for the boundary}[plural]{that
+For every $p\in X$, the condition $p\in\overline A\cap\overline{X\setminus A}$ means that for every $r\in(0,\infty)$ both $B_r(p)\cap A$ and $B_r(p)\cap(X\setminus A)$ are nonempty.
+\argument{this condition and $\overline{X\setminus A}=X\setminus\interior A$}{that
 \begin{equation}
  \partial A=\overline A\cap\overline{X\setminus A}=\overline A\setminus\interior A=\partial(X\setminus A).
 \end{equation}}
@@ -181,7 +183,7 @@ every ball $B_r(p)=\{x\in X:d(x,p)<r\}$ with $p\in X$ and $r>0$ is open, the set
  A'\subseteq A\iff \overline A=A\iff \interior(A^c)=A^c.
 \end{equation}}
 
-\emph{Open balls.} Let $p\in X$, let $r>0$, let $x\in B_r(p)$, and let $\rho=r-d(x,p)>0$.
+\emph{Open balls.} Let $p\in X$, let $r\in(0,\infty)$, let $x\in B_r(p)$, and let $\rho=r-d(x,p)>0$.
 \argument{the triangle inequality}{that for every $y\in B_\rho(x)$,
 \begin{equation}
  d(y,p)\leq d(y,x)+d(x,p)<\rho+d(x,p)=r.
@@ -189,14 +191,14 @@ every ball $B_r(p)=\{x\in X:d(x,p)<r\}$ with $p\in X$ and $r>0$ is open, the set
 Thus $B_\rho(x)\subseteq B_r(p)$.
 
 \emph{Unions.} Let $x\in\bigcup_{i\in I}U_i$ and let $j\in I$ satisfy $x\in U_j$.
-\argument{openness of $U_j$}{that for some $r>0$, $x\in B_r(x)\subseteq U_j\subseteq\bigcup_{i\in I}U_i$.}
+\argument{openness of $U_j$}{that for some $r\in(0,\infty)$, $x\in B_r(x)\subseteq U_j\subseteq\bigcup_{i\in I}U_i$.}
 
 \emph{Finite intersections.} Suppose $J\ne\varnothing$ and $x\in\bigcap_{i\in J}U_i$. For every $i\in J$ let $r_i\in(0,\infty)$ satisfy $B_{r_i}(x)\subseteq U_i$.
 \argument{the choice $r=\min_{i\in J}r_i>0$}{that
 \begin{equation}
  x\in B_r(x)\subseteq\bigcap_{i\in J} B_{r_i}(x)\subseteq\bigcap_{i\in J} U_i.
 \end{equation}}
-For an empty family the union is $\varnothing$ and the intersection is $X$. Both are open.
+If $I=\varnothing$ the union is $\varnothing$, for which the open-set condition is vacuous. If $J=\varnothing$ the intersection is $X$, and for every $x\in X$ it holds that $B_1(x)\subseteq X$.
 
 \emph{Closed sets.}
 \argument{De Morgan's laws}[plural]{that

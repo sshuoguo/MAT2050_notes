@@ -68,7 +68,8 @@ Then the constant function $c$ is integrable with $\int_a^b c\,d\alpha=c(\alpha(
 (cf. \cref{def:indicator,def:darboux-integrals,def:stieltjes-integrability})
 \end{athm}
 \begin{aproof}
-\argument{the equality of both sums to $c\sum_i\Delta_i\alpha$ for constants}
+For every partition $P=\{t_0,\ldots,t_n\}$ and every $i\in\{1,\ldots,n\}$, the infimum and supremum of the constant function on $[t_{i-1},t_i]$ are both $c$. The increments sum to $\alpha(b)-\alpha(a)$.
+\argument{the equality of the two Darboux sums for every $P$}
 {that the integral of a constant is $c(\alpha(b)-\alpha(a))$.}
 
 \argument{\cref{thm:rational-density,cor:irrational-density};the nondegenerate subintervals of a partition}
@@ -102,7 +103,7 @@ For every $j\in\{1,2\}$ it holds that $m\leq m_j\leq M_j\leq M$ and $h_j\geq0$.
  m(h_1+h_2)\leq m_1h_1+m_2h_2\leq M_1h_1+M_2h_2\leq M(h_1+h_2).
 \end{equation}}
 
-\argument{addition of the contributions from all other intervals}{that the lower sum increases weakly and the upper sum decreases weakly. Inserting the finitely many points of $Q\setminus P$ proves the claim.}
+\argument{addition of the contributions from all other intervals}{that the lower sum increases weakly and the upper sum decreases weakly. Let $s_1,\ldots,s_k$ enumerate $Q\setminus P$ and let $P_j=P\cup\{s_1,\ldots,s_j\}$ for $0\leq j\leq k$. Applying the one-point inequality to every consecutive pair $P_{j-1},P_j$ gives the bounds from $P_0=P$ to $P_k=Q$, including equality when $k=0$.}
 \end{aproof}
 
 \begin{tcolorbox}[resultbox]
@@ -116,7 +117,7 @@ Then for all partitions $P,Q$ of $[a,b]$ it holds that
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $L_P=L(P,f,\alpha)$ and $U_P=U(P,f,\alpha)$. For any $P,Q$, let $R=P\cup Q$.
+Write $L_P=L(P,f,\alpha)$ and $U_P=U(P,f,\alpha)$. Let $P,Q$ be any two partitions of $[a,b]$, and let $R=P\cup Q$. The inclusions $P\subseteq R$ and $Q\subseteq R$ permit two separate applications of \cref{lem:refinement-inequality}.
 \argument{refinement monotonicity}{that $L_P\leq L_R\leq U_R\leq U_Q$.}
 
 \argument{taking the supremum in $P$ and then the infimum in $Q$}{that $L_P\leq\sup_{P'}L_{P'}=\underline I_\alpha(f)\leq\overline I_\alpha(f)=\inf_{Q'}U_{Q'}\leq U_Q$.}
@@ -140,7 +141,8 @@ Write $L_P=L(P,f,\alpha)$ and $U_P=U(P,f,\alpha)$.
 
 \emph{Reverse direction.} For every partition $P$ of $[a,b]$ it holds that $0\leq\overline I_\alpha(f)-\underline I_\alpha(f)\leq U_P-L_P$.
 For every $\varepsilon\in(0,\infty)$ let $P$ be a partition satisfying $U_P-L_P<\varepsilon$.
-\argument{the preceding bound}{that $\underline I_\alpha(f)=\overline I_\alpha(f)$.}
+Let $d=\overline I_\alpha(f)-\underline I_\alpha(f)\geq0$. If $d>0$, the partition just constructed with $\varepsilon=d/2$ gives $d\leq U_P-L_P<d/2$.
+\argument{this contradiction}{that $d=0$ and $f$ is integrable.}
 \end{aproof}
 
 \begin{tcolorbox}[resultbox]
@@ -166,7 +168,7 @@ Then for all $\varepsilon\in(0,\infty)$ there exists a partition $P$ such that f
 \end{tcolorbox}
 \begin{aproof}
 Let $I=\int_a^b f\,d\alpha$, let $L_Q=L(Q,f,\alpha)$ and $U_Q=U(Q,f,\alpha)$ denote the Darboux sums of a partition $Q$, let $\varepsilon\in(0,\infty)$, and let $P$ be a partition of $[a,b]$ satisfying $D(P,f,\alpha)<\varepsilon$. For every refinement $Q$ of $P$ and every family $\xi$ of tags on $Q$ let $S=S(Q,f,\alpha;\xi)$.
-\argument{nonnegativity of the weights}{that $L_Q\leq S\leq U_Q$. By \cref{prop:darboux-bounds}, $L_Q\leq I\leq U_Q$ as well.}
+\argument{nonnegativity of the weights}{that $L_Q\leq S\leq U_Q$: for every subinterval $J_i$ of $Q$, $\inf_{J_i} f\leq f(\xi_i)\leq\sup_{J_i}f$, and its weight is nonnegative. By \cref{prop:darboux-bounds}, $L_Q\leq I\leq U_Q$ as well.}
 
 \argument{the common interval bound}{that $|S-I|\leq U_Q-L_Q\leq D(P,f,\alpha)<\varepsilon$.}
 \end{aproof}
@@ -181,11 +183,12 @@ Then $f\in\mathcal R_\alpha[a,b]$ with $\int_a^b f\,d\alpha=J$ if and only if th
 {that for every $n\in\N$ there exists a partition $P_n$ such that for every family $\xi$ of tags on $P_n$ it holds that $|S(P_n,f,\alpha;\xi)-J|<1/n$.}
 
 Conversely, let $(P_n)$ satisfy the convergence property and let $A=\alpha(b)-\alpha(a)$.
-\argument{approximation of each subinterval supremum and infimum within $1/n$}
+For every $n\in\N$ and every subinterval $I_i$ of $P_n$ let $\xi_{n,i}^+,\xi_{n,i}^-\in I_i$ satisfy $f(\xi_{n,i}^+)>\sup_{I_i}f-1/n$ and $f(\xi_{n,i}^-)<\inf_{I_i}f+1/n$. These points exist by \cref{prop:sup-approx}. Let $S_n^+$ and $S_n^-$ be the tagged sums of these two families.
+\argument{multiplication by the respective nonnegative weights and summation}
 {that for every $n\in\N$ there exist tagged sums $S_n^+$ and $S_n^-$ on $P_n$ such that $0\leq U(P_n,f,\alpha)-S_n^+\leq A/n$ and $0\leq S_n^- - L(P_n,f,\alpha)\leq A/n$.}
 
-\argument{the convergence of both tagged sums to $J$;\cref{prop:darboux-bounds}}
-{that $\underline I_\alpha(f)=\overline I_\alpha(f)=J$.}
+By the hypothesis for every tag sequence, $S_n^+\to J$ and $S_n^-\to J$. The estimates give $U(P_n,f,\alpha)\to J$ and $L(P_n,f,\alpha)\to J$.
+\argument{\cref{prop:darboux-bounds} at every $P_n$;passage to the limit}{that $J\leq\underline I_\alpha(f)\leq\overline I_\alpha(f)\leq J$.}
 \end{aproof}
 
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing with $\alpha(b)>\alpha(a)$, and let $f=\mathbf{1}_{[a,b]\cap\Q}$ on $[a,b]$. Then on every partition of $[a,b]$ the tagged sum of $f$ is $0$ if all tags are irrational and $\alpha(b)-\alpha(a)$ if all tags are rational.
@@ -201,7 +204,8 @@ Then $f\in\mathcal R_\alpha[a,b]$.
 \begin{aproof}
 Let $A=\alpha(b)-\alpha(a)\geq0$ and let $\varepsilon\in(0,\infty)$. By uniform continuity, let $\delta\in(0,\infty)$ be such that for all $s,t\in[a,b]$ with $|s-t|<\delta$ it holds that $|f(s)-f(t)|<\varepsilon/(1+A)$.
 Let $n\in\N$ satisfy $(b-a)/n<\delta$. For every $i\in\{0,\ldots,n\}$ let $t_i=a+i(b-a)/n$, and let $P=\{t_0,\ldots,t_n\}$. Then $\|P\|=(b-a)/n<\delta$. For every $i\in\{1,\ldots,n\}$ let $J_i=[t_{i-1},t_i]$, let $\omega_i=\sup_{t\in J_i}f(t)-\inf_{t\in J_i}f(t)$, and let $\Delta_i\alpha=\alpha(t_i)-\alpha(t_{i-1})$.
-\argument{uniform continuity at radius $\delta$}{that for every $i\in\{1,\ldots,n\}$ it holds that $\omega_i\leq\varepsilon/(1+A)$.}
+For every $i\in\{1,\ldots,n\}$ and every $s,t\in J_i$ we have $|s-t|\leq (b-a)/n<\delta$.
+\argument{the uniform estimate at this pair}{that for every $i\in\{1,\ldots,n\}$ it holds that $\omega_i=\sup_{s,t\in J_i}(f(s)-f(t))\leq\varepsilon/(1+A)$.}
 
 \argument{summation with the nonnegative weights $\Delta_i\alpha$}{that
 \begin{equation}
@@ -218,7 +222,7 @@ Then $\varphi\circ f\in\mathcal R_\alpha[a,b]$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $h=\varphi\circ f$, let $C=\max_{u\in[m,M]}|\varphi(u)|$, let $A=\alpha(b)-\alpha(a)$, and fix $\varepsilon\in(0,\infty)$.
+Let $h=\varphi\circ f$, let $C=\max_{u\in[m,M]}|\varphi(u)|$, let $A=\alpha(b)-\alpha(a)$, and let $\varepsilon\in(0,\infty)$.
 Let $\delta\in(0,\infty)$ be such that for every $u,v\in[m,M]$ with $|u-v|<\delta$ it holds that $|\varphi(u)-\varphi(v)|<\varepsilon/[2(A+1)]$.
 Let $n\in\N$ and let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$ with $a=t_0<\cdots<t_n=b$. For every $i\in\{1,\ldots,n\}$ let $J_i=[t_{i-1},t_i]$ and let $\Delta_i\alpha=\alpha(t_i)-\alpha(t_{i-1})$. For every $i\in\{1,\ldots,n\}$ and every $u\in\{f,h\}$ let $\omega_i^u=\sup_{t\in J_i}u(t)-\inf_{t\in J_i}u(t)$.
 \argument{the bound $|h|\leq C$}
@@ -232,6 +236,7 @@ Let $n\in\N$ and let $P=\{t_0,\ldots,t_n\}$ be a partition of $[a,b]$ with $a=t_
  \leq \frac{\varepsilon A}{2(A+1)}+\frac{2C}{\delta}D(P,f,\alpha).
 \end{equation}}
 
-\argument{\cref{thm:darboux-criterion} applied to $f$ at accuracy $\delta\varepsilon/[4(C+1)]$ and then to $h$}
-{that $h$ is integrable.}
+By \cref{thm:darboux-criterion}, let $P_\varepsilon$ satisfy $D(P_\varepsilon,f,\alpha)<\delta\varepsilon/[4(C+1)]$.
+\argument{the preceding bound at $P=P_\varepsilon$}{that $D(P_\varepsilon,h,\alpha)\leq\varepsilon A/[2(A+1)]+\varepsilon C/[2(C+1)]<\varepsilon$.}
+Since $\varepsilon$ was arbitrary, \cref{thm:darboux-criterion} gives $h\in\mathcal R_\alpha[a,b]$.
 \end{aproof}

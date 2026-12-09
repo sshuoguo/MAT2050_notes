@@ -11,7 +11,7 @@ Then $f(K)$ is compact in $Y$.
 \emph{Open-cover proof.} Let $(V_i)_{i\in I}$ be an open cover of $f(K)$. By continuity, $U_i=f^{-1}(V_i)$ is open in $K$, and $\bigcup_{i\in I}U_i=K$.
 \argument{compactness of $K$}{that some finite $J\subseteq I$ satisfies $K=\bigcup_{i\in J}U_i$, so $f(K)=\bigcup_{i\in J}f(U_i)\subseteq\bigcup_{i\in J}V_i$.}
 
-\emph{Sequential proof.} Let $(y_n)_{n\in\N}$ be a sequence in $f(K)$. For every $n\in\N$ let $x_n\in K$ satisfy $f(x_n)=y_n$. By compactness, some subsequence $x_{n_j}$ converges to $x\in K$.
+\emph{Sequential proof.} Let $(y_n)_{n\in\N}$ be a sequence in $f(K)$. For every $n\in\N$ let $x_n\in K$ satisfy $f(x_n)=y_n$. By \cref{prop:compact-sequential}, let $x\in K$ and let $(n_j)_{j\in\N}$ be strictly increasing with $x_{n_j}\to x$.
 \argument{sequential continuity}{that $y_{n_j}=f(x_{n_j})\to f(x)\in f(K)$. Thus $f(K)$ is compact by \cref{thm:metric-compactness}.}
 \end{aproof}
 \begin{athm}{cor}{cor:bounded-continuous}[Boundedness on a compact domain]
@@ -21,7 +21,7 @@ Then there exists $M\in[0,\infty)$ such that for every $x\in K$ it holds that $|
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:compact-image,thm:compact-closed-bounded}}[plural]
-{that $f(K)$ is bounded in $\R$.}
+{that $f(K)$ is bounded in $\R$. If $K=\varnothing$, $M=0$ suffices. Otherwise let $c\in\R$ and $r>0$ satisfy $f(K)\subseteq(c-r,c+r)$ and let $M=|c|+r$. For every $x\in K$ it holds that $|f(x)|\leq |f(x)-c|+|c|<M$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:evt}[Extreme value theorem]\index{extreme value theorem}
@@ -33,7 +33,7 @@ Then there exist $p,q\in K$ such that for all $x\in K$ it holds that $f(p)\leq f
 \begin{aproof}
 Let $S=f(K)$. Its compactness implies that $S$ is closed and bounded, and $K\ne\varnothing$ implies $S\ne\varnothing$. Write $m=\inf S$ and $M=\sup S$.
 For every $n\in\N$ let $s_n,t_n\in S$ satisfy $m\leq s_n<m+1/n$ and $M-1/n<t_n\leq M$. Such points exist by the defining properties of the infimum and supremum.
-\argument{these inequalities}[plural]{that $s_n\to m$ and $t_n\to M$.}
+Let $\varepsilon\in(0,\infty)$ and let $N\in\N$ satisfy $1/N<\varepsilon$. \argument{these inequalities}{that for every $n\in\N$ with $n\geq N$ it holds that $\max\{|s_n-m|,|t_n-M|\}<1/n\leq1/N<\varepsilon$, proving $s_n\to m$ and $t_n\to M$.}
 
 \argument{closedness of $S$}{that $m=\lim_n s_n\in S$ and $M=\lim_n t_n\in S$. Let $p,q\in K$ satisfy $f(p)=m$ and $f(q)=M$.}
 \end{aproof}
@@ -50,7 +50,7 @@ Then $f(E)$ is connected.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Suppose $(U,V)$ separates $f(E)$. Regard $f$ as a continuous map from $E$ onto the subspace $f(E)$. Then $A=f^{-1}(U)$ and $B=f^{-1}(V)$ are open in $E$ and nonempty.
+Suppose $(U,V)$ separates $f(E)$. Regard $f$ as a continuous map from $E$ onto the subspace $f(E)$. By \cref{prop:relative-open}, let $U_0,V_0$ be open in $Y$ with $U=f(E)\cap U_0$ and $V=f(E)\cap V_0$. Then $A=f^{-1}(U)=f^{-1}(U_0)$ and $B=f^{-1}(V)=f^{-1}(V_0)$ are open in $E$ by \cref{thm:open-preimages}. Each contains a preimage since $U,V$ are nonempty subsets of $f(E)$.
 \argument{the preimage identities}[plural]{that $A\cap B=f^{-1}(U\cap V)=\varnothing$ and $A\cup B=f^{-1}(U\cup V)=E$. This would separate the connected space $E$.}
 \end{aproof}
 \begin{athm}{cor}{cor:ivt}[Intermediate value theorem]\index{intermediate value theorem}
@@ -60,7 +60,7 @@ Then there exists $p\in E$ such that $f(p)=c$.
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:connected-image,thm:connected-real}}[plural]
-{that $f(E)$ is an interval containing $f(a)$ and $f(b)$, hence contains $c$.}
+{that $f(E)$ is an interval containing $f(a)$ and $f(b)$. It contains the closed interval with these endpoints, so $c\in f(E)=\{f(z):z\in E\}$. Thus there exists $p\in E$ satisfying $f(p)=c$.}
 \end{aproof}
 
 \begin{athm}{cor}{cor:ivt-zero}[Opposite endpoint signs]
@@ -69,6 +69,6 @@ Then there exists $p\in(a,b)$ such that $f(p)=0$.
 (cf. \cref{def:connected})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:connected-real,cor:ivt};the fact that zero lies strictly between $f(a)$ and $f(b)$}
+\argument{\cref{thm:connected-real,cor:ivt};$\min\{f(a),f(b)\}<0<\max\{f(a),f(b)\}$ from $f(a)f(b)<0$}
 {that there exists $p\in[a,b]$ with $f(p)=0$, which differs from both endpoints.}
 \end{aproof}

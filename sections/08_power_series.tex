@@ -16,7 +16,8 @@ Then the differentiated series has radius $R$, $F$ is infinitely differentiable 
 \begin{aproof}
 Let $\rho$ be the radius of the differentiated series, let $s\in(0,R)$, and let $r\in(0,s)$.
 For every $k\in\N$ and every $x\in[-r,r]$ it holds that $|k c_kx^{k-1}|\leq s^{-1}k(r/s)^{k-1}|c_k|s^k$.
-\argument{this estimate;boundedness of $(k(r/s)^{k-1})$;\cref{thm:m-test}}
+Let $q=r/s\in(0,1)$. For every $k\in\N$ it holds that $kq^{k-1}\leq\sum_{j=0}^{k-1}q^j\leq1/(1-q)$. Since $s<R$, $\sum_k |c_k|s^k<\infty$.
+\argument{the summable majorant $|c_k|s^{k-1}/(1-q)$;\cref{thm:m-test}}
 {that the differentiated series converges uniformly on $[-r,r]$ and absolutely at $r$, so $\rho\geq R$.}
 
 For every $t\in(R,\rho)$ it holds that $\sum_{k\geq1}|c_k|t^k\leq t\sum_{k\geq1}k|c_k|t^{k-1}$.
@@ -24,7 +25,7 @@ For every $t\in(R,\rho)$ it holds that $\sum_{k\geq1}|c_k|t^k\leq t\sum_{k\geq1}
 {that such a $t$ would contradict \cref{thm:radius}, hence $\rho=R$.}
 
 \argument{\cref{cor:differentiate-series} on $[-r,r]$ with anchor $x_0=0$;arbitrariness of $r$}
-{that the derivative formula holds throughout $(-R,R)$ and iteration proves infinite differentiability.}
+{that the derivative formula holds at every $x$ with $|x|<r$. For every $x\in(-R,R)$ there exist $r,s$ with $|x|<r<s<R$. The differentiated series again has radius $R$, so induction on the derivative order gives differentiability of every order on that same interval.}
 
 \argument{\cref{cor:uniform-power-series,cor:integrate-series};integration of each monomial}
 {that the asserted formula holds on every $[a,b]\subseteq(-R,R)$.}
@@ -57,5 +58,5 @@ and
 
 For every $k\in\N$ with $k>N$ it holds that $0<1/k\leq1/(N+1)$.
 \argument{this inequality;the geometric tail}
-{that the logarithmic error bound holds.}
+{that $0<\sum_{k=N+1}^\infty1/(k2^k)\leq (N+1)^{-1}\sum_{k=N+1}^\infty 2^{-k}=1/((N+1)2^N)$.}
 \end{aproof}

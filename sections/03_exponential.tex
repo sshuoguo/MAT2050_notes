@@ -8,7 +8,8 @@ Then the series $\sum_{n=0}^\infty x^n/n!$ converges absolutely.
 \end{tcolorbox}
 \begin{aproof}
 If $x\neq0$, then for every $n\in\N_0$ it holds that $|(x^{n+1}/(n+1)!)/(x^n/n!)|=|x|/(n+1)$.
-\argument{this equality;\cref{thm:ratio-test}}
+Let $N\in\N$ satisfy $N>2|x|$. For every $n\in\N$ with $n\geq N$ the ratio is at most $|x|/(N+1)<1/2$.
+\argument{this bound;\cref{thm:ratio-test}}
 {that the series converges absolutely if $x\neq0$.}
 
 \argument{the vanishing terms of index $n\geq1$ at $x=0$}[plural]{that the series converges at $x=0$ as well.}
@@ -28,7 +29,7 @@ Then $0<e-S_n\leq1/(n\,n!)$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-For every $j\in\N$ it holds that $(n+j)!=n!\prod_{i=1}^{j}(n+i)\geq n!(n+1)^j$.
+For every $j\in\N$ and every $i\in\{1,\ldots,j\}$ it holds that $n+i\geq n+1$. Multiplication of these positive factors gives $(n+j)!=n!\prod_{i=1}^{j}(n+i)\geq n!(n+1)^j$.
 \argument{summation of the resulting geometric bound}{that
 \begin{equation}
  0< e-S_n=\sum_{j=1}^{\infty}\frac{1}{(n+j)!}\leq\frac{1}{n!}\sum_{j=1}^{\infty}\frac{1}{(n+1)^j}=\frac{1}{n\,n!}.
@@ -40,7 +41,7 @@ Then $e\in\R\setminus\Q$.
 (cf. \cref{def:exponential-series})
 \end{athm}
 \begin{aproof}
-Assume for contradiction that $e=p/q$ for some $p,q\in\N$ and let $n\geq\max\{q,2\}$.
+Assume for contradiction that $e=p/q$ for some $p,q\in\N$ and let $n=\max\{q,2\}\in\N$. Since $q\in\{1,\ldots,n\}$, the integer $n!=\prod_{j=1}^n j$ is a multiple of $q$.
 For every $k\in\{0,\ldots,n\}$ it holds that $k!\mid n!$.
 \argument{these divisibilities;$q\mid n!$}
 {that $n!e$ and $n!S_n$ are integers.}
@@ -61,7 +62,7 @@ Let $(t_n)_{n\in\N}=((1+1/n)^n)_{n\in\N}$.
  t_n=\sum_{k=0}^n\frac{1}{k!}\prod_{j=0}^{k-1}\left(1-\frac{j}{n}\right)\leq e.
 \end{equation}}
 
-\argument{\lref{eq:binomial};nonnegativity of the omitted terms}{that for every $m\in\N_0$ the truncation at $k=m$ tends to $\sum_{k=0}^m1/k!$ and is a lower bound for $t_n$ when $n\geq m$.}
+\argument{\lref{eq:binomial};nonnegativity of the omitted terms}{that for every $m\in\N_0$ and every $n\geq\max\{1,m\}$ it holds that $t_n\geq\sum_{k=0}^m(k!)^{-1}\prod_{j=0}^{k-1}(1-j/n)$. For every $j<m$ we have $1-j/n\to1$; the finite product and sum rules give limit $\sum_{k=0}^m1/k!$ for the right side.}
 
 \argument{the limit of the truncation bounds when $m\to\infty$;\cref{thm:liminf-limsup}}
 {that $e\leq\liminf_n t_n\leq\limsup_n t_n\leq e$ and hence $t_n\to e$.}

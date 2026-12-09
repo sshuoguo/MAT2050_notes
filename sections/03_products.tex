@@ -21,17 +21,16 @@ Write $A_n=\sum_{j=0}^na_j$, $B_n=\sum_{j=0}^n b_j$, and let $C_n$ be the $n$th 
 \end{equation}}
 
 Let $M=1+\sup_{k\geq0}|B_k-B|$, let $\varepsilon\in(0,\infty)$, let $J\in\N$ satisfy $M\sum_{j>J}|a_j|<\varepsilon/2$, and let $H=1+\sum_{j=0}^J |a_j|$.
-\argument{convergence of $B_k$}{that for all sufficiently large $n>J$, $\max_{0\leq j\leq J}|B_{n-j}-B|<\varepsilon/(2H)$.}
+By $B_k\to B$, let $K\in\N$ satisfy $(\forall k\in\N)(k\geq K\Rightarrow |B_k-B|<\varepsilon/(2H))$. Let $N=J+K$.
+\argument{the lower bound $n-j\geq N-J=K$}{that for every $n\in\N$ with $n\geq N$ it holds that $\max_{0\leq j\leq J}|B_{n-j}-B|<\varepsilon/(2H)$.}
 
 \argument{splitting \lref{eq:product-error} at $J$}{that
 \begin{equation}
  |C_n-A_nB|\leq H\max_{0\leq j\leq J}|B_{n-j}-B|+M\sum_{j>J}|a_j|<\varepsilon.
 \end{equation}}
-Since $A_nB\to AB$, this proves $C_n\to AB$.
+We have proved $C_n-A_nB\to0$. Since $A_n\to A$, \cref{thm:sequence-algebra} yields $C_n=(C_n-A_nB)+A_nB\to0+AB$.
 \end{aproof}
-\caution{In a growing sum, convergence of each fixed-index summand is
-insufficient. For example, $\sum_{j=1}^n(1/n)=1$, although every fixed
-summand tends to zero. A cutoff must be fixed before taking $n\to\infty$.}
+\caution{For every $j,n\in\N$ let $b_{n,j}=1/n$ if $j\leq n$ and $b_{n,j}=0$ if $j>n$. For every $j\in\N$ it holds that $\lim_{n\to\infty}b_{n,j}=0$, while for every $n\in\N$ it holds that $\sum_{j=1}^n b_{n,j}=1$. In the product estimate above, $J$ depends on $\varepsilon$ and the threshold $N=J+K$ is taken after $J$.}
 \subsection{Rearrangements and conditional convergence}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:rearrangement}[Rearrangement]\index{rearrangement}
@@ -49,8 +48,8 @@ Then $\sum_{n=1}^\infty a_{\varphi(n)}=\sum_{n=1}^\infty a_n$.
 \begin{aproof}
 Let $\varepsilon\in(0,\infty)$ and let $N\in\N$ satisfy $\sum_{k>N}|a_k|<\varepsilon/2$.
 Let $M$ be the largest of the indices $\varphi^{-1}(1),\ldots,\varphi^{-1}(N)$.
-\argument{bijectivity of $\varphi$;the choice of $M$}
-{that for every $n\in\N$ with $n\geq M$ the first $n$ rearranged terms contain each of $a_1,\ldots,a_N$ at its original index and a finite subset of tail terms.}
+\argument{bijectivity of $\varphi$;$(\forall k\in\{1,\ldots,N\})\ \varphi^{-1}(k)\leq M$}
+{that for every $n\in\N$ with $n\geq M$ it holds that $\{1,\ldots,N\}\subseteq\{\varphi(1),\ldots,\varphi(n)\}$, with every additional index strictly greater than $N$.}
 
 \argument{\cref{thm:triangle};the tail bound}{that for every $n\in\N$ with $n\geq M$ it holds that
 \begin{equation}
@@ -76,5 +75,5 @@ List the positive terms as $p_1,p_2,\ldots$ and the negative terms as $-q_1,-q_2
 For every $j\in\N$ let $H_j$ and $L_j$ denote the sums at the upper and lower crossings of cycle $j$. For every $j\in\N$ with $j\geq2$ let $p_{i_j}$ and $-q_{k_j}$ be the last terms of the two blocks.
 \argument{the first-crossing rule}{that $0<H_j-L\leq p_{i_j}$ and $0<L-L_j\leq q_{k_j}$. Both bounds tend to zero since $a_n\to0$.}
 
-\argument{monotonicity within each block}{that its intermediate sums lie between its two endpoint sums. The endpoints tend to $L$, hence so do all rearranged partial sums.}
+\argument{monotonicity within each block}{that its intermediate sums lie between its two endpoint sums. Let $\varepsilon\in(0,\infty)$ and let $J\in\N$ satisfy $J\geq2$ and $(\forall j\in\N)(j\geq J\Rightarrow\max\{|H_j-L|,|L_j-L|\}<\varepsilon)$. Let $N$ be the index of the lower crossing of cycle $J$. Every partial sum with index $n\geq N$ is a crossing sum or lies between crossing sums of cycles $j\geq J$. It therefore belongs to $(L-\varepsilon,L+\varepsilon)$.}
 \end{aproof}

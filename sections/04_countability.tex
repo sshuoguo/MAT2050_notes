@@ -18,11 +18,10 @@ Then $B$ is finite if $A$ is finite, and both $B$ and $f(A)$ are countable if $A
 \begin{aproof}
 \argument{the bound $|B|\leq |A|$ for finite $A$}{that $B$ is finite in that case.}
 
-\argument{an enumeration of countably infinite $A$;retention of precisely the terms in $B$}
-{that the retained list is finite or enumerates $B$ bijectively.}
+If $A$ is countably infinite, let $e\colon\N\to A$ be bijective. For every $b\in B$ let $j(b)=e^{-1}(b)$. For every $b,b'\in B$, $j(b)=j(b')$ implies $b=e(j(b))=e(j(b'))=b'$.
+\argument{this injection into $\N$}{that $B$ is countable: the image $j(B)\subseteq\N$ is finite or has an increasing enumeration. Indeed, for any infinite $S\subseteq\N$ let $s_1=\min S$ and $s_{n+1}=\min\{s\in S:s>s_n\}$. Every $s\in S$ appears since there are at most $s-1$ smaller positive integers and the construction skips none of them. Composing with $j^{-1}$ enumerates $B$.}
 
-\argument{the list of images of the terms enumerating $A$;retention of only the first occurrence of each image}
-{that $f(A)$ is countable whenever $A$ is countable.}
+For every $y\in f(A)$ let $k(y)=\min\{j\in\N:f(e(j))=y\}$. This set is nonempty by $y\in f(A)$ and surjectivity of $e$. If $k(y)=k(z)$, then $y=f(e(k(y)))=z$. Thus $f(A)$ injects into $\N$. For finite $A$, $|f(A)|\leq |A|$.
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:countable-union}[Countable unions]
@@ -33,7 +32,8 @@ Then $\bigcup_{n\in\N}E_n$ is countable.
 \end{tcolorbox}
 \begin{aproof}
 For every $n\in\N$ with $E_n\ne\varnothing$ let $(e_{n,k})_{k\in K_n}$ list the elements of $E_n$ without repetition, where $K_n=\{1,\ldots,|E_n|\}$ if $E_n$ is finite and $K_n=\N$ otherwise.
-\argument{the finite bound on the number of pairs with $n+k=s$}{that visiting the pairs in order of increasing $s$, and then increasing $n$, reaches every occupied pair $(n,k)$ after finitely many visits.}
+For every $n,k\in\N$ with $k\in K_n$ let $s=n+k$. There are at most $\sum_{u=2}^{s}(u-1)=s(s-1)/2$ positive pairs with sum at most $s$.
+\argument{this index bound}{that visiting the pairs in order of increasing $s$, and then increasing $n$, reaches every occupied pair $(n,k)$ after finitely many visits.}
 
 \argument{retaining only the first occurrence of each value}{that the resulting list contains each element of $\bigcup_n E_n$ exactly once. It is empty, finite, or indexed by $\N$.}
 \end{aproof}
@@ -43,7 +43,8 @@ Then $A\times B$ is countable and $\Q$ is countably infinite.
 (cf. \cref{def:countability})
 \end{athm}
 \begin{aproof}
-\argument{a finite or countable enumeration of $A$;\cref{thm:countable-union}}
+For every $a\in A$ the map $b\mapsto(a,b)$ is a bijection from $B$ onto $\{a\}\times B$, and $A\times B=\bigcup_{a\in A}(\{a\}\times B)$.
+\argument{countability of $A$;\cref{thm:countable-union}}
 {that $A\times B$ is a countable union of countable sets $\{a\}\times B$.}
 
 \argument{the surjection $(p,q)\mapsto p/q$ from $\Z\times\N$ onto $\Q$;\cref{prop:countable-subset}}
@@ -59,7 +60,8 @@ Then $I$ and $\R$ are uncountable.
 \end{tcolorbox}
 \begin{aproof}
 Assume for contradiction that $I=\{r_n\colon n\in\N\}$ and let $I_0=I$.
-\argument{disjointness of the left and right closed thirds of $I_{n-1}$}
+For every $n\in\N$, if $I_{n-1}=[u,v]$ let $L=[u,u+(v-u)/3]$ and $R=[v-(v-u)/3,v]$. Since $u<v$, $L\cap R=\varnothing$.
+\argument{this disjointness}
 {that for every $n\in\N$ at least one of the two outer thirds of $I_{n-1}$ excludes $r_n$. For every $n\in\N$ let $I_n$ be such a third, so that $I_n\subseteq I_{n-1}$ and $r_n\notin I_n$.}
 
 \argument{\cref{thm:nested}}{that there exists $x\in I$ such that for every $n\in\N$ it holds that $x\in I_n$. For this $x$ and every $n\in\N$ it holds that $x\neq r_n$.}
@@ -73,7 +75,7 @@ Then we denote the middle-thirds Cantor set by $C=\bigcap_{n=0}^\infty C_n$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
-\begin{athm}{prop}{prop:cantor}[Uncountability and arbitrarily small covers]
+\begin{athm}{prop}{prop:cantor}[Uncountability and finite covers of prescribed total length]
 Let $C_0=[0,1]$, for every $n\in\N_0$ let $C_{n+1}=\{t/3:t\in C_n\}\cup\{(2+t)/3:t\in C_n\}$, and let $C=\bigcap_{n\ge0}C_n$ be the middle-thirds Cantor set.
 Then $C$ is uncountable and for all $\varepsilon\in(0,\infty)$ there is a finite family of open intervals covering $C$ with total length less than $\varepsilon$.
 (cf. \cref{def:cantor})
@@ -83,7 +85,7 @@ Then $C$ is uncountable and for all $\varepsilon\in(0,\infty)$ there is a finite
 \argument{the recursive construction}{that for every $n\in\N_0$ the set $C_n$ consists of $2^n$ disjoint closed intervals of length $3^{-n}$.}
 
 \argument{the nested-thirds argument of \cref{thm:uncountable} with each $I_n$ an interval of $C_n$}
-{that every proposed enumeration misses a point of $C$.}
+{that for every proposed enumeration $(x_n)_{n\in\N}$ of $C$ there are nested components $I_n\subseteq C_n$ with $x_n\notin I_n$: of the two outer thirds of $I_{n-1}$ at least one excludes $x_n$. By \cref{thm:nested} there exists $z\in\bigcap_n I_n\subseteq C$, and for every $n\in\N$ it holds that $z\ne x_n$.}
 
 Let $\varepsilon\in(0,\infty)$ and let $n\in\N$ satisfy $3(2/3)^n<\varepsilon$.
 \argument{enlargement of each component $[u,v]$ of $C_n$ to $(u-3^{-n},v+3^{-n})$}

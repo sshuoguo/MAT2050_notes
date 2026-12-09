@@ -20,7 +20,7 @@ Then for all $v\in\R^n$ it holds that $\|Av\|_2\leq\|A\|_{\mathrm{op}}\|v\|_2$, 
 If $v\ne0$, its normalization $w=v/\|v\|_2$ has norm one.
 \argument{the defining supremum}{that $\|Av\|_2=\|v\|_2\|Aw\|_2\leq\|A\|_{\mathrm{op}}\|v\|_2$, also valid at $v=0$.}
 
-\argument{the same estimate applied twice}{that for $\|v\|_2=1$, $\|BAv\|_2\leq\|B\|_{\mathrm{op}}\|Av\|_2\leq\|B\|_{\mathrm{op}}\|A\|_{\mathrm{op}}$. Take the supremum over $v$.}
+\argument{the same estimate applied twice}{that for every $v\in\R^n$ with $\|v\|_2=1$ it holds that $\|BAv\|_2\leq\|B\|_{\mathrm{op}}\|Av\|_2\leq\|B\|_{\mathrm{op}}\|A\|_{\mathrm{op}}$. Taking the supremum over all such $v$ gives the bound on $\|BA\|_{\mathrm{op}}$.}
 
 \argument{Cauchy--Schwarz on each row}{that
 \begin{equation}
@@ -45,7 +45,11 @@ and denote the linear derivative by $DF(a)=A$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:little-o}[Little-o remainder]\index{little-o notation}
 Let $n,m\in\N$, let $V\subseteq\R^n$ be an open neighbourhood of $0$, let $R\colon V\to\R^m$, and let $\|\cdot\|_2$ denote the Euclidean norm in each dimension.
-Then we write $R(h)=o(\|h\|_2)$ as $h\to0$ if $\lim_{h\to0,\,h\ne0}\|R(h)\|_2/\|h\|_2=0$.
+Then we write $R(h)=o(\|h\|_2)$ as $h\to0$ if
+\begin{equation}
+ (\forall\varepsilon\in(0,\infty))(\exists\delta>0)(\forall h\in V)\quad
+ 0<\|h\|_2<\delta\ \Longrightarrow\ \|R(h)\|_2<\varepsilon\|h\|_2 .
+\end{equation}
 (cf. \cref{def:euclidean-norm})
 \end{athm}
 \end{tcolorbox}
@@ -58,15 +62,12 @@ Then the map $DF(a)$ is unique and $F$ is continuous at $a$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\emph{Uniqueness.} Suppose linear maps $A$ and $B$ both satisfy the derivative condition. For every $T\in\{A,B\}$ and every $h\in\R^n$ with $a+h\in U$ let $R_T(h)=F(a+h)-F(a)-Th$. Let $v\in\R^n$ be a unit vector and let $h=tv$ with $t\ne0$ sufficiently small.
-\argument{the identity $(A-B)tv=R_B(tv)-R_A(tv)$}{that
-\begin{equation}
- \|(A-B)v\|_2\leq\frac{\|R_B(tv)\|_2}{|t|}+\frac{\|R_A(tv)\|_2}{|t|}\longrightarrow0.
-\end{equation}}
-Thus $A=B$ on unit vectors and hence everywhere by linearity.
+Let $A,B\colon\R^n\to\R^m$ be linear maps satisfying the derivative condition. Let $U-a=\{h\in\R^n:a+h\in U\}$. For every $T\in\{A,B\}$ and every $h\in U-a$ let $R_T(h)=F(a+h)-F(a)-Th$. Let $v$ be any unit vector and let $\varepsilon\in(0,\infty)$. By openness let $r\in(0,\infty)$ satisfy $B_r(a)\subseteq U$. For every $T\in\{A,B\}$ let $\delta_T\in(0,\infty)$ satisfy $(\forall h\in U-a)(0<\|h\|_2<\delta_T\Rightarrow \|R_T(h)\|_2<(\varepsilon/2)\|h\|_2)$. Let $t=\min\{r,\delta_A,\delta_B\}/2>0$.
+\argument{$t(A-B)v=R_B(tv)-R_A(tv)$}{that $\|(A-B)v\|_2\leq(\|R_A(tv)\|_2+\|R_B(tv)\|_2)/t<\varepsilon$.}
+Since $\varepsilon$ was arbitrary, $(A-B)v=0$. Every nonzero vector is a positive multiple of a unit vector, and linear maps send $0$ to $0$, so $A=B$.
 
-\emph{Continuity.}
-\argument{the expansion $F(a+h)-F(a)=Ah+R_A(h)$}{that $\|F(a+h)-F(a)\|_2\leq\|A\|_{\mathrm{op}}\|h\|_2+o(\|h\|_2)\to0$.}
+For continuity, let $\eta\in(0,\infty)$. At remainder accuracy $1$ let $s\in(0,\infty)$ satisfy $\|R_A(h)\|_2\leq\|h\|_2$ whenever $a+h\in U$ and $\|h\|_2<s$, including $h=0$. Let $\delta=\min\{s,\eta/(1+\|A\|_{\mathrm{op}})\}$.
+\argument{the identity $F(a+h)-F(a)=Ah+R_A(h)$}{that for every $h$ with $a+h\in U$ and $\|h\|_2<\delta$ it holds that $\|F(a+h)-F(a)\|_2\leq(1+\|A\|_{\mathrm{op}})\|h\|_2<\eta$.}
 \end{aproof}
 
 \subsection{Partial derivatives and the Jacobian}
@@ -90,7 +91,7 @@ Given a matrix $A$ with rows $A_i$, write $R(h)=F(a+h)-F(a)-Ah$ and let $R_i(h)=
 \begin{equation}
  \max_i|R_i(h)|\leq\|R(h)\|_2\leq\sqrt m\max_i|R_i(h)|.
 \end{equation}}
-After division by $\|h\|_2$ the middle term tends to zero exactly when every component error tends to zero. Conversely, if the component derivatives exist, take them as the rows of $A$.
+For every $h\ne0$ division by $\|h\|_2$ bounds each normalized coordinate error by the normalized vector error. Conversely, let each component be differentiable and let $A$ have the component derivatives as rows. For every $\varepsilon\in(0,\infty)$ and $i\in\{1,\ldots,m\}$ let $\delta_i\in(0,\infty)$ be such that for every $h\in\R^n$ with $a+h\in U$ and $0<\|h\|_2<\delta_i$ it holds that $|R_i(h)|/\|h\|_2<\varepsilon/\sqrt m$. With $\delta=\min_i\delta_i$, the displayed upper bound gives $\|R(h)\|_2/\|h\|_2<\varepsilon$ for every such $h$ with $\|h\|_2<\delta$.
 
 \argument{substitution of $h=te_j$ for the $j$th standard unit vector}{that $\partial_j F_i(a)=\lim_{t\to0}(F_i(a+te_j)-F_i(a))/t=A_i e_j=A_{ij}$.}
 \end{aproof}
@@ -102,7 +103,7 @@ Then for every $(h,k)\in\R^2$ it holds that $Df(a)[(h,k)]=2h+k$, and the tangent
 \end{athm}
 \begin{aproof}
 \argument{the expansion $(1+h)(2+k)=2+2h+k+hk$;the bound $2|hk|\leq h^2+k^2$}
-{that the remainder is of smaller order than $\sqrt{h^2+k^2}$, giving the linear derivative and the plane.}
+{that for every $\varepsilon\in(0,\infty)$ and every $(h,k)\in\R^2$ with $0<\sqrt{h^2+k^2}<2\varepsilon$ it holds that $|hk|/\sqrt{h^2+k^2}\leq\sqrt{h^2+k^2}/2<\varepsilon$. Thus $Df(1,2)[(h,k)]=2h+k$ and substitution of $h=x-1$, $k=y-2$ gives the plane.}
 \end{aproof}
 
 \begin{athm}{example}{ex:partials-no-differentiability}[Partial derivatives without differentiability]
@@ -111,7 +112,8 @@ Then $\partial_1 f(0,0)=\partial_2 f(0,0)=0$ and $f$ is not differentiable at $(
 (cf. \cref{def:frechet-derivative,def:partial-derivative})
 \end{athm}
 \begin{aproof}
-\argument{the restriction of $f$ to each coordinate axis}{that both coordinate derivatives at zero vanish.}
+For every $t\in\R\setminus\{0\}$ it holds that $f(t,0)=f(0,t)=f(0,0)=0$.
+\argument{the two difference quotients $(f(t,0)-f(0,0))/t$ and $(f(0,t)-f(0,0))/t$}{that both vanish for every $t\ne0$, so both coordinate derivatives equal zero.}
 
 \argument{\cref{ex:function-limits,prop:frechet-unique-continuous}}[plural]
 {that the discontinuity at zero rules out differentiability there.}
@@ -127,15 +129,16 @@ Then $F$ is differentiable at $a$ and $DF(a)=(\partial_j F_i(a))_{i,j}$ in the s
 \begin{aproof}
 \argument{\cref{prop:jacobian-components}}{that it suffices to prove the scalar assertion for a component $f=F_i$.}
 
-Let $r\in(0,\infty)$ satisfy $B_r(a)\subseteq U$, let $h=(h_1,\ldots,h_n)\in\R^n$ satisfy $\|h\|_2<r$, and for every $j\in\{0,\ldots,n\}$ let $y_j=a+\sum_{k=1}^j h_k e_k$. For every $j\in\{1,\ldots,n\}$ let $z_j\in[y_{j-1},y_j]$ satisfy
+By the domain hypothesis for the partial derivatives, for every $j\in\{1,\ldots,n\}$ let $r_j>0$ be such that $B_{r_j}(a)\subseteq U$ and $\partial_j f$ exists at every $z\in B_{r_j}(a)$. Let $r=\min_j r_j$, let $h=(h_1,\ldots,h_n)\in\R^n$ satisfy $\|h\|_2<r$, and for every $j\in\{0,\ldots,n\}$ let $y_j=a+\sum_{k=1}^j h_k e_k$. For every $j\in\{1,\ldots,n\}$ let $z_j\in[y_{j-1},y_j]$ satisfy
 \begin{equation}
  f(y_j)-f(y_{j-1})=\partial_j f(z_j)h_j.
 \end{equation}
-If $h_j=0$, take $z_j=y_j$. If $h_j\ne0$, existence follows from \cref{cor:mvt} along the coordinate segment.
+If $h_j=0$ let $z_j=y_j$. If $h_j\ne0$, every point of the segment has distance at most $\|h\|_2<r$ from $a$. The one-variable restriction along this segment has derivative $\partial_j f$ in the coordinate variable, so \cref{cor:mvt} gives such a $z_j$.
 \argument{telescoping}{that $f(a+h)-f(a)=\sum_{j=1}^n\partial_j f(z_j)h_j$.}
 
-\argument{the bound $\|z_j-a\|_2\leq\|h\|_2$;continuity of the partial derivatives at $a$}
-{that for all $\varepsilon\in(0,\infty)$ and all $h$ sufficiently small it holds that
+Let $\varepsilon\in(0,\infty)$. For every $j\in\{1,\ldots,n\}$ let $\delta_j\in(0,r)$ satisfy $(\forall z\in B_{\delta_j}(a))\ |\partial_j f(z)-\partial_j f(a)|<\varepsilon/\sqrt n$. Let $\delta=\min_j\delta_j$.
+\argument{the bound $\|z_j-a\|_2\leq\|h\|_2$ at each intermediate point;the preceding telescoping identity}
+{that for every $h\in\R^n$ with $\|h\|_2<\delta$ it holds that
 \begin{equation}
  |f(a+h)-f(a)-\nabla f(a)\cdot h|
  \leq\frac{\varepsilon}{\sqrt n}\sum_{j=1}^n|h_j|
@@ -164,5 +167,5 @@ Let $a\in U$. By \cref{thm:continuous-partials}, for every $x\in U$ the derivati
 \begin{equation}
  \|DF(x)-DF(a)\|_{\mathrm{op}}^2\leq\sum_{i=1}^{m}\sum_{j=1}^{n}|\partial_j F_i(x)-\partial_jF_i(a)|^2\longrightarrow0\quad(x\to a).
 \end{equation}}
-Here every term tends to zero by continuity of the corresponding partial derivative.
+Let $\varepsilon\in(0,\infty)$. For every $(i,j)$ let $\delta_{ij}>0$ be a continuity radius at $a$ for $\partial_jF_i$ at accuracy $\varepsilon/\sqrt{mn}$. For every $x\in U$ with $\|x-a\|_2<\min_{i,j}\delta_{ij}$ the displayed sum is less than $mn(\varepsilon/\sqrt{mn})^2=\varepsilon^2$.
 \end{aproof}

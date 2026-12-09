@@ -13,10 +13,10 @@ Then $f\in\mathcal R_\alpha[a,b]$ and for all $n\in\N$ it holds that
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $A=\alpha(b)-\alpha(a)$ and $e_n=\|f_n-f\|_{\infty,[a,b]}$. Uniform convergence gives $e_n\to0$. For some $n$, $e_n<1$, so $|f|\leq |f_n|+1$ and $f$ is bounded.
+Let $A=\alpha(b)-\alpha(a)$ and $e_n=\|f_n-f\|_{\infty,[a,b]}$. Uniform convergence gives $e_n\to0$. At accuracy $1$, let $N_0\in\N$ satisfy $(\forall n\in\N)(n\geq N_0\Rightarrow e_n<1)$. For every $t\in[a,b]$ it holds that $|f(t)|\leq |f_{N_0}(t)|+e_{N_0}\leq\sup_{s\in[a,b]}|f_{N_0}(s)|+1$, a finite bound.
 \argument{the pointwise bounds $f_n-e_n\leq f\leq f_n+e_n$ when $e_n<\infty$}[plural]{that on each subinterval the oscillation of $f$ is at most that of $f_n$ plus $2e_n$. Thus for every partition $P$ of $[a,b]$ it holds that $D(P,f,\alpha)\leq D(P,f_n,\alpha)+2Ae_n$.}
 
-Let $\varepsilon\in(0,\infty)$, let $n\in\N$ satisfy $2Ae_n<\varepsilon/2$, and let $P$ be a partition satisfying $D(P,f_n,\alpha)<\varepsilon/2$. This gives integrability of $f$ by the Darboux criterion.
+Let $\varepsilon\in(0,\infty)$, let $n\in\N$ satisfy $e_n<\varepsilon/(4(1+A))$ so that $2Ae_n<\varepsilon/2$, and let $P$ be a partition satisfying $D(P,f_n,\alpha)<\varepsilon/2$. This gives integrability of $f$ by the Darboux criterion.
 \argument{the integral bounds for the constant functions $\pm e_n$}[plural]{that
 \begin{equation}
  \left|\int_a^b f_n\,d\alpha-\int_a^b f\,d\alpha\right|=\left|\int_a^b (f_n-f)\,d\alpha\right|\leq Ae_n.
@@ -30,8 +30,8 @@ Then $S\in\mathcal R_\alpha[a,b]$ and $\int_a^b S\,d\alpha=\sum_{k=1}^\infty\int
 (cf. \cref{def:uniform-series,def:stieltjes-integrability})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:stieltjes-linearity,thm:uniform-integral} applied to the partial sums}[plural]
-{that the finite integral sums converge to the integral of $S$.}
+For every $n\in\N$ let $S_n=\sum_{k=1}^n u_k$. By finite linearity $S_n$ is integrable and $\int_a^b S_n\,d\alpha=\sum_{k=1}^n\int_a^b u_k\,d\alpha$. By hypothesis $S_n\rightrightarrows S$.
+\argument{\cref{thm:uniform-integral} at $S_n$ and $S$}{that $S$ is integrable and $\big|\sum_{k=1}^n\int_a^b u_k\,d\alpha-\int_a^b S\,d\alpha\big|\leq(\alpha(b)-\alpha(a))\|S_n-S\|_{\infty,[a,b]}\to0$.}
 \end{aproof}
 
 \begin{athm}{example}{ex:concentrating-integrals}[Pointwise convergence and concentration near zero]
@@ -40,7 +40,7 @@ Then $h_n\to0$ pointwise, $\int_0^1 h_n(x)\,dx\to1/2$, and for every $\delta\in(
 (cf. \cref{def:pointwise-convergence,def:riemann-integrability})
 \end{athm}
 \begin{aproof}
-For every $x\in(0,1)$ it holds that $n(1-x^2)^n\to0$.
+Let $x\in(0,1)$, $q=1-x^2\in(0,1)$, and $b=q^{-1}-1>0$. For every integer $n\geq2$, the binomial bound $(1+b)^n\geq n(n-1)b^2/2$ gives $0\leq nxq^n\leq 2x/((n-1)b^2)$. For every $\varepsilon\in(0,\infty)$ and every $n\in\N$ with $n>1+2x/(\varepsilon b^2)$ this upper bound is less than $\varepsilon$.
 \argument{this convergence;the zero endpoint values}
 {that $h_n\to0$ pointwise.}
 
@@ -61,7 +61,7 @@ Then $f_n$ converges uniformly to $x\mapsto |x|$ on $[-1,1]$, and $(f_n')$ does 
 \end{athm}
 \begin{aproof}
 \argument{the inequalities $|x|\leq f_n(x)\leq |x|+1/n$}[plural]
-{that the convergence to $|x|$ is uniform.}
+{that for every $\varepsilon\in(0,\infty)$ there is $N\in\N$ with $1/N<\varepsilon$, and for every $n\in\N$ with $n\geq N$ and every $x\in[-1,1]$ it holds that $0\leq f_n(x)-|x|\leq 1/n<\varepsilon$.}
 
 \argument{the formula $f_n'(x)=x/\sqrt{x^2+n^{-2}}$}
 {that the derivatives are continuous and tend pointwise to $\operatorname{sgn}(x)$ with value zero at $x=0$.}
@@ -78,21 +78,22 @@ Then there exists $f\colon[a,b]\to\R$ such that $f_n\rightrightarrows f$ on $[a,
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\emph{Construction of the limit.} Write $D_{n,m}=\|f'_n-f'_m\|_{\infty,(a,b)}$. Uniform convergence of the derivatives gives $D_{n,m}\to0$ as $n,m\to\infty$.
-\argument{the mean value theorem for $f_n-f_m$}{that for all sufficiently large $n,m$ and all $x,t\in[a,b]$,
-\begin{equation}
- \llabel{eq:derivative-control} |(f_n-f_m)(t)-(f_n-f_m)(x)|\leq D_{n,m}|t-x|.
+For every $n,m\in\N$ let $D_{n,m}=\sup_{u\in(a,b)}|f'_n(u)-f'_m(u)|$. Let $\eta\in(0,\infty)$. By uniform convergence to $g$, let $J_\eta\in\N$ satisfy $(\forall n\in\N)(\forall u\in(a,b))(n\geq J_\eta\Rightarrow |f'_n(u)-g(u)|<\eta/2)$. For every $m,n\in\N$ with $m,n\geq J_\eta$, the triangle inequality and the supremum over $u\in(a,b)$ give $D_{n,m}\leq\eta$.
+
+Let $n,m\geq J_1$. For every pair of distinct $x,t\in[a,b]$ the mean value theorem for $f_n-f_m$ on the interval with endpoints $x,t$ gives $\xi$ between these endpoints such that $(f_n-f_m)(t)-(f_n-f_m)(x)=(f_n'-f_m')(\xi)(t-x)$. For $x=t$ both differences vanish.
+\argument{the bound at $u=\xi$ for distinct endpoints}{that for every $x,t\in[a,b]$ it holds that
+\begin{equation}\llabel{eq:derivative-control}
+ |(f_n-f_m)(t)-(f_n-f_m)(x)|\leq D_{n,m}|t-x|.
 \end{equation}}
 
-\argument{\lref{eq:derivative-control} at $x=x_0$}{that $\|f_n-f_m\|_{\infty,[a,b]}\leq |f_n(x_0)-f_m(x_0)|+(b-a)D_{n,m}\to0$. The uniform Cauchy criterion gives a uniform limit $f$.}
-
-\emph{Derivative of the limit.} Fix $x\in(a,b)$. For $t\ne x$ in $[a,b]$ let $Q_n(t)=(f_n(t)-f_n(x))/(t-x)$ and $Q(t)=(f(t)-f(x))/(t-x)$.
-\argument{division of \lref{eq:derivative-control} by $|t-x|$}{that $\sup_{t\ne x}|Q_n(t)-Q_m(t)|\leq D_{n,m}$. Hence $Q_n$ converges uniformly to its pointwise limit $Q$.}
-
-\argument{the uniform exchange of limits in \cref{thm:uniform-exchange}}{that
+\emph{Uniform convergence of the functions.} Let $\varepsilon\in(0,\infty)$ and let $\eta=\varepsilon/(2(1+b-a))$. Since $(f_n(x_0))$ converges, let $K\in\N$ satisfy $(\forall m,n\in\N)(\min\{m,n\}\geq K\Rightarrow |f_n(x_0)-f_m(x_0)|<\varepsilon/2)$. Let $N=\max\{K,J_1,J_\eta\}$. By \lref{eq:derivative-control} at $x=x_0$, for every $m,n\in\N$ with $m,n\geq N$ and every $t\in[a,b]$ it holds that
 \begin{equation}
- f'(x)=\lim_{t\to x}Q(t)=\lim_{n\to\infty}\lim_{t\to x}Q_n(t)=\lim_{n\to\infty}f_n'(x)=g(x).
-\end{equation}}
+ |f_n(t)-f_m(t)|\leq |f_n(x_0)-f_m(x_0)|+(b-a)D_{n,m}<\varepsilon .
+\end{equation}
+By \cref{thm:uniform-cauchy} there exists $f$ with $f_n\rightrightarrows f$ on $[a,b]$.
+
+\emph{Differentiation.} Let $x\in(a,b)$ and let $E=[a,b]\setminus\{x\}$. For every $t\in E$ let $Q_n(t)=(f_n(t)-f_n(x))/(t-x)$ and $Q(t)=(f(t)-f(x))/(t-x)$. Pointwise convergence at $x,t$ gives $Q_m(t)\to Q(t)$. Let $\varepsilon\in(0,\infty)$ and let $N=\max\{J_1,J_{\varepsilon/2}\}$. For every $m,n\in\N$ with $m,n\geq N$ and every $t\in E$, division of \lref{eq:derivative-control} by $|t-x|$ gives $|Q_n(t)-Q_m(t)|\leq D_{n,m}\leq\varepsilon/2$. Passing to the limit in $m$ gives $(\forall n\in\N)(\forall t\in E)(n\geq N\Rightarrow |Q_n(t)-Q(t)|\leq\varepsilon/2<\varepsilon)$.
+\argument{\cref{thm:uniform-exchange} at the accumulation point $x$ of $E$}{that $f'(x)=\lim_{t\to x}Q(t)=\lim_n\lim_{t\to x}Q_n(t)=\lim_n f'_n(x)=g(x)$.}
 \end{aproof}
 
 \begin{athm}{cor}{cor:differentiate-series}[Termwise differentiation]
@@ -101,6 +102,6 @@ Then $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to a function $S$ di
 (cf. \cref{def:uniform-series})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:derivative-algebra,thm:uniform-derivatives} for the finite partial sums}[plural]
-{that the sum exists uniformly and its derivative is the limit of their derivatives.}
+For every $n\in\N$ let $S_n=\sum_{k=1}^n u_k$. Then $S_n$ is continuous on $[a,b]$, and for every $x\in(a,b)$ it holds that $S_n'(x)=\sum_{k=1}^n u_k'(x)$. By hypothesis $S_n(x_0)$ converges and $S_n'$ converges uniformly on $(a,b)$ to $g(x)=\sum_{k=1}^\infty u_k'(x)$.
+\argument{\cref{thm:uniform-derivatives} with $f_n=S_n$}{that there exists $S$ with $S_n\rightrightarrows S$ on $[a,b]$ and $(\forall x\in(a,b))\ S'(x)=g(x)$.}
 \end{aproof}

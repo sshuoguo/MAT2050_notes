@@ -8,10 +8,10 @@ Then we denote $\sup\{a_n\colon n\in\N\}$ by $\liminf_{n\to\infty}u_n$ and $\inf
 \end{tcolorbox}
 For $(-1)^n$, the lower and upper limits are $-1,1$; for $u_n=n$, both are
 $+\infty$; for $(-1)^nn$, they are $-\infty,+\infty$.
-Finite changes leave all sufficiently late tail sets unchanged.
+If two sequences agree at every index $k\geq N_0$, then for every $n\in\N$ with $n\geq N_0$ it holds that $\{u_k:k\geq n\}=\{v_k:k\geq n\}$.
 
 \begin{tcolorbox}[resultbox]
-\begin{athm}{prop}{prop:tail-bounds}[Monotone tail bounds and eventual estimates]
+\begin{athm}{prop}{prop:tail-bounds}[Bounds by tail infima and suprema]
 Let $(u_n)_{n\in\N}$ be a bounded real sequence, for every $n\in\N$ let $a_n=\inf_{k\ge n}u_k$ and $b_n=\sup_{k\ge n}u_k$, let $A=\liminf_n u_n$ and $B=\limsup_n u_n$, and let $L,U\in\R$.
 Then $(a_n)_{n\in\N}$ is nondecreasing with limit $A$, $(b_n)_{n\in\N}$ is nonincreasing with limit $B$, and $A\leq B$. For every $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for every $n\in\N$ with $n\geq N$ it holds that $A-\varepsilon<u_n<B+\varepsilon$. If there exists $N_0\in\N$ such that for every $n\in\N$ with $n\geq N_0$ it holds that $L\leq u_n\leq U$, then $L\leq A\leq B\leq U$.
 (cf. \cref{def:limsup})
@@ -23,8 +23,8 @@ Write $T_n=\{u_k:k\geq n\}$, $a_n=\inf T_n$, and $b_n=\sup T_n$.
 
 \argument{monotone convergence}{that $a_n\uparrow A=\sup_n a_n$ and $b_n\downarrow B=\inf_n b_n$. Since $a_n\leq b_n$, their limits satisfy $A\leq B$.}
 
-Let $\varepsilon\in(0,\infty)$ and let $N\in\N$ satisfy $a_N>A-\varepsilon$ and $b_N<B+\varepsilon$.
-\argument{the tail bounds}[plural]{that for every $n\in\N$ with $n\geq N$ it holds that $A-\varepsilon<a_N\leq u_n\leq b_N<B+\varepsilon$. If $T_N\subseteq[L,U]$, then $L\leq a_N\leq A\leq B\leq b_N\leq U$.}
+Let $\varepsilon\in(0,\infty)$, let $N_a,N_b\in\N$ satisfy $a_{N_a}>A-\varepsilon$ and $b_{N_b}<B+\varepsilon$ by the supremum and infimum properties, and let $N=\max\{N_a,N_b\}$. Monotonicity gives $a_N\geq a_{N_a}$ and $b_N\leq b_{N_b}$.
+\argument{the tail bounds}[plural]{that for every $n\in\N$ with $n\geq N$ it holds that $A-\varepsilon<a_N\leq u_n\leq b_N<B+\varepsilon$. If $(\forall n\in\N)(n\geq N_0\Rightarrow L\leq u_n\leq U)$, then $T_{N_0}\subseteq[L,U]$, hence $L\leq a_{N_0}\leq A\leq B\leq b_{N_0}\leq U$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:liminf-limsup}[Convergence criterion for the lower and upper limits]
@@ -37,7 +37,7 @@ Then $u_n\to L$ if and only if $\liminf_n u_n=\limsup_n u_n=L$.
 Write $a_n=\inf_{k\geq n}u_k$ and $b_n=\sup_{k\geq n}u_k$.
 
 \emph{Forward direction.} Suppose $u_n\to L$, let $\varepsilon\in(0,\infty)$, and let $N\in\N$ be such that for every $k\in\N$ with $k\geq N$ it holds that $|u_k-L|<\varepsilon$.
-\argument{the bounds on that tail}[plural]{that for every $n\in\N$ with $n\geq N$ it holds that $L-\varepsilon\leq a_n\leq b_n\leq L+\varepsilon$. Thus both tail limits equal $L$.}
+\argument{the bounds on that tail}[plural]{that for every $n\in\N$ with $n\geq N$ it holds that $L-\varepsilon\leq a_n\leq b_n\leq L+\varepsilon$. For every $\varepsilon\in(0,\infty)$, \cref{prop:order-limits} therefore gives $L-\varepsilon\leq\lim_n a_n\leq\lim_n b_n\leq L+\varepsilon$. By \cref{lem:arbitrary-error} both limits equal $L$.}
 
 \emph{Reverse direction.} Assume $a_n\to L$ and $b_n\to L$.
 \argument{the inequalities $a_n\leq u_n\leq b_n$}[plural]{that $u_n\to L$ by \cref{prop:order-limits}.}
@@ -58,9 +58,8 @@ Then for every strictly increasing sequence $(k_j)_{j\in\N}$ in $\N$ it holds th
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $\varepsilon\in(0,\infty)$ and let $N$ be a threshold at accuracy $\varepsilon$ for $(u_n)$.
-\argument{the inequality $k_j\geq j$ given by induction}
-{that for every $j\in\N$ with $j\geq N$ it holds that $|u_{k_j}-u|<\varepsilon$.}
+Let $(k_j)_{j\in\N}$ be any strictly increasing sequence in $\N$. We have $k_1\geq1$ and $(\forall j\in\N)\ k_{j+1}\geq k_j+1$. Induction therefore gives $(\forall j\in\N)\ k_j\geq j$. Let $\varepsilon\in(0,\infty)$ and let $N\in\N$ satisfy $(\forall n\in\N)(n\geq N\Rightarrow |u_n-u|<\varepsilon)$.
+\argument{the bound at $n=k_j$}{that for every $j\in\N$ with $j\geq N$ it holds that $k_j\geq j\geq N$ and $|u_{k_j}-u|<\varepsilon$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:attain-limsup}[Subsequences attain the extreme limits]
@@ -70,7 +69,7 @@ Then there exist strictly increasing sequences $(k_j)_{j\in\N}$ and $(p_j)_{j\in
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $b_n=\sup_{k\geq n}u_k$ so that $b_n\downarrow B$. Let $p_0=0$. For every $j\in\N$, given $p_{j-1}$, let $n\in\N$ satisfy $n>p_{j-1}$ and $b_n<B+1/j$.
+Write $b_n=\sup_{k\geq n}u_k$ so that $b_n\downarrow B$. Let $p_0=0$. For every $j\in\N$, given $p_{j-1}$, let $N_j\in\N$ satisfy $(\forall n\in\N)(n\geq N_j\Rightarrow b_n<B+1/j)$ and let $n=\max\{N_j,p_{j-1}+1\}$.
 \argument{the supremum property}{that some $p_j\geq n$ satisfies $B-1/j\leq b_n-1/j<u_{p_j}\leq b_n<B+1/j$.}
 
 \argument{the same construction applied to $(-u_n)$ with tail suprema $-\inf_{k\geq n}u_k$}{that there exists a strictly increasing sequence $(k_j)_{j\in\N}$ in $\N$ such that for every $j\in\N$ it holds that $|-u_{k_j}-(-A)|<1/j$.}
@@ -83,8 +82,8 @@ Then there exist a strictly increasing sequence $(k_j)_{j\in\N}$ in $\N$ and a n
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{prop:tail-bounds,prop:attain-limsup}}[plural]
-{that some subsequence converges to the real number $\liminf_n u_n$.}
+Let $A=\liminf_n u_n\in\R$ by \cref{prop:tail-bounds}. By \cref{prop:attain-limsup}, let $(k_j)_{j\in\N}$ be strictly increasing in $\N$ and satisfy $(\forall j\in\N)\ |u_{k_j}-A|<1/j$. Let $\varepsilon\in(0,\infty)$ and let $J\in\N$ satisfy $J>1/\varepsilon$.
+\argument{the bound at $j$}{that for every $j\in\N$ with $j\geq J$ it holds that $|u_{k_j}-A|<1/j\leq1/J<\varepsilon$, hence $u_{k_j}\to A$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:cluster-extrema}[Smallest and largest subsequential limits]
@@ -94,7 +93,7 @@ Then $\min S=\liminf_n u_n$ and $\max S=\limsup_n u_n$, and if $S=\{\ell\}$ for 
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $A=\liminf_n u_n$ and $B=\limsup_n u_n$. If $u_{k_j}\to s$, then for every $N\in\N$ there exists $J\in\N$ such that for every $j\in\N$ with $j\geq J$ it holds that $k_j\geq N$.
+Let $A=\liminf_n u_n$ and $B=\limsup_n u_n$. If $u_{k_j}\to s$, then for every $N\in\N$ and every $j\in\N$ with $j\geq N$ it holds that $k_j\geq j\geq N$ and $\inf_{k\geq N}u_k\leq u_{k_j}\leq\sup_{k\geq N}u_k$.
 \argument{passage to the limit along that subsequence}{that $\inf_{k\geq N}u_k\leq s\leq\sup_{k\geq N}u_k$. Taking $N\to\infty$ gives $A\leq s\leq B$.}
 
 \argument{\cref{prop:attain-limsup}}{that $A,B\in S$, hence $A=\min S$ and $B=\max S$. If $S=\{\ell\}$, then $A=B=\ell$ and \cref{thm:liminf-limsup} gives $u_n\to\ell$.}

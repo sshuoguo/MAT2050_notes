@@ -7,30 +7,26 @@ Then $g\circ f$ is differentiable at $x$ with $(g\circ f)'(x)=g'(f(x))f'(x)$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $y=f(x)$, let $A=f'(x)$, let $B=g'(y)$, and let $\varepsilon\in(0,\infty)$.
-\argument{\cref{lem:linear-approximation} for $f$ at accuracy $\min\{1,\varepsilon/[2(1+|B|)]\}$}
-{that for all $t$ sufficiently close to $x$ it holds that
+Let $y=f(x)$, $A=f'(x)$ and $B=g'(y)$. Let $\varepsilon\in(0,\infty)$ and let $C=1+|A|$. By \cref{lem:linear-approximation} let $r\in(0,\infty)$ be such that for every $t\in I$ with $|t-x|<r$ it holds that
 \begin{equation}\llabel{eq:inner}
- |f(t)-y-A(t-x)|\leq \frac{\varepsilon}{2(1+|B|)}|t-x|,
+ |f(t)-y-A(t-x)|\leq\min\{1,\varepsilon/(2(1+|B|))\}|t-x|.
 \end{equation}
-and
+\argument{\lref{eq:inner};the triangle inequality}{that for every $t\in I$ with $|t-x|<r$ it holds that
 \begin{equation}\llabel{eq:inner-size}
- |f(t)-y|\leq (1+|A|)|t-x|.
+ |f(t)-y|\leq C|t-x|.
 \end{equation}}
-
-\argument{\cref{lem:linear-approximation} for $g$ at accuracy $\varepsilon/[2(1+|A|)]$;\lref{eq:inner,eq:inner-size}}
-{that for all $t$ sufficiently close to $x$ it holds that
+By the same lemma applied to $g$ at $y$, let $s\in(0,\infty)$ satisfy $(\forall u\in J)(|u-y|<s\Rightarrow|g(u)-g(y)-B(u-y)|\leq\varepsilon |u-y|/(2C))$. Let $\delta=\min\{r,s/C\}$.
+For every $t\in I$ with $|t-x|<\delta$, \lref{eq:inner-size} gives $|f(t)-y|<s$, including when $f(t)=y$.
+\argument{the estimate at $u=f(t)$;\lref{eq:inner}}{that for every such $t$ it holds that
 \begin{equation}
 \begin{split}
  |g(f(t))-g(y)-BA(t-x)|
- &\leq |g(f(t))-g(y)-B(f(t)-y)|+|B||f(t)-y-A(t-x)|\\
- &\leq \frac{\varepsilon}{2}|t-x|+
-       \frac{|B|\varepsilon}{2(1+|B|)}|t-x|
+ &\leq \varepsilon |f(t)-y|/(2C)+|B|\,|f(t)-y-A(t-x)|\\
+ &\leq\bigl(1/2+|B|/(2(1+|B|))\bigr)\varepsilon|t-x|
  \leq\varepsilon|t-x|.
 \end{split}
 \end{equation}}
-
-\argument{\cref{lem:linear-approximation}}{that $(g\circ f)'(x)=BA$.}
+Thus \cref{lem:linear-approximation} applied to $g\circ f$ gives $(g\circ f)'(x)=BA$.
 \end{aproof}
 \caution{One cannot divide by $f(t)-f(x)$ without checking that it is
 nonzero. The remainder estimate also applies when $f(t)=f(x)$.}
@@ -39,7 +35,7 @@ nonzero. The remainder estimate also applies when $f(t)=f(x)$.}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:local-extremum}[Local extrema]\index{local extremum}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $p\in I$, and let $\sigma\in\{-1,1\}$.
-Then we say that $p$ is a local maximum point if $\sigma=1$ and a local minimum point if $\sigma=-1$, provided that there exists $r>0$ such that for all $q\in I$ with $|q-p|<r$ it holds that $\sigma f(q)\leq\sigma f(p)$.
+Then we say that $p$ is a local maximum point if $\sigma=1$ and a local minimum point if $\sigma=-1$, provided that there exists $r\in(0,\infty)$ such that for all $q\in I$ with $|q-p|<r$ it holds that $\sigma f(q)\leq\sigma f(p)$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
@@ -50,14 +46,9 @@ Then $f'(p)=0$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Consider a local maximum at $p$ and let $Q(h)=(f(p+h)-f(p))/h$ for sufficiently small $h\ne0$.
-\argument{the local inequality $f(p+h)-f(p)\leq0$}{that for sufficiently small nonzero $h$, if $h<0$ then $Q(h)\geq0$, and if $h>0$ then $Q(h)\leq0$.}
-
-\argument{existence of the two-sided derivative}{that
-\begin{equation}
- 0\leq\lim_{h\uparrow0}Q(h)=f'(p)=\lim_{h\downarrow0}Q(h)\leq0.
-\end{equation}}
-At a local minimum apply the same argument to $-f$, whose derivative is $-f'(p)$.
+Assume first that $p$ is a local maximum. By openness of $I$ and the definition of a local maximum, let $r\in(0,\infty)$ satisfy $(p-r,p+r)\subseteq I$ and $(\forall h\in(-r,r))\ f(p+h)\leq f(p)$. For every $h\in(-r,r)\setminus\{0\}$ let $Q(h)=(f(p+h)-f(p))/h$.
+\argument{the sign of the denominator}{that for every $h\in(-r,0)$ it holds that $Q(h)\geq0$, and for every $h\in(0,r)$ it holds that $Q(h)\leq0$.}
+For every $n\in\N$ let $h_n=r/(n+1)$. Both sequences of quotients $Q(h_n)$ and $Q(-h_n)$ converge to $f'(p)$ by the definition of the derivative. Passing to the limit in $Q(h_n)\leq0\leq Q(-h_n)$ gives $f'(p)=0$. If $p$ is a local minimum of $f$, it is a local maximum of $-f$, so $-f'(p)=(-f)'(p)=0$.
 \end{aproof}
 The interior-point and differentiability assumptions are essential.
 The conclusion is not sufficient for a local extremum: $f(t)=t^3$
