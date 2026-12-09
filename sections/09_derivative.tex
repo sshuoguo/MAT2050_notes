@@ -4,13 +4,13 @@
 \begin{athm}{definition}{def:operator-norm}[Operator norm]\index{operator norm}
 Let $n,m\in\N$ and let $A\colon\R^n\to\R^m$ be linear.
 Then we denote its Euclidean operator norm by $\|A\|_{\mathrm{op}}=\sup_{\|v\|_2=1}\|Av\|_2$.
-\textnormal{(cf.~Def.~\ref{def:euclidean-norm})}
+(cf. \cref{def:euclidean-norm})
 \end{athm}
 
 \begin{athm}{prop}{prop:operator-norm}[Operator norm estimates]
 Let $n,m,k\in\N$, let $A\colon\R^n\to\R^m$ and $B\colon\R^m\to\R^k$ be linear, let $(a_{ij})$ be the standard matrix of $A$, and let $\|T\|_{\mathrm{op}}=\sup_{\|v\|_2=1}\|Tv\|_2$ for a linear map $T$ between the relevant Euclidean spaces.
 Then for all $v\in\R^n$ it holds that $\|Av\|_2\leq\|A\|_{\mathrm{op}}\|v\|_2$, $\|BA\|_{\mathrm{op}}\leq\|B\|_{\mathrm{op}}\|A\|_{\mathrm{op}}$, and $\|A\|_{\mathrm{op}}\leq(\sum_{i=1}^m\sum_{j=1}^n a_{ij}^2)^{1/2}$.
-\textnormal{(cf.~Def.~\ref{def:operator-norm})}
+(cf. \cref{def:operator-norm})
 \end{athm}
 \begin{aproof}
 If $v\ne0$, its normalization $w=v/\|v\|_2$ has norm one.
@@ -34,23 +34,23 @@ Then we call $F$ differentiable at $a$ if there exists a linear map $A\colon\R^n
  \frac{\|F(a+h)-F(a)-Ah\|_2}{\|h\|_2}=0,
 \end{equation}
 and denote the linear derivative by $DF(a)=A$.
-\textnormal{(cf.~Def.~\ref{def:euclidean-norm})}
+(cf. \cref{def:euclidean-norm})
 \end{athm}
 \end{tcolorbox}
 
 \begin{athm}{definition}{def:little-o}[Little-o remainder]\index{little-o notation}
 Let $n,m\in\N$, let $V\subseteq\R^n$ be an open neighbourhood of $0$, let $R\colon V\to\R^m$, and let $\|\cdot\|_2$ denote the Euclidean norm in each dimension.
 Then we write $R(h)=o(\|h\|_2)$ as $h\to0$ if $\lim_{h\to0,\,h\ne0}\|R(h)\|_2/\|h\|_2=0$.
-\textnormal{(cf.~Def.~\ref{def:euclidean-norm})}
+(cf. \cref{def:euclidean-norm})
 \end{athm}
 
 \begin{athm}{prop}{prop:frechet-unique-continuous}[Uniqueness and continuity]
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, and let $F\colon U\to\R^m$ be differentiable at $a$.
 Then the map $DF(a)$ is unique and $F$ is continuous at $a$.
-\textnormal{(cf.~Def.~\ref{def:frechet-derivative})}
+(cf. \cref{def:frechet-derivative})
 \end{athm}
 \begin{aproof}
-\emph{Uniqueness.} Suppose linear maps $A$ and $B$ both satisfy the derivative condition. Write $R_T(h)=F(a+h)-F(a)-Th$ for $T=A,B$. For any unit vector $v$, take $h=tv$ with $t\ne0$ sufficiently small.
+\emph{Uniqueness.} Suppose linear maps $A$ and $B$ both satisfy the derivative condition. For every $T\in\{A,B\}$ and every $h\in\R^n$ with $a+h\in U$ let $R_T(h)=F(a+h)-F(a)-Th$. Let $v\in\R^n$ be a unit vector and let $h=tv$ with $t\ne0$ sufficiently small.
 \argument{the identity $(A-B)tv=R_B(tv)-R_A(tv)$}{that
 \begin{equation}
  \|(A-B)v\|_2\leq\frac{\|R_B(tv)\|_2}{|t|}+\frac{\|R_A(tv)\|_2}{|t|}\longrightarrow0.
@@ -64,7 +64,7 @@ Thus $A=B$ on unit vectors and hence everywhere by linearity.
 \subsection{Partial derivatives and the Jacobian}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:partial-derivative}[Partial derivatives and the gradient]\index{partial derivative}\index{gradient}
-Let $n\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, let $f\colon U\to\R$, and let $(e_j)_{j=1}^n$ be the standard basis of $\R^n$, with $(e_j)_j=1$ and $(e_j)_i=0$ for $i\ne j$.
+Let $n\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, let $f\colon U\to\R$, and let $(e_j)_{j=1}^n$ be the standard basis of $\R^n$, so that for every $j\in\{1,\ldots,n\}$ it holds that $(e_j)_j=1$ and for every $i,j\in\{1,\ldots,n\}$ with $i\ne j$ it holds that $(e_j)_i=0$.
 Then we denote the derivative at zero of $t\mapsto f(a+te_j)$ by $\partial_j f(a)$ if it exists, and denote the column $(\partial_1 f(a),\ldots,\partial_n f(a))^{\mathsf T}$ by $\nabla f(a)$ when all its entries exist.
 \end{athm}
 \end{tcolorbox}
@@ -72,8 +72,8 @@ Then we denote the derivative at zero of $t\mapsto f(a+te_j)$ by $\partial_j f(a
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:jacobian-components}[Componentwise derivatives and the Jacobian]\index{Jacobian}
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, and let $F=(F_1,\ldots,F_m)\colon U\to\R^m$.
-Then $F$ is differentiable at $a$ if and only if $F_i$ is differentiable at $a$ for all $i\in\{1,\ldots,m\}$, and in that case the matrix of $DF(a)$ in the standard bases is $(\partial_j F_i(a))_{1\leq i\leq m,\,1\leq j\leq n}$.
-\textnormal{(cf.~Defs.~\labelcref{def:frechet-derivative,def:partial-derivative})}
+Then $F$ is differentiable at $a$ if and only if for every $i\in\{1,\ldots,m\}$ the component $F_i$ is differentiable at $a$. In that case the matrix of $DF(a)$ in the standard bases is $(\partial_j F_i(a))_{1\leq i\leq m,\,1\leq j\leq n}$.
+(cf. \cref{def:frechet-derivative,def:partial-derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -88,9 +88,9 @@ After division by $\|h\|_2$ the middle term tends to zero exactly when every com
 \end{aproof}
 
 \begin{athm}{example}{ex:tangent-plane}[The tangent plane to a product]
-Let $f\colon\R^2\to\R$ satisfy $f(x,y)=xy$ for all $(x,y)\in\R^2$ and let $a=(1,2)$.
-Then $Df(a)[(h,k)]=2h+k$ for all $(h,k)\in\R^2$, and the tangent plane to the graph at $(1,2,2)$ is given by $z=2+2(x-1)+(y-2)$.
-\textnormal{(cf.~Def.~\ref{def:frechet-derivative})}
+Let $f\colon\R^2\to\R$ be given by $(x,y)\mapsto xy$ and let $a=(1,2)$.
+Then for every $(h,k)\in\R^2$ it holds that $Df(a)[(h,k)]=2h+k$, and the tangent plane to the graph at $(1,2,2)$ is given by $z=2+2(x-1)+(y-2)$.
+(cf. \cref{def:frechet-derivative})
 \end{athm}
 \begin{aproof}
 \argument{the expansion $(1+h)(2+k)=2+2h+k+hk$;the bound $2|hk|\leq h^2+k^2$}
@@ -98,9 +98,9 @@ Then $Df(a)[(h,k)]=2h+k$ for all $(h,k)\in\R^2$, and the tangent plane to the gr
 \end{aproof}
 
 \begin{athm}{example}{ex:partials-no-differentiability}[Partial derivatives without differentiability]
-Let $f\colon\R^2\to\R$ satisfy $f(0,0)=0$ and $f(x,y)=xy/(x^2+y^2)$ for every $(x,y)\neq(0,0)$.
+Let $f\colon\R^2\to\R$ be the function with $f(0,0)=0$ such that for every $(x,y)\in\R^2\setminus\{(0,0)\}$ it holds that $f(x,y)=xy/(x^2+y^2)$.
 Then $\partial_1 f(0,0)=\partial_2 f(0,0)=0$ and $f$ is not differentiable at $(0,0)$.
-\textnormal{(cf.~Defs.~\labelcref{def:frechet-derivative,def:partial-derivative})}
+(cf. \cref{def:frechet-derivative,def:partial-derivative})
 \end{athm}
 \begin{aproof}
 \argument{the restriction of $f$ to each coordinate axis}{that both coordinate derivatives at zero vanish.}
@@ -113,15 +113,18 @@ Then $\partial_1 f(0,0)=\partial_2 f(0,0)=0$ and $f$ is not differentiable at $(
 \begin{athm}{theorem}{thm:continuous-partials}[Continuous partial derivatives imply differentiability]\index{differentiability!continuous partial derivatives}
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, let $a\in U$, let $F=(F_1,\ldots,F_m)\colon U\to\R^m$, and assume that for all $i\in\{1,\ldots,m\}$ and $j\in\{1,\ldots,n\}$ the partial derivative $\partial_jF_i$ exists on a neighbourhood of $a$ and is continuous at $a$.
 Then $F$ is differentiable at $a$ and $DF(a)=(\partial_j F_i(a))_{i,j}$ in the standard bases.
-\textnormal{(cf.~Defs.~\labelcref{def:frechet-derivative,def:partial-derivative})}
+(cf. \cref{def:frechet-derivative,def:partial-derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \argument{\cref{prop:jacobian-components}}{that it suffices to prove the scalar assertion for a component $f=F_i$.}
 
-Let $h=(h_1,\ldots,h_n)$ be sufficiently small, and let $y_j=a+\sum_{k=1}^j h_k e_k$ for $j=0,\ldots,n$.
-\argument{\cref{cor:mvt} along each coordinate segment $[y_{j-1},y_j]$;telescoping}
-{that there are $z_j\in[y_{j-1},y_j]$ such that $f(a+h)-f(a)=\sum_{j=1}^n\partial_j f(z_j)h_j$, with zero contribution whenever $h_j=0$.}
+Let $r\in(0,\infty)$ satisfy $B_r(a)\subseteq U$, let $h=(h_1,\ldots,h_n)\in\R^n$ satisfy $\|h\|_2<r$, and for every $j\in\{0,\ldots,n\}$ let $y_j=a+\sum_{k=1}^j h_k e_k$. For every $j\in\{1,\ldots,n\}$ let $z_j\in[y_{j-1},y_j]$ satisfy
+\begin{equation}
+ f(y_j)-f(y_{j-1})=\partial_j f(z_j)h_j.
+\end{equation}
+If $h_j=0$, take $z_j=y_j$. If $h_j\ne0$, existence follows from \cref{cor:mvt} along the coordinate segment.
+\argument{telescoping}{that $f(a+h)-f(a)=\sum_{j=1}^n\partial_j f(z_j)h_j$.}
 
 \argument{the bound $\|z_j-a\|_2\leq\|h\|_2$;continuity of the partial derivatives at $a$}
 {that for all $\varepsilon\in(0,\infty)$ and all $h$ sufficiently small it holds that
@@ -137,16 +140,16 @@ Let $h=(h_1,\ldots,h_n)$ be sufficiently small, and let $y_j=a+\sum_{k=1}^j h_k 
 \begin{athm}{definition}{def:c-one}[The class \texorpdfstring{$C^1$}{C1}]
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, and let $F=(F_1,\ldots,F_m)\colon U\to\R^m$.
 Then we write $F\in C^1(U,\R^m)$ if for all $i\in\{1,\ldots,m\}$ and $j\in\{1,\ldots,n\}$ the function $\partial_j F_i$ exists and is continuous on $U$.
-\textnormal{(cf.~Def.~\ref{def:partial-derivative})}
+(cf. \cref{def:partial-derivative})
 \end{athm}
 
 \begin{athm}{cor}{cor:c-one-operator}[Continuous dependence of the derivative]
 Let $n,m\in\N$, let $U\subseteq\R^n$ be open, and let $F\in C^1(U,\R^m)$ be a map with continuous first partial derivatives.
 Then $F$ is differentiable on $U$ and $x\mapsto DF(x)$ is continuous in the operator norm on $U$.
-\textnormal{(cf.~Defs.~\labelcref{def:operator-norm,def:c-one})}
+(cf. \cref{def:operator-norm,def:c-one})
 \end{athm}
 \begin{aproof}
-Fix $a\in U$. By \cref{thm:continuous-partials}, $DF(x)$ has matrix $(\partial_j F_i(x))_{i,j}$ for all $x\in U$.
+Let $a\in U$. By \cref{thm:continuous-partials}, for every $x\in U$ the derivative $DF(x)$ has matrix $(\partial_j F_i(x))_{i,j}$.
 \argument{the operator-norm bound in \cref{prop:operator-norm}}{that
 \begin{equation}
  \|DF(x)-DF(a)\|_{\mathrm{op}}^2\leq\sum_{i=1}^{m}\sum_{j=1}^{n}|\partial_j F_i(x)-\partial_jF_i(a)|^2\longrightarrow0\quad(x\to a).

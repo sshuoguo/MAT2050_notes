@@ -3,7 +3,7 @@
 \begin{athm}{theorem}{thm:chain-rule}[Chain rule]\index{chain rule}
 Let $I,J\subseteq\R$ be open intervals, let $f\colon I\to J$, let $g\colon J\to\R$, let $x\in I$, and assume that $f$ is differentiable at $x$ and $g$ is differentiable at $f(x)$.
 Then $g\circ f$ is differentiable at $x$ with $(g\circ f)'(x)=g'(f(x))f'(x)$.
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -46,12 +46,12 @@ Then we say that $p$ is a local maximum point if $\sigma=1$ and a local minimum 
 \begin{athm}{theorem}{thm:fermat}[Fermat's rule]\index{Fermat's rule}
 Let $I\subseteq\R$ be an open interval, let $p\in I$, let $f\colon I\to\R$ be differentiable at $p$, and assume that $f$ has a local maximum or minimum at $p$.
 Then $f'(p)=0$.
-\textnormal{(cf.~Defs.~\labelcref{def:derivative,def:local-extremum})}
+(cf. \cref{def:derivative,def:local-extremum})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Consider a local maximum at $p$ and let $Q(h)=(f(p+h)-f(p))/h$ for sufficiently small $h\ne0$.
-\argument{the local inequality $f(p+h)-f(p)\leq0$}{that $Q(h)\geq0$ for $h<0$ and $Q(h)\leq0$ for $h>0$.}
+\argument{the local inequality $f(p+h)-f(p)\leq0$}{that for sufficiently small nonzero $h$, if $h<0$ then $Q(h)\geq0$, and if $h>0$ then $Q(h)\leq0$.}
 
 \argument{existence of the two-sided derivative}{that
 \begin{equation}

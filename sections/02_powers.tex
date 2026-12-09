@@ -2,14 +2,14 @@
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:rational-powers}[Rational powers]\index{powers!rational}
 Let $a\in(0,\infty)$, let $m\in\Z$, and let $n\in\N$.
-Then we denote the corresponding rational power by $a^{m/n}=\sqrt[n]{a^m}$, with integer powers given by $a^0=1$, $a^m=\prod_{j=1}^m a$ for $m\in\N$, and $a^m=1/a^{-m}$ for $m<0$.
+Then we denote the corresponding rational power by $a^{m/n}=\sqrt[n]{a^m}$. Here $a^0=1$, for every $m\in\N$ it holds that $a^m=\prod_{j=1}^m a$, and for every $m\in\Z$ with $m<0$ it holds that $a^m=1/a^{-m}$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:rational-powers}[Well-definedness and exponent laws]
 Let $a\in(0,\infty)$.
-Then $a^{m/n}=a^{p/q}$ for all $m,p\in\Z$ and $n,q\in\N$ with $mq=np$, and for all $r,s\in\Q$ it holds that $a^{r+s}=a^ra^s$, $a^{-r}=1/a^r$, $a^{r-s}=a^r/a^s$, and $a^r>a^s$ if $a>1$ and $r>s$.
-\textnormal{(cf.~Def.~\ref{def:rational-powers})}
+Then for every $m,p\in\Z$ and every $n,q\in\N$ with $mq=np$ it holds that $a^{m/n}=a^{p/q}$. For every $r,s\in\Q$ it holds that $a^{r+s}=a^ra^s$, $a^{-r}=1/a^r$, and $a^{r-s}=a^r/a^s$. If $a>1$, then for every $r,s\in\Q$ with $r>s$ it holds that $a^r>a^s$.
+(cf. \cref{def:rational-powers})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -22,19 +22,20 @@ Then $a^{m/n}=a^{p/q}$ for all $m,p\in\Z$ and $n,q\in\N$ with $mq=np$, and for a
 \argument{the addition law at $s=-r$ and at $(r,-s)$}
 {that $a^{-r}=1/a^r$ and $a^{r-s}=a^r/a^s$.}
 
-\argument{the inequality $a^m>1$ for $a>1$ and $m\in\N$}
+For every $a\in(1,\infty)$ and every $m\in\N$ it holds that $a^m>1$.
+\argument{this inequality}
 {that $a^{r-s}>1$ if $a>1$ and $r>s$, and hence that $a^r>a^s$.}
 \end{aproof}
 \begin{athm}{lemma}{lem:small-powers}[Small exponents and Cauchy estimates]
 Let $a\in(1,\infty)$ and let $(r_n)_{n\in\N}$ be a Cauchy sequence in $\Q$.
 Then $a^{1/n}\to1$ and $(a^{r_n})_{n\in\N}$ is Cauchy in $\R$.
-\textnormal{(cf.~Defs.~\labelcref{def:cauchy,def:rational-powers})}
+(cf. \cref{def:cauchy,def:rational-powers})
 \end{athm}
 \begin{aproof}
 \argument{the inequality $(1+\varepsilon)^n\geq1+n\varepsilon$}
 {that for all $\varepsilon\in(0,\infty)$ and $n>(a-1)/\varepsilon$ it holds that $1<a^{1/n}<1+\varepsilon$.}
 
-Let $M\in\N$ satisfy $|r_n|\leq M$ for all $n$, let $\varepsilon\in(0,\infty)$, and choose $K\in\N$ with $a^{1/K}-1<\varepsilon/a^M$.
+Let $M\in\N$ be such that for every $n\in\N$ it holds that $|r_n|\leq M$, let $\varepsilon\in(0,\infty)$, and let $K\in\N$ satisfy $a^{1/K}-1<\varepsilon/a^M$.
 \argument{\cref{prop:rational-powers};the Cauchy property at accuracy $1/K$}
 {that for $m,n$ on a common tail, with $r=\min\{r_m,r_n\}$ and $s=\max\{r_m,r_n\}$, it holds that
 \begin{equation}
@@ -45,7 +46,7 @@ Let $M\in\N$ satisfy $|r_n|\leq M$ for all $n$, let $\varepsilon\in(0,\infty)$, 
 \begin{athm}{theorem}{thm:real-powers}[Extension to real exponents]\index{powers!real}\index{exponential function}
 Let $a\in(1,\infty)$ and let $x\in\R$.
 Then there exists a unique $L\in(0,\infty)$ such that for every sequence $(r_n)_{n\in\N}$ in $\Q$ with $r_n\to x$ it holds that $a^{r_n}\to L$, and if $x\in\Q$, then $L=a^x$.
-\textnormal{(cf.~Def.~\ref{def:rational-powers})}
+(cf. \cref{def:rational-powers})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -53,11 +54,11 @@ Let $(r_n)$ be any rational sequence converging to $x$ and let $M\in\N$ bound $|
 \argument{\cref{lem:small-powers,thm:cauchy};the bound $a^{r_n}\geq a^{-M}$}
 {that $(a^{r_n})$ has a limit $L\geq a^{-M}>0$.}
 
-Let $(s_n)$ be another rational sequence tending to $x$ and let $t_{2n-1}=r_n$ and $t_{2n}=s_n$ for all $n\in\N$.
+Let $(s_n)$ be another rational sequence tending to $x$. For every $n\in\N$ let $t_{2n-1}=r_n$ and $t_{2n}=s_n$.
 \argument{$t_j\to x$;\cref{lem:small-powers,thm:cauchy,prop:subsequence-limit}}
 {that $(a^{t_j})$ converges and its odd and even subsequences have the common limit $L$.}
 
-\argument{the choice $r_n=x$ for all $n$ if $x\in\Q$}{that $L=a^x$ when $x$ is rational.}
+\argument{the constant sequence $(x)_{n\in\N}$ when $x\in\Q$}{that $L=a^x$ when $x$ is rational.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:real-powers}[Real powers]
@@ -70,7 +71,7 @@ Then we denote the real power by
  1/(1/a)^x & \colon a<1.
  \end{cases}
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:rational-powers})}
+(cf. \cref{def:rational-powers})
 \end{athm}
 \end{tcolorbox}
 The construction has three distinct obligations: existence of the limit,

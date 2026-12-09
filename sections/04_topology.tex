@@ -11,7 +11,7 @@ Then we call $d$ a metric on $X$ and $(X,d)$ a metric space if for all $x,y,z\in
 \begin{athm}{definition}{def:metric-ball}[Open and closed balls]\index{open ball}\index{closed ball}
 Let $(X,d)$ be a metric space, let $p\in X$, and let $r\in(0,\infty)$.
 Then we denote the open ball by $B_r(p)=\{x\in X\colon d(x,p)<r\}$ and the closed ball by $\overline B_r(p)=\{x\in X\colon d(x,p)\leq r\}$.
-\textnormal{(cf.~Def.~\ref{def:metric})}
+(cf. \cref{def:metric})
 \end{athm}
 \end{tcolorbox}
 
@@ -23,7 +23,7 @@ Then we denote the Euclidean inner product by $\langle u,v\rangle=\sum_{j=1}^m u
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:euclidean-metric}[Euclidean and complex metrics]
-Let $m\in\N$, let $\langle u,v\rangle=\sum_{i=1}^{m}u_iv_i$ for all $u,v\in\R^m$, and let $\|u\|_2=\langle u,u\rangle^{1/2}$ for all $u\in\R^m$.
+Let $m\in\N$, for every $u,v\in\R^m$ let $\langle u,v\rangle=\sum_{i=1}^{m}u_iv_i$, and for every $u\in\R^m$ let $\|u\|_2=\langle u,u\rangle^{1/2}$.
 Then $(u,v)\mapsto\|u-v\|_2$ is a metric on $\R^m$ and for all $u,v\in\R^m$ it holds that
 \begin{equation}
  |\langle u,v\rangle|\leq\|u\|_2\|v\|_2,
@@ -32,13 +32,13 @@ and
 \begin{equation}
  \|u+v\|_2\leq\|u\|_2+\|v\|_2.
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:euclidean-norm})}
+(cf. \cref{def:euclidean-norm})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 When $v\neq0$, let $t=\langle u,v\rangle/\|v\|_2^2$.
 \argument{the identity $\|u-tv\|_2^2=\|u\|_2^2-\langle u,v\rangle^2/\|v\|_2^2$}
-{that $|\langle u,v\rangle|\leq\|u\|_2\|v\|_2$ for $v\neq0$, and both sides equal zero for $v=0$.}
+{that if $v\neq0$ then $|\langle u,v\rangle|\leq\|u\|_2\|v\|_2$. If $v=0$ then both sides vanish.}
 
 \argument{expansion of $\|u+v\|_2^2$;the inner-product bound}
 {that $\|u+v\|_2^2\leq(\|u\|_2+\|v\|_2)^2$.}
@@ -50,25 +50,25 @@ When $v\neq0$, let $t=\langle u,v\rangle/\|v\|_2^2$.
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:interior}[Interior and interior points]\index{interior}\index{interior point}
-Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_r(p)=\{x\in X\colon d(x,p)<r\}$ for all $p\in X$ and $r\in(0,\infty)$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and for every $p\in X$ and every $r\in(0,\infty)$ let $B_r(p)=\{x\in X\colon d(x,p)<r\}$.
 Then we define the interior $\interior A$ of $A$ by
 \begin{equation}
  \interior A=\{p\in X\colon \exists r\in(0,\infty)\; B_r(p)\subseteq A\},
 \end{equation}
 and call its elements interior points of $A$.
-\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+(cf. \cref{def:metric-ball})
 \end{athm}
 \end{tcolorbox}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:exterior}[Exterior and exterior points]\index{exterior}\index{exterior point}
-Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_r(p)=\{x\in X\colon d(x,p)<r\}$ for all $p\in X$ and $r\in(0,\infty)$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and for every $p\in X$ and every $r\in(0,\infty)$ let $B_r(p)=\{x\in X\colon d(x,p)<r\}$.
 Then we define the exterior $\exterior A$ of $A$ by
 \begin{equation}
  \exterior A=\{p\in X\colon \exists r\in(0,\infty)\; B_r(p)\cap A=\varnothing\},
 \end{equation}
 and call its elements exterior points of $A$.
-\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+(cf. \cref{def:metric-ball})
 \end{athm}
 \end{tcolorbox}
 
@@ -80,7 +80,7 @@ Then we define the closure $\overline A$ of $A$ by
  \overline A=\{p\in X\colon \forall r\in(0,\infty)\;\exists a\in A\colon d(a,p)<r\},
 \end{equation}
 and call its elements adherent points of $A$.
-\textnormal{(cf.~Def.~\ref{def:metric})}
+(cf. \cref{def:metric})
 \end{athm}
 \end{tcolorbox}
 
@@ -92,20 +92,20 @@ Then we define the derived set $A'$ of $A$ by
  A'=\{p\in X\colon \forall r\in(0,\infty)\;\exists a\in A\colon 0<d(a,p)<r\},
 \end{equation}
 and call its elements accumulation points (or limit points) of $A$.
-\textnormal{(cf.~Def.~\ref{def:metric})}
+(cf. \cref{def:metric})
 \end{athm}
 \end{tcolorbox}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:boundary}[Boundary and boundary points]\index{boundary}\index{boundary point}
-Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_r(p)=\{x\in X\colon d(x,p)<r\}$ for all $p\in X$ and $r\in(0,\infty)$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and for every $p\in X$ and every $r\in(0,\infty)$ let $B_r(p)=\{x\in X\colon d(x,p)<r\}$.
 Then we define the boundary $\partial A$ of $A$ by
 \begin{equation}
  \partial A=\{p\in X\colon \forall r\in(0,\infty)\;
  B_r(p)\cap A\ne\varnothing\ \text{and}\ B_r(p)\cap(X\setminus A)\ne\varnothing\},
 \end{equation}
 and call its elements boundary points of $A$.
-\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+(cf. \cref{def:metric-ball})
 \end{athm}
 \end{tcolorbox}
 
@@ -113,7 +113,7 @@ and call its elements boundary points of $A$.
 \begin{athm}{definition}{def:isolated-point}[Isolated point]\index{isolated point}
 Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $p\in A$.
 Then we call $p$ an isolated point of $A$ if there exists $r\in(0,\infty)$ such that $\{x\in A\colon d(x,p)<r\}=\{p\}$.
-\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+(cf. \cref{def:metric-ball})
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
@@ -130,11 +130,11 @@ and
 \begin{equation}
  \partial A=\overline A\setminus\interior A=\overline A\cap\overline{X\setminus A}=\partial(X\setminus A).
 \end{equation}
-\textnormal{(cf.~Defs.~\labelcref{def:interior,def:exterior,def:closure,def:derived-set,def:boundary})}
+(cf. \cref{def:interior,def:exterior,def:closure,def:derived-set,def:boundary})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $p\in X$. Since $p\in B_r(p)$ for every $r>0$, one has $\interior A\subseteq A\subseteq\overline A$.
+Let $p\in X$. For every $r\in(0,\infty)$ it holds that $p\in B_r(p)$. Consequently $\interior A\subseteq A\subseteq\overline A$.
 \argument{the definitions of closure and accumulation point}[plural]{that $A'\subseteq\overline A$ and, for $p\notin A$,
 \begin{equation}
  p\in\overline A\iff(\forall r>0)(\exists a\in A)\;0<d(a,p)<r\iff p\in A'.
@@ -160,7 +160,7 @@ limit point. Membership in $A$ and being a limit point are independent.
 \begin{athm}{definition}{def:open-closed}[Open and closed sets]\index{open set}\index{closed set}
 Let $(X,d)$ be a metric space, let $A\subseteq X$, let $\interior A$ be its interior, and let $\overline A$ be its closure in $X$.
 Then we call $A$ open if $\interior A=A$ and closed if $\overline A=A$.
-\textnormal{(cf.~Defs.~\labelcref{def:interior,def:closure})}
+(cf. \cref{def:interior,def:closure})
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
@@ -171,7 +171,7 @@ Then it holds that
  A\text{ is closed}\iff X\setminus A\text{ is open}\iff A'\subseteq A,
 \end{equation}
 every ball $B_r(p)=\{x\in X:d(x,p)<r\}$ with $p\in X$ and $r>0$ is open, the sets $\bigcup_{i\in I}U_i$ and $\bigcap_{i\in J}U_i$ are open, and the sets $\bigcap_{i\in I}F_i$ and $\bigcup_{i\in J}F_i$ are closed.
-\textnormal{(cf.~Defs.~\labelcref{def:derived-set,def:open-closed})}
+(cf. \cref{def:derived-set,def:open-closed})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -188,10 +188,10 @@ every ball $B_r(p)=\{x\in X:d(x,p)<r\}$ with $p\in X$ and $r>0$ is open, the set
 \end{equation}}
 Thus $B_\rho(x)\subseteq B_r(p)$.
 
-\emph{Unions.} Let $x\in\bigcup_{i\in I}U_i$. Choose $j\in I$ with $x\in U_j$.
+\emph{Unions.} Let $x\in\bigcup_{i\in I}U_i$ and let $j\in I$ satisfy $x\in U_j$.
 \argument{openness of $U_j$}{that for some $r>0$, $x\in B_r(x)\subseteq U_j\subseteq\bigcup_{i\in I}U_i$.}
 
-\emph{Finite intersections.} Suppose $J\ne\varnothing$ and $x\in\bigcap_{i\in J}U_i$. For every $i\in J$ choose $r_i>0$ with $B_{r_i}(x)\subseteq U_i$.
+\emph{Finite intersections.} Suppose $J\ne\varnothing$ and $x\in\bigcap_{i\in J}U_i$. For every $i\in J$ let $r_i\in(0,\infty)$ satisfy $B_{r_i}(x)\subseteq U_i$.
 \argument{the choice $r=\min_{i\in J}r_i>0$}{that
 \begin{equation}
  x\in B_r(x)\subseteq\bigcap_{i\in J} B_{r_i}(x)\subseteq\bigcap_{i\in J} U_i.

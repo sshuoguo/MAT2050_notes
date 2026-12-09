@@ -1,9 +1,9 @@
 \subsection{Comparison, root, and ratio tests}\label{sec:series-tests}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:comparison}[Comparison test]\index{comparison test}
-Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, and assume that there exists $N_0\in\N$ such that for all $n\geq N_0$ it holds that $0\leq a_n\leq b_n$.
+Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, and assume that there exists $N_0\in\N$ such that for every $n\in\N$ with $n\geq N_0$ it holds that $0\leq a_n\leq b_n$.
 Then convergence of $\sum_{n=0}^\infty b_n$ implies convergence of $\sum_{n=0}^\infty a_n$, and divergence of $\sum_{n=0}^\infty a_n$ implies divergence of $\sum_{n=0}^\infty b_n$.
-\textnormal{(cf.~Def.~\ref{def:series})}
+(cf. \cref{def:series})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -17,28 +17,29 @@ For real $p$, the inequality follows by approximating $p$ by rational
 exponents and using the construction in \cref{sec:powers}.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:root-test}[Root test]\index{root test}
-Let $(a_n)_{n\geq0}$ be a real sequence, let $u_n=|a_n|^{1/n}$ for $n\geq1$, and let $\alpha=\limsup_{n\to\infty}u_n=\inf_{N\geq1}\sup_{n\geq N}u_n$ in $[0,+\infty]$.
+Let $(a_n)_{n\geq0}$ be a real sequence, for every $n\in\N$ let $u_n=|a_n|^{1/n}$, and let $\alpha=\limsup_{n\to\infty}u_n=\inf_{N\geq1}\sup_{n\geq N}u_n$ in $[0,+\infty]$.
 Then $\sum_{n=0}^\infty a_n$ converges absolutely if $\alpha<1$ and diverges if $\alpha>1$.
-\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:limsup})}
+(cf. \cref{def:absolute-series,def:limsup})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $u_n=|a_n|^{1/n}$ for $n\geq1$.
+For every $n\in\N$ let $u_n=|a_n|^{1/n}$.
 
-\emph{When $\alpha<1$.} Choose $\alpha<r<1$. Since $\inf_N\sup_{n\geq N}u_n=\alpha$, some $N$ satisfies $\sup_{n\geq N}u_n<r$.
+\emph{When $\alpha<1$.} Let $r\in(\alpha,1)$. Since $\inf_N\sup_{n\geq N}u_n=\alpha$, there is $N\in\N$ with $\sup_{n\geq N}u_n<r$.
 \argument{comparison with a geometric tail}{that $\sum_{n=N}^{\infty}|a_n|\leq\sum_{n=N}^{\infty}r^n=r^N/(1-r)<\infty$.}
 
-\emph{When $\alpha>1$.} Choose $1<r<\alpha$, including when $\alpha=+\infty$. Each tail contains an $n$ with $u_n>r$.
+\emph{When $\alpha>1$.} Let $r\in\R$ satisfy $1<r<\alpha$. For every $N\in\N$ there exists $n\in\N$ with $n\geq N$ and $u_n>r$.
 \argument{the bound $|a_n|>r^n>1$ on infinitely many indices}{that $a_n$ cannot tend to zero, so the series diverges.}
 \end{aproof}
 
 \begin{athm}{example}{ex:root-test-boundary}[Two series with root limsup one]
-Let $a_n=1/n$ and $b_n=1/[n(n+1)]$ for all $n\in\N$.
+Let $(a_n)_{n\in\N}$ and $(b_n)_{n\in\N}$ be the real sequences such that for every $n\in\N$ it holds that $a_n=1/n$ and $b_n=1/[n(n+1)]$.
 Then $\limsup_{n\to\infty}a_n^{1/n}=\limsup_{n\to\infty}b_n^{1/n}=1$, $\sum_{n=1}^\infty a_n$ diverges, and $\sum_{n=1}^\infty b_n$ converges.
-\textnormal{(cf.~Def.~\ref{def:limsup})}
+(cf. \cref{def:limsup})
 \end{athm}
 \begin{aproof}
-\argument{the cubic term of the binomial expansion of $(1+\varepsilon)^n$ for any $\varepsilon\in(0,\infty)$}
+Let $\varepsilon\in(0,\infty)$.
+\argument{the cubic term of the binomial expansion of $(1+\varepsilon)^n$}
 {that eventually $(1+\varepsilon)^n>(n+1)^2\geq n(n+1)\geq n$, so both denominator roots tend to $1$.}
 
 \argument{\cref{ex:standard-series}}{that the two series have the stated convergence behaviour.}
@@ -46,35 +47,35 @@ Then $\limsup_{n\to\infty}a_n^{1/n}=\limsup_{n\to\infty}b_n^{1/n}=1$, $\sum_{n=1
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:ratio-test}[Ratio test]\index{ratio test}
-Let $(a_n)_{n\geq0}$ be a real sequence, let $N_0\in\N$, assume that $a_n\ne0$ for $n\geq N_0$, let $r_n=|a_{n+1}/a_n|$ for $n\geq N_0$, and assume that $\limsup_{n\to\infty}r_n=\inf_{N\geq N_0}\sup_{n\geq N} r_n <1$.
+Let $(a_n)_{n\geq0}$ be a real sequence, let $N_0\in\N$, assume that for every $n\in\N$ with $n\geq N_0$ it holds that $a_n\ne0$, for every $n\in\N$ with $n\geq N_0$ let $r_n=|a_{n+1}/a_n|$, and assume that $\limsup_{n\to\infty}r_n=\inf_{N\geq N_0}\sup_{n\geq N} r_n <1$.
 Then $\sum_{n=0}^\infty a_n$ converges absolutely.
-\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:limsup})}
+(cf. \cref{def:absolute-series,def:limsup})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Choose $r$ strictly between the ratio limsup and $1$. Take $N\geq N_0$ with $|a_{n+1}/a_n|\leq r$ for every $n\geq N$.
-\argument{iteration}{that $|a_{N+j}|\leq |a_N|r^j$ for every integer $j\geq0$.}
+Let $r\in(0,1)$ satisfy $\limsup_{n\to\infty}|a_{n+1}/a_n|<r$. Let $N\in\N$ with $N\geq N_0$ be such that for every $n\in\N$ with $n\geq N$ it holds that $|a_{n+1}/a_n|\leq r$.
+\argument{iteration}{that for every $j\in\N_0$ it holds that $|a_{N+j}|\leq |a_N|r^j$.}
 
-\argument{comparison of partial sums}{that $\sum_{j=0}^m|a_{N+j}|\leq |a_N|(1-r^{m+1})/(1-r)\leq |a_N|/(1-r)$ for all $m$. The nonnegative partial sums therefore converge.}
+\argument{comparison of partial sums}{that for every $m\in\N_0$ it holds that $\sum_{j=0}^m|a_{N+j}|\leq |a_N|(1-r^{m+1})/(1-r)\leq |a_N|/(1-r)$. The nonnegative partial sums therefore converge.}
 \end{aproof}
 \begin{athm}{cor}{cor:ratio-divergence}[An eventual lower ratio bound]
-Let $(a_n)_{n\geq0}$ be a real sequence, let $N_0\in\N$, assume that $a_n\ne0$ for $n\geq N_0$, let $r_n=|a_{n+1}/a_n|$ for $n\geq N_0$, and assume that $\liminf_{n\to\infty}r_n=\sup_{N\geq N_0}\inf_{n\geq N} r_n >1$.
+Let $(a_n)_{n\geq0}$ be a real sequence, let $N_0\in\N$, assume that for every $n\in\N$ with $n\geq N_0$ it holds that $a_n\ne0$, for every $n\in\N$ with $n\geq N_0$ let $r_n=|a_{n+1}/a_n|$, and assume that $\liminf_{n\to\infty}r_n=\sup_{N\geq N_0}\inf_{n\geq N} r_n >1$.
 Then $\sum_{n=0}^\infty a_n$ diverges.
-\textnormal{(cf.~Def.~\ref{def:limsup})}
+(cf. \cref{def:limsup})
 \end{athm}
 \begin{aproof}
-Let $r>1$ be strictly below the liminf and take $N$ such that $|a_{n+1}/a_n|\geq r$ for all $n\geq N$.
-\argument{iteration of the ratio bound}{that $|a_{N+j}|\geq|a_N|r^j$ for all $j\geq0$.}
+Let $r>1$ be strictly below the liminf and let $N\in\N$ with $N\geq N_0$ be such that for every $n\in\N$ with $n\geq N$ it holds that $|a_{n+1}/a_n|\geq r$.
+\argument{iteration of the ratio bound}{that for every $j\in\N_0$ it holds that $|a_{N+j}|\geq|a_N|r^j$.}
 
 \argument{\cref{prop:series-algebra}}{that the series diverges.}
 \end{aproof}
 \begin{athm}{example}{ex:ratio-limsup}[A large ratio limsup does not imply divergence]
-Let $(a_n)_{n\in\N}$ satisfy $a_{2k-1}=4^{-k}$ and $a_{2k}=2\cdot4^{-k}$ for all $k\in\N$.
+Let $(a_n)_{n\in\N}$ be a real sequence such that for every $k\in\N$ it holds that $a_{2k-1}=4^{-k}$ and $a_{2k}=2\cdot4^{-k}$.
 Then $\sum_{n=1}^\infty a_n=1$ and $\limsup_{n\to\infty}|a_{n+1}/a_n|=2$.
-\textnormal{(cf.~Def.~\ref{def:limsup})}
+(cf. \cref{def:limsup})
 \end{athm}
 \begin{aproof}
-For $k\geq1$ the pair of terms sums to $3\cdot4^{-k}$.
+For every $k\in\N$ the pair of terms sums to $3\cdot4^{-k}$.
 \argument{the finite geometric-sum formula}{that $S_{2m}=1-4^{-m}$ and $S_{2m-1}=S_{2m}-2\cdot4^{-m}\to1$, where $S_j=\sum_{n=1}^{j}a_n$.}
 
 \argument{the two successive ratios $a_{2k}/a_{2k-1}=2$ and $a_{2k+1}/a_{2k}=1/8$}[plural]{that the supremum of every ratio tail is $2$.}
@@ -88,16 +89,16 @@ Then we call $\sum_{n=0}^\infty c_nz^n$ the power series with coefficients $(c_n
 \end{athm}
 \end{tcolorbox}
 \begin{athm}{definition}{def:radius}[Radius of convergence]\index{power series!radius of convergence}
-Let $(c_k)_{k\geq0}$ be a real sequence and let $c_0t^0=c_0$ also for $t=0$.
+Let $(c_k)_{k\geq0}$ be a real sequence and adopt the convention $0^0=1$, so $c_0t^0=c_0$ at $t=0$.
 Then we call $R=\sup\{t\in[0,\infty)\colon\sum_{k=0}^\infty |c_k|t^k<\infty\}\in[0,\infty]$ the radius of convergence of the power series $\sum_{k=0}^\infty c_kx^k$.
-\textnormal{(cf.~Def.~\ref{def:power-series})}
+(cf. \cref{def:power-series})
 \end{athm}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:radius}[Radius of convergence]\index{radius of convergence}
 Let $(c_n)_{n\geq0}$ be a real sequence, let $\ell=\limsup_{n\to\infty}|c_n|^{1/n}$, and let $R=1/\ell$ with $1/0=+\infty$ and $1/(+\infty)=0$.
 Then for all $z\in\R$ the series $\sum_{n=0}^\infty c_nz^n$ converges absolutely if $|z|<R$ and diverges if $|z|>R$.
-\textnormal{(cf.~Defs.~\labelcref{def:limsup,def:power-series,def:radius})}
+(cf. \cref{def:limsup,def:power-series,def:radius})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}

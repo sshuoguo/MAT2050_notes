@@ -6,7 +6,7 @@ and $f:I\to\R$.
 \begin{athm}{definition}{def:derivative}[Derivative]\index{derivative}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, and let $x\in I$.
 Then we call $f$ differentiable at $x$ if the finite limit $f'(x)=\lim_{t\to x}(f(t)-f(x))/(t-x)$ exists, and differentiable on $I$ if it is differentiable at each point of $I$.
-\textnormal{(cf.~Def.~\ref{def:function-limit})}
+(cf. \cref{def:function-limit})
 \end{athm}
 \end{tcolorbox}
 For $f(t)=ct+d$ the difference quotient equals $c$, so $f'=c$.
@@ -14,17 +14,18 @@ For $f(t)=t^2$ it equals $t+x$, so $f'(x)=2x$.
 \begin{athm}{lemma}{lem:linear-approximation}[Equivalent linear approximation]\index{linear approximation}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $x\in I$, and let $A\in\R$.
 Then $f$ is differentiable at $x$ with $f'(x)=A$ if and only if for all $\varepsilon\in(0,\infty)$ there is $\delta>0$ such that for all $t\in I$ with $|t-x|<\delta$ it holds that $|f(t)-f(x)-A(t-x)|\leq\varepsilon|t-x|$, equivalently if and only if $\lim_{t\to x}[f(t)-f(x)-A(t-x)]/(t-x)=0$.
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \begin{aproof}
 Write $R(t)=f(t)-f(x)-A(t-x)$, so $R(x)=0$.
-\argument{division by $t-x$ for $t\ne x$}{that
+Let $t\in I\setminus\{x\}$.
+\argument{division by $t-x$}{that
 \begin{equation}
  \frac{R(t)}{t-x}=\frac{f(t)-f(x)}{t-x}-A.
 \end{equation}}
 Thus $f'(x)=A$ exactly when the quotient on the left tends to zero.
 
-\argument{multiplication by $|t-x|$}{that a quotient error $<\varepsilon$ gives $|R(t)|\leq\varepsilon|t-x|$, including $t=x$. Conversely, the remainder bound at accuracy $\varepsilon/2$ gives $|R(t)/(t-x)|\leq\varepsilon/2<\varepsilon$ for $t\ne x$ sufficiently close to $x$.}
+\argument{multiplication by $|t-x|$}{that a quotient error $<\varepsilon$ gives $|R(t)|\leq\varepsilon|t-x|$, including $t=x$. Conversely, there exists $\delta\in(0,\infty)$ such that for every $t\in I$ with $0<|t-x|<\delta$ the remainder bound at accuracy $\varepsilon/2$ gives $|R(t)/(t-x)|\leq\varepsilon/2<\varepsilon$.}
 \end{aproof}
 The non-strict remainder bound includes $t=x$; this matters in
 compositions where the inner increment can vanish.
@@ -32,14 +33,15 @@ compositions where the inner increment can vanish.
 \begin{athm}{prop}{prop:differentiable-continuous}[Differentiability implies continuity]
 Let $I\subseteq\R$ be an open interval, let $x\in I$, and let $f\colon I\to\R$ be differentiable at $x$.
 Then $f$ is continuous at $x$.
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \argument{\cref{lem:linear-approximation} at accuracy $1$;the triangle inequality}
-{that there exists $r>0$ such that $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|$ for all $t\in I$ with $|t-x|<r$.}
+{that there exists $r>0$ such that for every $t\in I$ with $|t-x|<r$ it holds that $|f(t)-f(x)|\leq(1+|f'(x)|)|t-x|$.}
 
-\argument{the choice $\delta=\min\{r,\varepsilon/(1+|f'(x)|)\}$ for $\varepsilon>0$}
+Let $\varepsilon\in(0,\infty)$ and let $\delta=\min\{r,\varepsilon/(1+|f'(x)|)\}$.
+\argument{this radius}
 {that the continuity estimate holds at $x$.}
 \end{aproof}
 The converse fails: $|t|$ is continuous by the reverse triangle
@@ -50,7 +52,7 @@ and $-1$ from the left.
 \begin{athm}{theorem}{thm:derivative-algebra}[Algebraic differentiation rules]
 Let $I\subseteq\R$ be an open interval, let $x\in I$, let $f,g\colon I\to\R$ be differentiable at $x$, and let $c\in\R$.
 Then $cf+g$ and $fg$ are differentiable at $x$ with $(cf+g)'(x)=cf'(x)+g'(x)$ and $(fg)'(x)=f'(x)g(x)+f(x)g'(x)$, and if $g(x)\neq0$, the quotient $f/g$ is defined near $x$ and differentiable at $x$ with $(f/g)'(x)=[f'(x)g(x)-f(x)g'(x)]/g(x)^2$.
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}

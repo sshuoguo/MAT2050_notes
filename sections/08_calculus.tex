@@ -3,20 +3,20 @@
 \subsection{Integration of uniform limits}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:uniform-integral}[Uniform convergence and integration]\index{convergence!under the integral sign}
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $(f_n)_{n\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, let $f\colon[a,b]\to\R$, assume that $f_n\rightrightarrows f$ uniformly on $[a,b]$, and let $\|h\|_{\infty,[a,b]}=\sup_{x\in [a,b]}|h(x)|$ for functions $h\colon [a,b]\to\R$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $(f_n)_{n\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, let $f\colon[a,b]\to\R$, assume that $f_n\rightrightarrows f$ uniformly on $[a,b]$, and for every function $h\colon [a,b]\to\R$ let $\|h\|_{\infty,[a,b]}=\sup_{x\in [a,b]}|h(x)|$.
 Then $f\in\mathcal R_\alpha[a,b]$ and for all $n\in\N$ it holds that
 \begin{equation}
  \left|\int_a^b f_n\,d\alpha-\int_a^b f\,d\alpha\right|
  \leq (\alpha(b)-\alpha(a))\|f_n-f\|_{\infty,[a,b]}.
 \end{equation}
-\textnormal{(cf.~Defs.~\labelcref{def:function-convergence,def:sup-norm,def:stieltjes-integrability})}
+(cf. \cref{def:function-convergence,def:sup-norm,def:stieltjes-integrability})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Let $A=\alpha(b)-\alpha(a)$ and $e_n=\|f_n-f\|_{\infty,[a,b]}$. Uniform convergence gives $e_n\to0$. For some $n$, $e_n<1$, so $|f|\leq |f_n|+1$ and $f$ is bounded.
-\argument{the pointwise bounds $f_n-e_n\leq f\leq f_n+e_n$ for finite $e_n$}[plural]{that on any subinterval the oscillation of $f$ is at most that of $f_n$ plus $2e_n$. Thus $D(P,f,\alpha)\leq D(P,f_n,\alpha)+2Ae_n$ for every partition $P$.}
+\argument{the pointwise bounds $f_n-e_n\leq f\leq f_n+e_n$ when $e_n<\infty$}[plural]{that on each subinterval the oscillation of $f$ is at most that of $f_n$ plus $2e_n$. Thus for every partition $P$ of $[a,b]$ it holds that $D(P,f,\alpha)\leq D(P,f_n,\alpha)+2Ae_n$.}
 
-Choose $n$ with $2Ae_n<\varepsilon/2$, then $P$ with $D(P,f_n,\alpha)<\varepsilon/2$. This gives integrability of $f$ by the Darboux criterion.
+Let $\varepsilon\in(0,\infty)$, let $n\in\N$ satisfy $2Ae_n<\varepsilon/2$, and let $P$ be a partition satisfying $D(P,f_n,\alpha)<\varepsilon/2$. This gives integrability of $f$ by the Darboux criterion.
 \argument{the integral bounds for the constant functions $\pm e_n$}[plural]{that
 \begin{equation}
  \left|\int_a^b f_n\,d\alpha-\int_a^b f\,d\alpha\right|=\left|\int_a^b (f_n-f)\,d\alpha\right|\leq Ae_n.
@@ -27,7 +27,7 @@ Here every $e_n$ is finite since $f$ and every $f_n$ are bounded.
 \begin{athm}{cor}{cor:integrate-series}[Termwise integration of a uniformly convergent series]
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $(u_k)_{k\in\N}$ be a sequence in $\mathcal R_\alpha[a,b]$, let $S\colon[a,b]\to\R$, and assume that $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to $S$.
 Then $S\in\mathcal R_\alpha[a,b]$ and $\int_a^b S\,d\alpha=\sum_{k=1}^\infty\int_a^b u_k\,d\alpha$.
-\textnormal{(cf.~Defs.~\labelcref{def:uniform-series,def:stieltjes-integrability})}
+(cf. \cref{def:uniform-series,def:stieltjes-integrability})
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:stieltjes-linearity,thm:uniform-integral} applied to the partial sums}[plural]
@@ -35,12 +35,13 @@ Then $S\in\mathcal R_\alpha[a,b]$ and $\int_a^b S\,d\alpha=\sum_{k=1}^\infty\int
 \end{aproof}
 
 \begin{athm}{example}{ex:concentrating-integrals}[Pointwise convergence and concentration near zero]
-Let $h_n(x)=nx(1-x^2)^n$ for all $n\in\N$ and $x\in[0,1]$.
+Let $(h_n)_{n\in\N}$ be the sequence of functions $[0,1]\to\R$ such that for every $n\in\N$ and every $x\in[0,1]$ it holds that $h_n(x)=nx(1-x^2)^n$.
 Then $h_n\to0$ pointwise, $\int_0^1 h_n(x)\,dx\to1/2$, and for every $\delta\in(0,1)$ it holds that $\int_\delta^1 h_n(x)\,dx\to0$.
-\textnormal{(cf.~Defs.~\labelcref{def:pointwise-convergence,def:riemann-integrability})}
+(cf. \cref{def:pointwise-convergence,def:riemann-integrability})
 \end{athm}
 \begin{aproof}
-\argument{geometric decay of $n(1-x^2)^n$ for $0<x<1$;the zero endpoint values}
+For every $x\in(0,1)$ it holds that $n(1-x^2)^n\to0$.
+\argument{this convergence;the zero endpoint values}
 {that $h_n\to0$ pointwise.}
 
 \argument{\cref{thm:fundamental-integral} for the primitive $-n(1-x^2)^{n+1}/[2(n+1)]$}
@@ -54,9 +55,9 @@ Then $h_n\to0$ pointwise, $\int_0^1 h_n(x)\,dx\to1/2$, and for every $\delta\in(
 
 \subsection{Differentiation of limits}
 \begin{athm}{example}{ex:uniform-nondifferentiable}[A uniform limit without a derivative at zero]
-Let $f_n(x)=\sqrt{x^2+n^{-2}}$ for all $n\in\N$ and $x\in[-1,1]$.
+Let $(f_n)_{n\in\N}$ be the sequence of functions $[-1,1]\to\R$ such that for every $n\in\N$ and every $x\in[-1,1]$ it holds that $f_n(x)=\sqrt{x^2+n^{-2}}$.
 Then $f_n$ converges uniformly to $x\mapsto |x|$ on $[-1,1]$, and $(f_n')$ does not converge uniformly on $(-1,1)$.
-\textnormal{(cf.~Def.~\ref{def:function-convergence})}
+(cf. \cref{def:function-convergence})
 \end{athm}
 \begin{aproof}
 \argument{the inequalities $|x|\leq f_n(x)\leq |x|+1/n$}[plural]
@@ -73,7 +74,7 @@ Then $f_n$ converges uniformly to $x\mapsto |x|$ on $[-1,1]$, and $(f_n')$ does 
 \begin{athm}{theorem}{thm:uniform-derivatives}[Uniformly convergent derivatives and convergence at one point]\index{convergence!of derivatives}
 Let $a,b\in\R$ with $a<b$, let $(f_n)_{n\in\N}$ be a sequence of real functions continuous on $[a,b]$ and differentiable on $(a,b)$, let $x_0\in[a,b]$, let $g\colon(a,b)\to\R$, assume that $(f_n(x_0))_{n\in\N}$ converges, and assume that $f_n'\rightrightarrows g$ uniformly on $(a,b)$.
 Then there exists $f\colon[a,b]\to\R$ such that $f_n\rightrightarrows f$ on $[a,b]$, and for all $x\in(a,b)$ it holds that $f$ is differentiable at $x$ and $f'(x)=g(x)$.
-\textnormal{(cf.~Def.~\ref{def:function-convergence})}
+(cf. \cref{def:function-convergence})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -96,8 +97,8 @@ Then there exists $f\colon[a,b]\to\R$ such that $f_n\rightrightarrows f$ on $[a,
 
 \begin{athm}{cor}{cor:differentiate-series}[Termwise differentiation]
 Let $a,b\in\R$ with $a<b$, let $(u_k)_{k\in\N}$ be a sequence of real functions continuous on $[a,b]$ and differentiable on $(a,b)$, let $x_0\in[a,b]$, assume that $\sum_{k=1}^\infty u_k(x_0)$ converges, and assume that $\sum_{k=1}^\infty u_k'$ converges uniformly on $(a,b)$.
-Then $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to a function $S$ differentiable on $(a,b)$ with $S'(x)=\sum_{k=1}^\infty u_k'(x)$ for all $x\in(a,b)$.
-\textnormal{(cf.~Def.~\ref{def:uniform-series})}
+Then $\sum_{k=1}^\infty u_k$ converges uniformly on $[a,b]$ to a function $S$ differentiable on $(a,b)$, and for every $x\in(a,b)$ it holds that $S'(x)=\sum_{k=1}^\infty u_k'(x)$.
+(cf. \cref{def:uniform-series})
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:derivative-algebra,thm:uniform-derivatives} for the finite partial sums}[plural]

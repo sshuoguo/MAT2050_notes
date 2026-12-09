@@ -3,14 +3,14 @@
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:cauchy-product}[Cauchy product]\index{Cauchy product}
 Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences.
-Then we call $\sum_{n=0}^\infty c_n$ their Cauchy product, with $c_n=\sum_{j=0}^n a_jb_{n-j}$ for all integers $n\geq0$.
+Then we call $\sum_{n=0}^\infty c_n$ their Cauchy product, where for every $n\in\N_0$ it holds that $c_n=\sum_{j=0}^n a_jb_{n-j}$.
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:cauchy-product}[Product rule]
 Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, let $A,B\in\R$, assume that $\sum_{n=0}^\infty a_n=A$ converges absolutely, and assume that $\sum_{n=0}^\infty b_n=B$.
 Then their Cauchy product satisfies $\sum_{n=0}^{\infty}\sum_{j=0}^n a_jb_{n-j}=AB$.
-\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:cauchy-product})}
+(cf. \cref{def:absolute-series,def:cauchy-product})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -20,7 +20,7 @@ Write $A_n=\sum_{j=0}^na_j$, $B_n=\sum_{j=0}^n b_j$, and let $C_n$ be the $n$th 
  \llabel{eq:product-error} C_n=\sum_{j=0}^n a_jB_{n-j}=A_nB+\sum_{j=0}^n a_j(B_{n-j}-B).
 \end{equation}}
 
-Let $M=1+\sup_{k\geq0}|B_k-B|$. Given $\varepsilon\in(0,\infty)$, choose $J$ with $M\sum_{j>J}|a_j|<\varepsilon/2$ and put $H=1+\sum_{j=0}^J |a_j|$.
+Let $M=1+\sup_{k\geq0}|B_k-B|$, let $\varepsilon\in(0,\infty)$, let $J\in\N$ satisfy $M\sum_{j>J}|a_j|<\varepsilon/2$, and let $H=1+\sum_{j=0}^J |a_j|$.
 \argument{convergence of $B_k$}{that for all sufficiently large $n>J$, $\max_{0\leq j\leq J}|B_{n-j}-B|<\varepsilon/(2H)$.}
 
 \argument{splitting \lref{eq:product-error} at $J$}{that
@@ -43,16 +43,16 @@ Then we call $\sum_{n=1}^\infty a_{\varphi(n)}$ a rearrangement of $\sum_{n=1}^\
 \begin{athm}{theorem}{thm:rearrangement}[Invariance under rearrangement]
 Let $(a_n)_{n\in\N}$ be a real sequence, assume that $\sum_{n=1}^\infty a_n$ converges absolutely, and let $\varphi\colon\N\to\N$ be a bijection.
 Then $\sum_{n=1}^\infty a_{\varphi(n)}=\sum_{n=1}^\infty a_n$.
-\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:rearrangement})}
+(cf. \cref{def:absolute-series,def:rearrangement})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $\varepsilon\in(0,\infty)$ and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon/2$.
+Let $\varepsilon\in(0,\infty)$ and let $N\in\N$ satisfy $\sum_{k>N}|a_k|<\varepsilon/2$.
 Let $M$ be the largest of the indices $\varphi^{-1}(1),\ldots,\varphi^{-1}(N)$.
 \argument{bijectivity of $\varphi$;the choice of $M$}
-{that for all $n\geq M$ the first $n$ rearranged terms contain each of $a_1,\ldots,a_N$ at its original index and a finite subset of tail terms.}
+{that for every $n\in\N$ with $n\geq M$ the first $n$ rearranged terms contain each of $a_1,\ldots,a_N$ at its original index and a finite subset of tail terms.}
 
-\argument{\cref{thm:triangle};the tail bound}{that for all $n\geq M$ it holds that
+\argument{\cref{thm:triangle};the tail bound}{that for every $n\in\N$ with $n\geq M$ it holds that
 \begin{equation}
  \left|\sum_{j=1}^n a_{\varphi(j)}-\sum_{k=1}^\infty a_k\right|
  \leq 2\sum_{k>N}|a_k|<\varepsilon.
@@ -63,7 +63,7 @@ Let $M$ be the largest of the indices $\varphi^{-1}(1),\ldots,\varphi^{-1}(N)$.
 \begin{athm}{theorem}{thm:riemann-rearrangement}[Riemann rearrangement theorem]\index{rearrangement!Riemann theorem}
 Let $(a_n)_{n\in\N}$ be a real sequence, let $L\in\R$, and assume that $\sum_{n=1}^\infty a_n$ converges conditionally.
 Then there exists a bijection $\varphi\colon\N\to\N$ such that $\sum_{n=1}^\infty a_{\varphi(n)}=L$.
-\textnormal{(cf.~Defs.~\labelcref{def:absolute-series,def:rearrangement})}
+(cf. \cref{def:absolute-series,def:rearrangement})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -73,7 +73,7 @@ Write $P_N=\sum_{n=1}^N\max(a_n,0)$ and $Q_N=\sum_{n=1}^N\max(-a_n,0)$.
 List the positive terms as $p_1,p_2,\ldots$ and the negative terms as $-q_1,-q_2,\ldots$, each in original order. From sum zero take positive terms until the sum exceeds $L$, then take negative terms until it falls below $L$, and repeat. If $0>L$, the first positive block may be empty. Insert the next unused zero after each cycle whenever one remains.
 \argument{divergence of both one-sign sums}{that every crossing occurs after finitely many terms. After the first cycle each block consumes at least one term, so the construction exhausts all three lists and gives a bijection.}
 
-Let $H_j$ and $L_j$ be the sums at the upper and lower crossings of cycle $j$, and let $p_{i_j}$ and $-q_{k_j}$ be the last terms of those blocks for $j\geq2$.
+For every $j\in\N$ let $H_j$ and $L_j$ denote the sums at the upper and lower crossings of cycle $j$. For every $j\in\N$ with $j\geq2$ let $p_{i_j}$ and $-q_{k_j}$ be the last terms of the two blocks.
 \argument{the first-crossing rule}{that $0<H_j-L\leq p_{i_j}$ and $0<L-L_j\leq q_{k_j}$. Both bounds tend to zero since $a_n\to0$.}
 
 \argument{monotonicity within each block}{that its intermediate sums lie between its two endpoint sums. The endpoints tend to $L$, hence so do all rearranged partial sums.}

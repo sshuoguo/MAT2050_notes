@@ -7,7 +7,7 @@ Then we call it Cauchy if for all $\varepsilon\in(0,\infty)$ there exists $N\in\
 \end{athm}
 \end{tcolorbox}
 Equivalently, for all $\varepsilon\in(0,\infty)$ there is $N\in\N$ such that
-$|u_{n+p}-u_n|<\varepsilon$ for all $n\geq N$ and $p\in\N$, since a pair of distinct indices can be ordered and written as $n,n+p$.
+for every $n,p\in\N$ with $n\geq N$ it holds that $|u_{n+p}-u_n|<\varepsilon$. Indeed, any two distinct indices can be ordered and written as $n,n+p$.
 The negation is
 $\exists\,\varepsilon_0>0\ \forall\,N\in\N\ \exists\,m,n\geq N\colon
 |u_m-u_n|\geq\varepsilon_0$.
@@ -16,7 +16,7 @@ $\exists\,\varepsilon_0>0\ \forall\,N\in\N\ \exists\,m,n\geq N\colon
 \begin{athm}{prop}{prop:cauchy-basic}[Two basic Cauchy properties]
 Let $(u_n)_{n\in\N}$ be a real sequence.
 Then convergence implies the Cauchy property and the Cauchy property implies boundedness.
-\textnormal{(cf.~Def.~\ref{def:cauchy})}
+(cf. \cref{def:cauchy})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -24,7 +24,7 @@ Then convergence implies the Cauchy property and the Cauchy property implies bou
 {that on a common tail $|u_m-u_n|\leq|u_m-u|+|u_n-u|<\varepsilon$.}
 
 \argument{the Cauchy property at accuracy $1$ with threshold $N$}
-{that for all $n\geq N$ it holds that $|u_n|<1+|u_N|$.}
+{that for every $n\in\N$ with $n\geq N$ it holds that $|u_n|<1+|u_N|$.}
 
 \argument{the finite maximum of $1+|u_N|$ and the preceding absolute values}{that the whole Cauchy sequence is bounded.}
 \end{aproof}
@@ -32,52 +32,54 @@ Then convergence implies the Cauchy property and the Cauchy property implies bou
 \begin{athm}{theorem}{thm:cauchy}[Cauchy criterion in the real line]\index{Cauchy criterion!sequences}
 Let $(u_n)_{n\in\N}$ be a real sequence.
 Then $(u_n)_{n\in\N}$ converges in $\R$ if and only if it is Cauchy.
-\textnormal{(cf.~Def.~\ref{def:cauchy})}
+(cf. \cref{def:cauchy})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Convergence implies the Cauchy property by \cref{prop:cauchy-basic}. Conversely, let $(u_n)$ be Cauchy. It is bounded, so \cref{thm:bw} gives $u_{n_j}\to u$.
-Fix $\varepsilon\in(0,\infty)$. Choose $N$ with $|u_m-u_n|<\varepsilon/2$ for all $m,n\geq N$, then fix $j$ with $n_j\geq N$ and $|u_{n_j}-u|<\varepsilon/2$.
+Fix $\varepsilon\in(0,\infty)$. Let $N\in\N$ be such that for all $m,n\in\N$ with $m,n\geq N$ it holds that $|u_m-u_n|<\varepsilon/2$. Let $j\in\N$ satisfy $n_j\geq N$ and $|u_{n_j}-u|<\varepsilon/2$.
 \argument{the triangle inequality}{that
 \begin{equation}
  n\geq N\ \Longrightarrow\ |u_n-u|\leq |u_n-u_{n_j}|+|u_{n_j}-u|<\varepsilon.
 \end{equation}}
 \end{aproof}
 \begin{athm}{example}{ex:sqrt-n}[Small fixed-gap differences are insufficient]
-Let $u_n=\sqrt n$ for all $n\in\N$.
+Let $(u_n)_{n\in\N}=(\sqrt n)_{n\in\N}$.
 Then for all $p\in\N$ it holds that $u_{n+p}-u_n\to0$, and $(u_n)_{n\in\N}$ is not Cauchy.
-\textnormal{(cf.~Def.~\ref{def:cauchy})}
+(cf. \cref{def:cauchy})
 \end{athm}
 \begin{aproof}
 Fix $p\in\N$.
 \argument{rationalization}{that $0<\sqrt{n+p}-\sqrt n=p/(\sqrt{n+p}+\sqrt n)\leq p/(2\sqrt n)\to0$.}
 
-\argument{the choice $m=4n$}{that $|u_m-u_n|=\sqrt n\geq1$ for every $n\in\N$. Thus no Cauchy threshold works for $\varepsilon=1$.}
+\argument{the identity $\sqrt{4n}=2\sqrt n$}{that for every $n\in\N$ it holds that $|u_{4n}-u_n|=\sqrt n\geq1$. Thus the Cauchy condition fails at $\varepsilon=1$.}
 \end{aproof}
-Set $g(t)=t/2+1/t$ for $t>0$, $x_1=1$, and $x_{n+1}=g(x_n)$.
+Let $g\colon(0,\infty)\to\R$ be given by $t\mapsto t/2+1/t$. Let $x_1=1$ and for every $n\in\N$ let $x_{n+1}=g(x_n)$.
 \begin{athm}{lemma}{lem:newton-estimate}[Invariant interval and contraction]
-Let $g\colon(0,\infty)\to\R$ satisfy $g(t)=t/2+1/t$ for all $t>0$, and let $(x_n)_{n\in\N}$ satisfy $x_1=1$ and $x_{n+1}=g(x_n)$ for all $n\in\N$.
-Then $x_n\in\Q\cap[1,2]$ for all $n\in\N$, $|g(s)-g(t)|\leq |s-t|/2$ for all $s,t\in[1,2]$, and $|x_{n+p}-x_n|\leq 2^{1-n}|x_{p+1}-x_1|\leq 2^{1-n}$ for all $n,p\in\N$.
+Let $g\colon(0,\infty)\to\R$ be given by $t\mapsto t/2+1/t$, and let $(x_n)_{n\in\N}$ be a real sequence with $x_1=1$ such that for every $n\in\N$ it holds that $x_{n+1}=g(x_n)$.
+Then for every $n\in\N$ it holds that $x_n\in\Q\cap[1,2]$, for every $s,t\in[1,2]$ it holds that $|g(s)-g(t)|\leq |s-t|/2$, and for every $n,p\in\N$ it holds that $|x_{n+p}-x_n|\leq 2^{1-n}|x_{p+1}-x_1|\leq 2^{1-n}$.
 \end{athm}
 \begin{aproof}
-\argument{rationality of $g(t)$ for rational $t$;the inclusions $t/2,1/t\in[1/2,1]$ for $t\in[1,2]$}
+For every $t\in\Q\cap[1,2]$ it holds that $g(t)\in\Q$ and $t/2,1/t\in[1/2,1]$.
+\argument{these inclusions}
 {that the recursion starting at $1$ stays in $\Q\cap[1,2]$.}
 
-\argument{the bounds $1\leq st\leq4$ for $s,t\in[1,2]$}[plural]
+For every $s,t\in[1,2]$ it holds that $1\leq st\leq4$.
+\argument{these bounds}[plural]
 {that $|g(s)-g(t)|=|s-t||1/2-1/(st)|\leq |s-t|/2$.}
 
 \argument{$n-1$ applications of the last inequality;$|x_{p+1}-x_1|\leq1$}
-{that the claimed estimate holds for all $n,p\in\N$.}
+{that for every $n,p\in\N$ it holds that $|x_{n+p}-x_n|\leq2^{1-n}|x_{p+1}-x_1|\leq2^{1-n}$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:newton-sqrt}[Convergence of the rational iteration]
-Let $(x_n)_{n\in\N}$ satisfy $x_1=1$ and $x_{n+1}=x_n/2+1/x_n$ for all $n\in\N$.
+Let $(x_n)_{n\in\N}$ be a real sequence with $x_1=1$, and assume that for every $n\in\N$ it holds that $x_{n+1}=x_n/2+1/x_n$.
 Then $(x_n)_{n\in\N}$ is Cauchy and $x_n\to\sqrt2$.
-\textnormal{(cf.~Def.~\ref{def:cauchy})}
+(cf. \cref{def:cauchy})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-For $m>n$, put $p=m-n$. The preceding estimate gives $|x_m-x_n|\leq2^{1-n}$.
+For every $m,n\in\N$ with $m>n$ let $p=m-n$. The preceding estimate gives $|x_m-x_n|\leq2^{1-n}$.
 \argument{$2^{1-n}\to0$}{that $(x_n)$ is Cauchy, so it has a real limit $x$. Since $1\leq x_n\leq2$, we have $1\leq x\leq2$.}
 
 \argument{passage to the limit in $x_{n+1}=x_n/2+1/x_n$}{that $x=x/2+1/x$, whence $x^2=2$. Positivity selects $x=\sqrt2$.}
@@ -91,12 +93,12 @@ the equation $z=1/z$ has positive solution $1$.
 \begin{athm}{prop}{prop:rational-approx}[Rational approximation of every real number]
 Let $x\in\R$.
 Then there exists a sequence $(r_n)_{n\in\N}$ in $\Q$ such that $r_n\to x$.
-\textnormal{(cf.~Def.~\ref{def:sequence-limit})}
+(cf. \cref{def:sequence-limit})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\argument{\cref{thm:rational-density} applied to $(x,x+1/n)$ for every $n\in\N$}
-{that there exists a sequence $(r_n)$ in $\Q$ with $0<r_n-x<1/n$ for all $n\in\N$.}
+By \cref{thm:rational-density}, for every $n\in\N$ let $r_n\in\Q$ satisfy $x<r_n<x+1/n$.
+\argument{these inequalities}[plural]{that for every $n\in\N$ it holds that $0<r_n-x<1/n$.}
 
 \argument{\cref{prop:order-limits};$1/n\to0$}{that $r_n\to x$.}
 \end{aproof}

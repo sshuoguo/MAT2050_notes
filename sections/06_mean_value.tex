@@ -1,7 +1,7 @@
 \begin{athm}{lemma}{lem:rolle}[Rolle's theorem]\index{Rolle's theorem}
 Let $a,b\in\R$ with $a<b$, let $h\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$, and assume that $h(a)=h(b)$.
 Then there exists $\xi\in(a,b)$ such that $h'(\xi)=0$.
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \begin{aproof}
 Let $c=h(a)=h(b)$. If $h$ is constant, take $\xi=(a+b)/2$. Otherwise there is $t\in(a,b)$ with $h(t)>c$ or $h(t)<c$.
@@ -17,7 +17,7 @@ Then there exists $\xi\in(a,b)$ such that
 \begin{equation}
  (f(b)-f(a))g'(\xi)=(g(b)-g(a))f'(\xi).
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -33,19 +33,20 @@ $(f(b)-f(a))/(g(b)-g(a))=f'(\xi)/g'(\xi)$.
 \begin{athm}{cor}{cor:mvt}[Mean value theorem]\index{mean value theorem!scalar}
 Let $a,b\in\R$ with $a<b$ and let $f\colon[a,b]\to\R$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
 Then there exists $\xi\in(a,b)$ such that $f(b)-f(a)=f'(\xi)(b-a)$.
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:cauchy-mvt} with $g(t)=t$ for all $t\in[a,b]$}
+\argument{\cref{thm:cauchy-mvt} with the identity map $g\colon[a,b]\to\R$, $t\mapsto t$}
 {that the required $\xi$ exists.}
 \end{aproof}
 \begin{athm}{cor}{cor:zero-derivative}[Zero derivative and equal derivatives]
 Let $I\subseteq\R$ be an open interval, let $f,g\colon I\to\R$ be differentiable, and assume that for all $x\in I$ it holds that $f'(x)=g'(x)$.
 Then $f-g$ is constant on $I$, and in particular $f$ is constant whenever $f'=0$ on $I$.
-\textnormal{(cf.~Def.~\ref{def:derivative})}
+(cf. \cref{def:derivative})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:derivative-algebra,cor:mvt} applied to $f-g$ on $[s,t]\subseteq I$ for every $s<t$ in $I$}[plural]
+For every $s,t\in I$ with $s<t$ apply \cref{thm:derivative-algebra,cor:mvt} to $f-g$ on $[s,t]\subseteq I$.
+\argument{the resulting derivative and mean value identities}[plural]
 {that $(f-g)(t)-(f-g)(s)=(f-g)'(\xi)(t-s)=0$ for some $\xi\in(s,t)$.}
 
 \argument{the choice $g=0$}{that the special case holds.}
@@ -61,11 +62,11 @@ Then we call $f$ Lipschitz if there exists $M\in[0,\infty)$ such that for all $x
 \begin{athm}{cor}{cor:bounded-derivative}[Bounded derivative implies Lipschitz continuity]
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$ be differentiable, let $M\in[0,\infty)$, and assume that for all $x\in I$ it holds that $|f'(x)|\leq M$.
 Then for all $s,t\in I$ it holds that $|f(s)-f(t)|\leq M|s-t|$, and $f$ is uniformly continuous.
-\textnormal{(cf.~Defs.~\labelcref{def:derivative,def:uniform-continuity})}
+(cf. \cref{def:derivative,def:uniform-continuity})
 \end{athm}
 \begin{aproof}
-Let $s<t$ in $I$. Some $\xi\in(s,t)$ satisfies $f(t)-f(s)=f'(\xi)(t-s)$.
-\argument{the derivative bound}{that $|f(t)-f(s)|=|f'(\xi)|(t-s)\leq M|t-s|$. Symmetry gives this inequality for all $s,t$.}
+Let $s,t\in I$ satisfy $s<t$. By \cref{cor:mvt}, let $\xi\in(s,t)$ satisfy $f(t)-f(s)=f'(\xi)(t-s)$.
+\argument{the derivative bound}{that $|f(t)-f(s)|=|f'(\xi)|(t-s)\leq M|t-s|$. By symmetry, for every $s,t\in I$ it holds that $|f(t)-f(s)|\leq M|t-s|$.}
 
 \argument{the choice $\delta=\varepsilon/(M+1)$}{that $|s-t|<\delta$ implies $|f(s)-f(t)|\leq M\delta<\varepsilon$.}
 \end{aproof}

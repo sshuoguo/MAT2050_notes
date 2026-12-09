@@ -3,44 +3,44 @@
 \begin{athm}{definition}{def:sequential-compact}[Sequential compactness]\index{compactness!sequential}
 Let $(X,d)$ be a metric space and let $K\subseteq X$.
 Then we call $K$ sequentially compact if for every sequence $(x_n)_{n\in\N}$ in $K$ there exist a strictly increasing sequence $(n_j)_{j\in\N}$ in $\N$ and $x\in K$ such that $x_{n_j}\to x$.
-\textnormal{(cf.~Def.~\ref{def:metric-convergence})}
+(cf. \cref{def:metric-convergence})
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:compact-sequential}[Compactness implies sequential compactness]
 Let $(X,d)$ be a metric space and let $K\subseteq X$ be compact.
 Then $K$ is sequentially compact.
-\textnormal{(cf.~Defs.~\labelcref{def:compact,def:sequential-compact})}
+(cf. \cref{def:compact,def:sequential-compact})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $(x_n)$ be a sequence in $K$. Suppose no $p\in K$ has the property that every ball about $p$ contains $x_n$ for infinitely many indices $n$. Choose $r_p>0$ so that $I_p=\{n\in\N:x_n\in B_{r_p}(p)\}$ is finite.
+Let $(x_n)$ be a sequence in $K$. Suppose no $p\in K$ has the property that every ball about $p$ contains $x_n$ for infinitely many indices $n$. For every $p\in K$ let $r_p\in(0,\infty)$ be such that $I_p=\{n\in\N:x_n\in B_{r_p}(p)\}$ is finite.
 \argument{a finite subcover $K\subseteq\bigcup_{j=1}^m B_{r_{p_j}}(p_j)$}{that $\N=\bigcup_{j=1}^m I_{p_j}$ is finite, a contradiction.}
 
-Choose $p\in K$ with the stated property, begin with $n_0=0$, and choose $n_j>n_{j-1}$ with $x_{n_j}\in B_{1/j}(p)$.
+Let $p\in K$ have the stated property, and let $n_0=0$. For every $j\in\N$ let $n_j\in\N$ satisfy $n_j>n_{j-1}$ and $x_{n_j}\in B_{1/j}(p)$.
 \argument{the estimate $d(x_{n_j},p)<1/j$}{that $x_{n_j}\to p\in K$.}
 \end{aproof}
 The limit must be in $K$: every subsequence of $1/n$ converges to $0$,
 which is outside $K=(0,2)$.
 \begin{athm}{lemma}{lem:finite-net}[Finite \texorpdfstring{$\varepsilon$}{epsilon}-nets]\index{finite epsilon-net@finite $\varepsilon$-net}
-Let $(X,d)$ be a metric space, let $K\subseteq X$ be sequentially compact, let $\varepsilon\in(0,\infty)$, and let $B_r(x)=\{y\in X:d(x,y)<r\}$ for $x\in X$ and $r>0$.
+Let $(X,d)$ be a metric space, let $K\subseteq X$ be sequentially compact, let $\varepsilon\in(0,\infty)$, and for every $x\in X$ and every $r\in(0,\infty)$ let $B_r(x)=\{y\in X:d(x,y)<r\}$.
 Then there exists a finite $F\subseteq K$ such that $K\subseteq\bigcup_{x\in F}B_\varepsilon(x)$.
-\textnormal{(cf.~Defs.~\labelcref{def:metric-ball,def:sequential-compact})}
+(cf. \cref{def:metric-ball,def:sequential-compact})
 \end{athm}
 \begin{aproof}
-Suppose that no finite family of $\varepsilon$-balls centred in $K$ covers $K$. Choose $x_1\in K$ and recursively choose $x_{n+1}\in K\setminus\bigcup_{i=1}^n B_\varepsilon(x_i)$.
+Suppose that no finite family of $\varepsilon$-balls centred in $K$ covers $K$. Let $x_1\in K$. For every $n\in\N$ let $x_{n+1}\in K$ satisfy $x_{n+1}\notin\bigcup_{i=1}^n B_\varepsilon(x_i)$.
 \argument{this choice}{that $d(x_i,x_j)\geq\varepsilon$ whenever $i<j$.}
 
-By sequential compactness some $x_{n_j}\to x\in K$. Choose $j<k$ so large that both distances to $x$ are less than $\varepsilon/2$.
+By sequential compactness some $x_{n_j}\to x\in K$. Let $j,k\in\N$ satisfy $j<k$, $d(x_{n_j},x)<\varepsilon/2$, and $d(x_{n_k},x)<\varepsilon/2$.
 \argument{the triangle inequality}{that $\varepsilon\leq d(x_{n_j},x_{n_k})\leq d(x_{n_j},x)+d(x,x_{n_k})<\varepsilon$, a contradiction.}
 \end{aproof}
 \begin{athm}{lemma}{lem:cover-radius}[Uniform covering radius]\index{Lebesgue number}
-Let $(X,d)$ be a metric space, let $K\subseteq X$ be sequentially compact, let $(G_\alpha)_{\alpha\in J}$ be an open cover of $K$, and let $B_r(x)=\{y\in X:d(x,y)<r\}$ for $x\in X$ and $r>0$.
+Let $(X,d)$ be a metric space, let $K\subseteq X$ be sequentially compact, let $(G_\alpha)_{\alpha\in J}$ be an open cover of $K$, and for every $x\in X$ and every $r\in(0,\infty)$ let $B_r(x)=\{y\in X:d(x,y)<r\}$.
 Then there exists $\delta>0$ such that for all $x\in K$ there exists $\alpha\in J$ with $B_\delta(x)\subseteq G_\alpha$.
-\textnormal{(cf.~Defs.~\labelcref{def:metric-ball,def:sequential-compact,def:compact})}
+(cf. \cref{def:metric-ball,def:sequential-compact,def:compact})
 \end{athm}
 \begin{aproof}
-Suppose the conclusion fails. For every $n\in\N$ choose $x_n\in K$ such that $B_{1/n}(x_n)\not\subseteq G_\alpha$ for every $\alpha\in J$. Extract $x_{n_j}\to x\in K$, and choose $r>0$ and $\alpha_0\in J$ with $B_r(x)\subseteq G_{\alpha_0}$.
+Suppose the conclusion fails. For every $n\in\N$ let $x_n\in K$ be such that for every $\alpha\in J$ it holds that $B_{1/n}(x_n)\not\subseteq G_\alpha$. Let $(x_{n_j})_{j\in\N}$ be a subsequence converging to $x\in K$, and let $\alpha_0\in J$ and $r\in(0,\infty)$ satisfy $B_r(x)\subseteq G_{\alpha_0}$.
 \argument{the limits $1/n_j\to0$ and $d(x_{n_j},x)\to0$}[plural]{that eventually $1/n_j+d(x_{n_j},x)<r$.}
 
 \argument{the triangle inequality}{that for these $j$,
@@ -58,14 +58,14 @@ by $(-1/4,1/4)$ and $(3/4,5/4)$, no single member contains both points.
 \begin{athm}{theorem}{thm:metric-compactness}[Compactness equals sequential compactness]
 Let $(X,d)$ be a metric space and let $K\subseteq X$.
 Then $K$ is compact if and only if it is sequentially compact.
-\textnormal{(cf.~Defs.~\labelcref{def:compact,def:sequential-compact})}
+(cf. \cref{def:compact,def:sequential-compact})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\emph{Forward direction.} Choose any sequence in $K$.
+\emph{Forward direction.} Let $(x_n)_{n\in\N}$ be a sequence in $K$.
 \argument{\cref{prop:compact-sequential}}{that if $K$ is compact, a subsequence converges in $K$.}
 
-\emph{Reverse direction.} Suppose $K$ is sequentially compact, and let $(G_i)_{i\in I}$ be an open cover. By \cref{lem:cover-radius} choose $\delta>0$ such that for every $x\in K$ there is $i(x)\in I$ with $B_\delta(x)\subseteq G_{i(x)}$.
+\emph{Reverse direction.} Suppose $K$ is sequentially compact, and let $(G_i)_{i\in I}$ be an open cover. By \cref{lem:cover-radius}, let $\delta\in(0,\infty)$ be such that for every $x\in K$ there exists $i\in I$ with $B_\delta(x)\subseteq G_i$. For every $x\in K$ let $i(x)\in I$ satisfy $B_\delta(x)\subseteq G_{i(x)}$.
 \argument{\cref{lem:finite-net}}{that for some finite $F\subseteq K$,
 \begin{equation}
  K\subseteq\bigcup_{x\in F}B_\delta(x)\subseteq\bigcup_{x\in F}G_{i(x)}.
@@ -74,12 +74,12 @@ Then $K$ is compact if and only if it is sequentially compact.
 \begin{athm}{cor}{cor:heine-borel-euclidean}[Heine--Borel in \texorpdfstring{$\R^d$}{Rd}]
 Let $d\in\N$ and let $K\subseteq\R^d$.
 Then $K$ is compact in the Euclidean metric if and only if $K$ is closed and bounded.
-\textnormal{(cf.~Defs.~\labelcref{def:compact,def:open-closed,def:metric-bounded})}
+(cf. \cref{def:compact,def:open-closed,def:metric-bounded})
 \end{athm}
 \begin{aproof}
 Compactness implies closedness and boundedness by \cref{thm:compact-closed-bounded}. Conversely, suppose $K$ is closed and bounded, and let $(x_n)$ be a sequence in $K$.
-Starting with the first coordinate, apply Bolzano--Weierstrass and retain a subsequence. Repeat on the retained indices for each of the $d$ coordinates.
-\argument{preservation of limits under passage to a subsequence}{that the final indices $n_j$ satisfy $x_{n_j,i}\to a_i$ for every $1\leq i\leq d$.}
+For each coordinate in turn, apply Bolzano--Weierstrass to the subsequence retained at the preceding step, starting with the original sequence.
+\argument{preservation of limits under passage to a subsequence}{that for every $i\in\{1,\ldots,d\}$ there exists $a_i\in\R$ such that $x_{n_j,i}\to a_i$ along the same final subsequence $(x_{n_j})_{j\in\N}$.}
 
 \argument{the norm estimate for $a=(a_1,\ldots,a_d)$}{that $\|x_{n_j}-a\|_2\leq\sqrt d\max_i|x_{n_j,i}-a_i|\to0$. Closedness gives $a\in K$, so $K$ is sequentially compact and hence compact.}
 \end{aproof}

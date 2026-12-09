@@ -11,6 +11,9 @@
 %%  Automatic referencing of definitions
 %% 
 
+% With ordinary text catcodes, the space following "cf." is retained.
+\newcommand*{\benno@cfrefs}[1]{(cf. \cref{#1})}
+
 \ExplSyntaxOn
 
 \seq_new:N \g_cflist_loaded
@@ -36,7 +39,7 @@
   \seq_if_empty:NTF \g_cflist_pending {
     \IfValueTF{#1}{\ignorespaces}{\unskip}
   } {
-    (cf.\ \cref{\seq_use:Nn \g_cflist_pending {,}})\IfValueTF{#1}{#1~}{\unskip}
+    \exp_args:Ne \benno@cfrefs {\seq_use:Nn \g_cflist_pending {,}}\IfValueTF{#1}{#1~}{\unskip}
     \seq_gconcat:NNN \g_cflist_loaded \g_cflist_loaded \g_cflist_pending
     \seq_gclear:N \g_cflist_pending
     \IfValueT{#1}{\ignorespaces}
@@ -50,7 +53,7 @@
 
 \NewDocumentCommand{\cfout} { o } {
   \seq_if_empty:NTF \g_cflist_pending {\unskip\IfValueT{#1}{\ignorespaces}} {
-    (cf.\ \cref{\seq_use:Nn \g_cflist_pending {,}})\IfValueTF{#1}{#1~}{\unskip}
+    \exp_args:Ne \benno@cfrefs {\seq_use:Nn \g_cflist_pending {,}}\IfValueTF{#1}{#1~}{\unskip}
     \seq_gclear:N \g_cflist_pending
     \IfValueT{#1}{\ignorespaces}
   }

@@ -68,7 +68,7 @@ and
 \begin{equation}
  |x-c|\geq r \iff (x\leq c-r\text{ or }x\geq c+r).
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:absolute})}
+(cf. \cref{def:absolute})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -83,7 +83,7 @@ and
 \begin{athm}{theorem}{thm:triangle}[Triangle inequality]\index{triangle inequality}
 Let $x,y\in\R$.
 Then $|x+y|\leq |x|+|y|$.
-\textnormal{(cf.~Def.~\ref{def:absolute})}
+(cf. \cref{def:absolute})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -96,8 +96,8 @@ Then $|x+y|\leq |x|+|y|$.
 \end{aproof}
 \begin{athm}{cor}{cor:reverse-triangle}[Reverse triangle inequality]\index{reverse triangle inequality}
 Let $x,y\in\R$.
-Then it holds for all $\sigma\in\{-1,1\}$ that $\bigl||x|-|y|\bigr|\leq |x+\sigma y|\leq |x|+|y|$.
-\textnormal{(cf.~Def.~\ref{def:absolute})}
+Then for every $\sigma\in\{-1,1\}$ it holds that $\bigl||x|-|y|\bigr|\leq |x+\sigma y|\leq |x|+|y|$.
+(cf. \cref{def:absolute})
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:triangle};the identities $x=(x-y)+y$ and $y=(y-x)+x$}
@@ -125,7 +125,7 @@ Unboundedness above means $\forall\,M\in\R\ \exists\,a\in A\colon a>M$.
 \begin{athm}{definition}{def:sup-inf}[Supremum, infimum, maximum, minimum]\index{supremum}\index{infimum}\index{maximum}\index{minimum}
 Let $A\subseteq\R$ be nonempty.
 Then we denote its least real upper bound, when it exists, by $\sup A$, its greatest real lower bound, when it exists, by $\inf A$, its upper bound belonging to $A$, when it exists, by $\max A$, and its lower bound belonging to $A$, when it exists, by $\min A$.
-\textnormal{(cf.~Def.~\ref{def:bounds})}
+(cf. \cref{def:bounds})
 \end{athm}
 \end{tcolorbox}
 \begin{center}
@@ -148,7 +148,7 @@ real upper bound at all. Both hypotheses of the axiom matter.
 \begin{athm}{cor}{cor:inf-exists}[Existence of infima]
 Let $A\subseteq\R$ be nonempty and bounded below, and let $-A$ be the set given by $-A=\{-a\colon a\in A\}$.
 Then $\inf A$ exists in $\R$ and $\inf A=-\sup(-A)$.
-\textnormal{(cf.~Def.~\ref{def:sup-inf})}
+(cf. \cref{def:sup-inf})
 \end{athm}
 \begin{aproof}
 \argument{\cref{ax:complete};the fact that $-A$ is nonempty and bounded above}
@@ -164,7 +164,7 @@ Then $\inf A$ exists in $\R$ and $\inf A=-\sup(-A)$.
 \begin{athm}{prop}{prop:sup-approx}[Approximation property of suprema and infima]
 Let $A\subseteq\R$ be nonempty and let $s,t\in\R$.
 Then $s=\sup A$ if and only if $s$ is an upper bound of $A$ and for all $\varepsilon\in(0,\infty)$ there exists $a\in A$ such that $s-\varepsilon<a$, and $t=\inf A$ if and only if $t$ is a lower bound of $A$ and for all $\varepsilon\in(0,\infty)$ there exists $a\in A$ such that $a<t+\varepsilon$.
-\textnormal{(cf.~Def.~\ref{def:sup-inf})}
+(cf. \cref{def:sup-inf})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -181,11 +181,11 @@ In the last equivalence $M=s-\varepsilon$ ranges over precisely the numbers belo
 \begin{athm}{prop}{prop:sup-maximum}[A single approximating element]
 Let $A\subseteq\R$ be nonempty and bounded above, and let $s=\sup A$.
 Then $A$ has a maximum if and only if there exists $a\in A$ such that for all $\varepsilon\in(0,\infty)$ it holds that $s-\varepsilon<a\leq s$.
-\textnormal{(cf.~Def.~\ref{def:sup-inf})}
+(cf. \cref{def:sup-inf})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-If $a=\max A$, then $a=s$, so $s-\varepsilon<a\leq s$ for every $\varepsilon\in(0,\infty)$.
+If $a=\max A$, then $a=s$, so for every $\varepsilon\in(0,\infty)$ it holds that $s-\varepsilon<a\leq s$.
 Conversely, fix a single $a\in A$ with these inequalities. If $a<s$, take $\varepsilon=s-a$.
 \argument{substitution into the strict lower bound}{that $a=s-\varepsilon<a$, a contradiction. Thus $a=s=\max A$.}
 \end{aproof}
@@ -195,7 +195,7 @@ Conversely, fix a single $a\in A$ with these inequalities. If $a<s$, take $\vare
 \begin{athm}{theorem}{thm:sqrt2}[Existence of the positive square root of two]\index{square root of two}
 Let $A$ be the set given by $A=\{x\in[0,\infty)\colon x^2<2\}$.
 Then there exists a unique $s\in(0,\infty)$ such that $s^2=2$, and $s=\sup A$.
-\textnormal{(cf.~Def.~\ref{def:sup-inf})}
+(cf. \cref{def:sup-inf})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -219,7 +219,7 @@ Assume next that $s^2>2$ and let $h\in(0,\min\{s/2,(s^2-2)/(2s)\})$.
 \begin{athm}{prop}{prop:integer-roots}[Positive integer roots]\index{roots!positive integer}
 Let $k\in\N$ and let $c,d\in(0,\infty)$.
 Then there exists a unique $u\in(0,\infty)$ such that $u^k=c$, it is given by $u=\sup\{x\in[0,\infty)\colon x^k<c\}$, and the resulting roots satisfy $\sqrt[k]{cd}=\sqrt[k]{c}\sqrt[k]{d}$.
-\textnormal{(cf.~Def.~\ref{def:sup-inf})}
+(cf. \cref{def:sup-inf})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -275,7 +275,7 @@ Then there exists a unique $m\in\Z$ such that $m\leq a<m+1$, and we denote it by
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Choose $N\in\N$ with $N>|a|$ and let $F=\{k\in\Z:-N\leq k\leq a\}$. This is a finite set containing $-N$. Let $m=\max F$.
+Let $N\in\N$ satisfy $N>|a|$, and let $F=\{k\in\Z:-N\leq k\leq a\}$. This is a finite set containing $-N$. Let $m=\max F$.
 \argument{maximality of $m$}{that $m\leq a<m+1$, since $m+1\leq a$ would give $m+1\in F$.}
 
 \argument{the integer gap $m<k\Rightarrow m+1\leq k$}{that two distinct integers cannot both satisfy these bounds.}
@@ -288,7 +288,7 @@ Then there exists $q\in\Q$ such that $a<q<b$.
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Choose $n\in\N$ with $n(b-a)>1$. By \cref{prop:floor} choose $m\in\Z$ with $m\leq na<m+1$.
+Let $n\in\N$ satisfy $n(b-a)>1$. By \cref{prop:floor}, let $m\in\Z$ satisfy $m\leq na<m+1$.
 \argument{the upper bound $m+1\leq na+1<nb$}{that
 \begin{equation}
  a<\frac{m+1}{n}<b.
@@ -299,7 +299,7 @@ Let $a,b\in\R$ and assume that $a<b$.
 Then there exists $x\in\R\setminus\Q$ such that $a<x<b$.
 \end{athm}
 \begin{aproof}
-Choose $q\in\Q$ with $a-\sqrt2<q<b-\sqrt2$ and let $x=q+\sqrt2$.
+Let $q\in\Q$ satisfy $a-\sqrt2<q<b-\sqrt2$, and let $x=q+\sqrt2$.
 \argument{translation by $\sqrt2$}{that $a<x<b$.}
 
 \argument{\cref{prop:sqrt2-irrational}}{that $x\notin\Q$, since $x\in\Q$ would imply $\sqrt2=x-q\in\Q$.}

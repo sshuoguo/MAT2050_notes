@@ -2,12 +2,12 @@
 \subsection{Abel's identity and Dirichlet's test}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:abel-summation}[Summation by parts]\index{summation by parts}
-Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, and let $A_{-1}=0$ and $A_n=\sum_{k=0}^n a_k$ for all integers $n\geq0$.
+Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, let $A_{-1}=0$, and for every $n\in\N_0$ let $A_n=\sum_{k=0}^n a_k$.
 Then for all integers $p,q$ with $0\leq p\leq q$ it holds that
 \begin{equation}
  \sum_{n=p}^q a_nb_n=\sum_{n=p}^{q-1}A_n(b_n-b_{n+1})+A_qb_q-A_{p-1}b_p.
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:series})}
+(cf. \cref{def:series})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -23,7 +23,7 @@ Then for all integers $p,q$ with $0\leq p\leq q$ it holds that
 \begin{athm}{theorem}{thm:dirichlet}[Dirichlet test]\index{Dirichlet test}
 Let $(a_n)_{n\geq0}$ and $(b_n)_{n\geq0}$ be real sequences, let $M\in(0,\infty)$, assume that for all integers $n\geq0$ it holds that $|\sum_{k=0}^n a_k|\leq M$, and assume that $(b_n)_{n\geq0}$ is nonincreasing with $b_n\to0$.
 Then $\sum_{n=0}^\infty a_nb_n$ converges and for all integers $p,q$ with $0\leq p\leq q$ it holds that $|\sum_{n=p}^q a_nb_n|\leq2Mb_p$.
-\textnormal{(cf.~Def.~\ref{def:series})}
+(cf. \cref{def:series})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -40,7 +40,7 @@ Then $\sum_{n=0}^\infty a_nb_n$ converges and for all integers $p,q$ with $0\leq
 \begin{athm}{cor}{cor:alternating}[Alternating series test]\index{alternating series}
 Let $(u_n)_{n\in\N}$ be a nonincreasing sequence in $\R$ with $u_n\to0$.
 Then $\sum_{n=1}^\infty (-1)^nu_n$ converges and it converges conditionally if $\sum_{n=1}^\infty u_n$ diverges.
-\textnormal{(cf.~Def.~\ref{def:absolute-series})}
+(cf. \cref{def:absolute-series})
 \end{athm}
 \begin{aproof}
 \argument{the partial sums of $((-1)^n)$ in $\{-1,0\}$;\cref{thm:dirichlet}}
@@ -52,4 +52,4 @@ Then $\sum_{n=1}^\infty (-1)^nu_n$ converges and it converges conditionally if $
 Nonnegativity and $b_n\to0$ alone do not suffice:
 take $b_{2k}=1/k$, $b_{2k-1}=0$. Then
 $\sum_{n=1}^{2K}(-1)^nb_n=\sum_{k=1}^K1/k\to+\infty$.
-Here $b_{2k-1}<b_{2k}$ for every $k\in\N$.
+For every $k\in\N$ it holds that $b_{2k-1}<b_{2k}$.

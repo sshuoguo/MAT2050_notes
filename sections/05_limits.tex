@@ -10,19 +10,19 @@ Then we write $\lim_{x\to p,\,x\in E}f(x)=\ell$ if
  (\forall\varepsilon\in(0,\infty))(\exists\delta\in(0,\infty))(\forall x\in E)
  \quad\bigl(0<d_X(x,p)<\delta\ \Longrightarrow\ d_Y(f(x),\ell)<\varepsilon\bigr).
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:derived-set})}
+(cf. \cref{def:derived-set})
 \end{athm}
 \end{tcolorbox}
-The closure satisfies $\overline E=E\cup E'$. When $E=\{p\}$, the constant sequence $x_n=p$ gives $p\in\overline E$, whereas $E'=\varnothing$. At a point $p\in E'$, every punctured ball meets $E$ and the limit uses only values $f(x)$ with $x\ne p$ (cf.~\cref{prop:point-relations,prop:sequential-derived}).
+The closure satisfies $\overline E=E\cup E'$. When $E=\{p\}$, the constant sequence $x_n=p$ gives $p\in\overline E$, whereas $E'=\varnothing$. At a point $p\in E'$, every punctured ball meets $E$ and the limit uses only values $f(x)$ with $x\ne p$ (cf. \cref{prop:point-relations,prop:sequential-derived}).
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:function-limit-unique}[Uniqueness of a function limit]
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $E'=\{z\in X:\forall r\in(0,\infty)\;\exists x\in E\colon 0<d_X(x,z)<r\}$ be the set of accumulation points of $E$, let $f\colon E\to Y$, let $p\in E'$, and assume that $f$ has a limit at $p$.
 Then there exists a unique $\ell\in Y$ such that $\lim_{x\to p,\,x\in E}f(x)=\ell$.
-\textnormal{(cf.~Defs.~\labelcref{def:derived-set,def:function-limit})}
+(cf. \cref{def:derived-set,def:function-limit})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Suppose $\ell_1,\ell_2$ are limits and $D=d_Y(\ell_1,\ell_2)>0$. For $i=1,2$ choose $\delta_i>0$ for the limit $\ell_i$ at accuracy $D/2$.
+Suppose $\ell_1,\ell_2$ are limits and $D=d_Y(\ell_1,\ell_2)>0$. For every $i\in\{1,2\}$ let $\delta_i\in(0,\infty)$ be such that for every $x\in E$ with $0<d_X(x,p)<\delta_i$ it holds that $d_Y(f(x),\ell_i)<D/2$.
 \argument{$p\in E'$}{that some $x\in E$ satisfies $0<d_X(x,p)<\min\{\delta_1,\delta_2\}$.}
 
 \argument{the triangle inequality at this same $x$}{that
@@ -44,44 +44,48 @@ At an isolated point of $E$, every function on $E$ is continuous.
 \begin{athm}{theorem}{thm:sequential-function-limit}[Sequential criterion for a limit]
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $E'=\{z\in X:\forall r\in(0,\infty)\;\exists x\in E\colon 0<d_X(x,z)<r\}$ be the set of accumulation points of $E$, let $f\colon E\to Y$, let $p\in E'$, and let $\ell\in Y$.
 Then $\lim_{x\to p,\,x\in E}f(x)=\ell$ if and only if for every sequence $(x_n)_{n\in\N}$ in $E\setminus\{p\}$ with $x_n\to p$ it holds that $f(x_n)\to\ell$.
-\textnormal{(cf.~Defs.~\labelcref{def:derived-set,def:function-limit})}
+(cf. \cref{def:derived-set,def:function-limit})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\emph{Forward direction.} Let $x_n\in E\setminus\{p\}$ converge to $p$, and choose a limit radius $\delta>0$ for $\varepsilon>0$.
+\emph{Forward direction.} Let $(x_n)_{n\in\N}$ be a sequence in $E\setminus\{p\}$ converging to $p$, and let $\varepsilon\in(0,\infty)$. Let $\delta\in(0,\infty)$ be such that for every $x\in E$ with $0<d_X(x,p)<\delta$ it holds that $d_Y(f(x),\ell)<\varepsilon$.
 \argument{convergence of $x_n$}{that eventually $0<d_X(x_n,p)<\delta$, hence $d_Y(f(x_n),\ell)<\varepsilon$.}
 
 \emph{Reverse direction.} If the limit condition fails, there exists $\varepsilon_0>0$ such that every $\delta>0$ admits a point violating the implication.
-\argument{the choices $\delta=1/n$}[plural]{that there are $x_n\in E$ with $0<d_X(x_n,p)<1/n$ and $d_Y(f(x_n),\ell)\geq\varepsilon_0$ for every $n$. Thus $x_n\to p$ and $f(x_n)$ fails to converge to $\ell$.}
+For every $n\in\N$ let $x_n\in E$ satisfy $0<d_X(x_n,p)<1/n$ and $d_Y(f(x_n),\ell)\geq\varepsilon_0$, using $\delta=1/n$.
+\argument{these inequalities}[plural]{that $x_n\to p$ and $f(x_n)$ fails to converge to $\ell$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:sequential-continuity}[Sequential criterion for continuity]
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $f\colon E\to Y$, and let $p\in E$.
 Then $f$ is continuous at $p$ if and only if for every sequence $(x_n)_{n\in\N}$ in $E$ with $x_n\to p$ it holds that $f(x_n)\to f(p)$.
-\textnormal{(cf.~Def.~\ref{def:continuity})}
+(cf. \cref{def:continuity})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Suppose $f$ is continuous at $p$ and $x_n\to p$ in $E$. Fix $\varepsilon\in(0,\infty)$ and choose a continuity radius $\delta>0$.
-\argument{the choice of $N$ with $d_X(x_n,p)<\delta$ for $n\geq N$}{that $d_Y(f(x_n),f(p))<\varepsilon$ for $n\geq N$.}
+Suppose $f$ is continuous at $p$ and $x_n\to p$ in $E$. Fix $\varepsilon\in(0,\infty)$. Let $\delta\in(0,\infty)$ be such that for every $x\in E$ with $d_X(x,p)<\delta$ it holds that $d_Y(f(x),f(p))<\varepsilon$.
+Let $N\in\N$ be such that for every $n\in\N$ with $n\geq N$ it holds that $d_X(x_n,p)<\delta$.
+\argument{the defining property of $\delta$}{that for every $n\in\N$ with $n\geq N$ it holds that $d_Y(f(x_n),f(p))<\varepsilon$.}
 
-Conversely, if $f$ is discontinuous at $p$, fix $\varepsilon_0>0$ witnessing failure of continuity.
-\argument{the failure at radius $1/n$}{that for every $n$ there is $x_n\in E$ with $d_X(x_n,p)<1/n$ and $d_Y(f(x_n),f(p))\geq\varepsilon_0$. This sequence violates the sequential condition.}
+Conversely, if $f$ is discontinuous at $p$, let $\varepsilon_0\in(0,\infty)$ be such that for every $\delta\in(0,\infty)$ there exists $x\in E$ with $d_X(x,p)<\delta$ and $d_Y(f(x),f(p))\geq\varepsilon_0$. For every $n\in\N$ let $x_n\in E$ satisfy $d_X(x_n,p)<1/n$ and $d_Y(f(x_n),f(p))\geq\varepsilon_0$.
+\argument{these inequalities}[plural]{that $x_n\to p$ and $f(x_n)\not\to f(p)$, in contradiction to the sequential condition.}
 \end{aproof}
 \begin{athm}{example}{ex:function-limits}[Elementary limits and path tests]
-Let $f(t)=t^2$ for all $t\in\R$, let $g$ equal $f$ on $\R\setminus\{0\}$ with $g(0)=1$, and let $h\colon\R^2\to\R$ satisfy $h(0,0)=0$ and $h(u,v)=uv/(u^2+v^2)$ for all $(u,v)\neq(0,0)$.
+Let $f\colon\R\to\R$ be given by $t\mapsto t^2$, let $g$ equal $f$ on $\R\setminus\{0\}$ with $g(0)=1$, and let $h\colon\R^2\to\R$ be the function with $h(0,0)=0$ such that for every $(u,v)\in\R^2\setminus\{(0,0)\}$ it holds that $h(u,v)=uv/(u^2+v^2)$.
 Then $f$ is continuous, $\lim_{t\to0}g(t)=0\neq g(0)$, and $h$ vanishes on the coordinate axes and is discontinuous at $(0,0)$.
-\textnormal{(cf.~Def.~\ref{def:function-limit})}
+(cf. \cref{def:function-limit})
 \end{athm}
 \begin{aproof}
-\argument{the estimate $|t^2-p^2|\leq |t-p|(2|p|+1)$ for $|t-p|<1$}
+For every $t\in\R$ with $|t-p|<1$ it holds that $|t^2-p^2|\leq |t-p|(2|p|+1)$.
+\argument{this estimate}
 {that $f$ is continuous at each $p\in\R$.}
 
 \argument{$g=f$ on $\R\setminus\{0\}$;$g(0)=1$}
 {that $\lim_{t\to0}g(t)=0\neq g(0)$.}
 
-\argument{$h(1/n,1/n)=1/2$ for all $n\in\N$;$h(0,0)=0$;\cref{thm:sequential-continuity}}
+For every $n\in\N$ it holds that $h(1/n,1/n)=1/2$.
+\argument{these values;$h(0,0)=0$;\cref{thm:sequential-continuity}}
 {that $h$ is discontinuous at the origin although its formula vanishes on both axes.}
 \end{aproof}
 For $x\mapsto 1/x$, the one-sided limits at $0$ are $+\infty$ on the right and $-\infty$ on the left in the sense of \cref{def:infinite-function-limit}.
-The right-hand inequality $1/x>M$ holds for $0<x<1/M$.
+For every $M\in(0,\infty)$ and every $x\in(0,1/M)$ it holds that $1/x>M$.

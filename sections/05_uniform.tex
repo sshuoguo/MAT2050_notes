@@ -15,12 +15,13 @@ d_X(x,y)<\delta,\ d_Y(f(x),f(y))\geq\varepsilon_0$.
 \begin{athm}{prop}{prop:nonuniform-sequences}[Sequential test for failure of uniform continuity]
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, and let $f\colon E\to Y$.
 Then $f$ fails to be uniformly continuous if and only if there exist $\varepsilon_0>0$ and sequences $(x_n)_{n\in\N}$ and $(y_n)_{n\in\N}$ in $E$ such that $d_X(x_n,y_n)\to0$ and for all $n\in\N$ it holds that $d_Y(f(x_n),f(y_n))\geq\varepsilon_0$.
-\textnormal{(cf.~Def.~\ref{def:uniform-continuity})}
+(cf. \cref{def:uniform-continuity})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Failure of uniform continuity means that some $\varepsilon_0>0$ satisfies the following condition for every $\delta>0$: there are $x,y\in E$ with $d_X(x,y)<\delta$ and $d_Y(f(x),f(y))\geq\varepsilon_0$.
-\argument{the choices $\delta=1/n$}[plural]{that $d_X(x_n,y_n)<1/n\to0$ while $d_Y(f(x_n),f(y_n))\geq\varepsilon_0$ for all $n$.}
+If uniform continuity fails, there exists $\varepsilon_0>0$ such that for every $\delta\in(0,\infty)$ there exist $x,y\in E$ satisfying $d_X(x,y)<\delta$ and $d_Y(f(x),f(y))\geq\varepsilon_0$.
+For every $n\in\N$ let $x_n,y_n\in E$ satisfy $d_X(x_n,y_n)<1/n$ and $d_Y(f(x_n),f(y_n))\geq\varepsilon_0$, using $\delta=1/n$.
+\argument{these bounds}[plural]{that $d_X(x_n,y_n)\to0$ and that for every $n\in\N$ it holds that $d_Y(f(x_n),f(y_n))\geq\varepsilon_0$.}
 
 Conversely, suppose such sequences exist.
 \argument{convergence of $d_X(x_n,y_n)$}{that for every $\delta>0$, some $n$ has $d_X(x_n,y_n)<\delta$, and the same pair violates the output bound at $\varepsilon_0$.}
@@ -31,14 +32,14 @@ Their distances tend to zero, but the output differences equal $1$.
 \begin{athm}{theorem}{thm:heine-cantor}[Heine--Cantor theorem]\index{Heine--Cantor theorem}
 Let $K$ be a compact metric space, let $Y$ be a metric space, and let $f\colon K\to Y$ be continuous.
 Then $f$ is uniformly continuous.
-\textnormal{(cf.~Defs.~\labelcref{def:uniform-continuity,def:compact})}
+(cf. \cref{def:uniform-continuity,def:compact})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-If $K=\varnothing$, any $\delta>0$ works. Otherwise fix $\varepsilon\in(0,\infty)$. For every $p\in K$ choose $r_p>0$ such that $z\in B_{r_p}(p)$ implies $d_Y(f(z),f(p))<\varepsilon/2$.
+If $K=\varnothing$, any $\delta>0$ works. Otherwise fix $\varepsilon\in(0,\infty)$. For every $p\in K$ let $r_p\in(0,\infty)$ be such that for every $z\in B_{r_p}(p)$ it holds that $d_Y(f(z),f(p))<\varepsilon/2$.
 \argument{compactness}{that for some $p_1,\ldots,p_m$ the balls $B_{r_i/2}(p_i)$ cover $K$, where $r_i=r_{p_i}$. Let $\delta=\tfrac12\min_i r_i>0$.}
 
-For $d_K(x,y)<\delta$, choose $i$ with $d_K(x,p_i)<r_i/2$.
+Let $x,y\in K$ satisfy $d_K(x,y)<\delta$, and let $i\in\{1,\ldots,m\}$ satisfy $d_K(x,p_i)<r_i/2$.
 \argument{the triangle inequality in $K$}{that $d_K(y,p_i)\leq d_K(y,x)+d_K(x,p_i)<\delta+r_i/2\leq r_i$.}
 
 \argument{the two estimates at $p_i$}[plural]{that
@@ -50,41 +51,42 @@ For $d_K(x,y)<\delta$, choose $i$ with $d_K(x,p_i)<r_i/2$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-cauchy}[Cauchy sequences and completeness]
 Let $(X,d)$ be a metric space.
-Then we call a sequence $(x_n)_{n\in\N}$ in $X$ Cauchy if for all $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for all $m,n\geq N$ it holds that $d(x_m,x_n)<\varepsilon$, and call $X$ complete if every Cauchy sequence in $X$ converges in $X$.
-\textnormal{(cf.~Def.~\ref{def:metric-convergence})}
+Then we call a sequence $(x_n)_{n\in\N}$ in $X$ Cauchy if for all $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for every $m,n\in\N$ with $m,n\geq N$ it holds that $d(x_m,x_n)<\varepsilon$, and call $X$ complete if every Cauchy sequence in $X$ converges in $X$.
+(cf. \cref{def:metric-convergence})
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:uniform-cauchy}[Uniform continuity preserves Cauchy sequences]
 Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces, let $E\subseteq X$, let $f\colon E\to Y$ be uniformly continuous, and let $(x_n)_{n\in\N}$ be a Cauchy sequence in $E$.
 Then $(f(x_n))_{n\in\N}$ is Cauchy in $Y$.
-\textnormal{(cf.~Defs.~\labelcref{def:uniform-continuity,def:metric-cauchy})}
+(cf. \cref{def:uniform-continuity,def:metric-cauchy})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Let $\varepsilon\in(0,\infty)$ and let $\delta>0$ be a uniform input radius at accuracy $\varepsilon$.
 \argument{the Cauchy property at accuracy $\delta$}
-{that there exists $N$ such that for all $m,n\geq N$ it holds that $d_X(x_m,x_n)<\delta$.}
+{that there exists $N$ such that for every $m,n\in\N$ with $m,n\geq N$ it holds that $d_X(x_m,x_n)<\delta$.}
 
-\argument{the choice of $\delta$}{that $d_Y(f(x_m),f(x_n))<\varepsilon$ for all such $m,n$.}
+\argument{uniform continuity at radius $\delta$}{that for every $m,n\in\N$ with $m,n\geq N$ it holds that $d_Y(f(x_m),f(x_n))<\varepsilon$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:interval-extension}[Unique continuous extension to the endpoints]\index{continuous extension}
 Let $a,b\in\R$ with $a<b$, let $Y$ be a complete metric space, and let $f\colon(a,b)\to Y$ be uniformly continuous.
-Then there exists a unique continuous $F\colon[a,b]\to Y$ such that $F(x)=f(x)$ for all $x\in(a,b)$, and $F$ is uniformly continuous on $[a,b]$.
-\textnormal{(cf.~Defs.~\labelcref{def:uniform-continuity,def:metric-cauchy})}
+Then there exists a unique continuous $F\colon[a,b]\to Y$ such that for every $x\in(a,b)$ it holds that $F(x)=f(x)$, and this $F$ is uniformly continuous on $[a,b]$.
+(cf. \cref{def:uniform-continuity,def:metric-cauchy})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-For every $p\in\{a,b\}$ let $(x_n)$ be a sequence in $(a,b)$ converging to $p$.
+Let $p\in\{a,b\}$, and let $(x_n)_{n\in\N}$ be a sequence in $(a,b)$ converging to $p$.
 \argument{\cref{prop:uniform-cauchy};completeness of $Y$}
 {that $(f(x_n))$ converges to a limit $L_p\in Y$.}
 
-\argument{the estimate $|y_n-x_n|\leq|y_n-p|+|x_n-p|$ for any other sequence $y_n\to p$ in $(a,b)$;uniform continuity}
+Let $(y_n)_{n\in\N}$ be any sequence in $(a,b)$ satisfying $y_n\to p$.
+\argument{the estimate $|y_n-x_n|\leq|y_n-p|+|x_n-p|$;uniform continuity}
 {that $d_Y(f(y_n),f(x_n))\to0$, hence $f(y_n)\to L_p$.}
 
 Let $F$ equal $f$ on $(a,b)$ and let $F(p)=L_p$ at each endpoint.
-\argument{\cref{thm:sequential-continuity};the common limit $L_p$ for all interior sequences tending to each $p$}
+\argument{\cref{thm:sequential-continuity};the uniqueness of the limit $L_p$ along interior sequences approaching $p$}
 {that $F$ is continuous, including for sequences with terms at the endpoint.}
 
 \argument{continuity of any extension at $a$ and $b$;\cref{lem:interval-compact,thm:heine-cantor}}
@@ -93,9 +95,9 @@ Let $F$ equal $f$ on $(a,b)$ and let $F(p)=L_p$ at each endpoint.
 Completeness of the target supplies the limits used for the new endpoint
 values. The proof also works for a complete metric target.
 \begin{athm}{example}{ex:sqrt-uniform}[Square root on an unbounded interval]
-Let $f\colon[0,\infty)\to\R$ satisfy $f(x)=\sqrt x$ for every $x\geq0$.
+Let $f\colon[0,\infty)\to\R$ be given by $x\mapsto\sqrt{x}$.
 Then $f$ is uniformly continuous and for all $x,y\in[0,\infty)$ it holds that $|\sqrt x-\sqrt y|\leq\sqrt{|x-y|}$.
-\textnormal{(cf.~Def.~\ref{def:uniform-continuity})}
+(cf. \cref{def:uniform-continuity})
 \end{athm}
 \begin{aproof}
 By symmetry assume $x\geq y\geq0$.
@@ -104,7 +106,8 @@ By symmetry assume $x\geq y\geq0$.
  (\sqrt x-\sqrt y)^2\leq(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)=x-y.
 \end{equation}}
 
-\argument{the choice $\delta=\varepsilon^2$}{that $|x-y|<\delta$ implies $|\sqrt x-\sqrt y|\leq\sqrt{|x-y|}<\varepsilon$ for all $x,y\geq0$.}
+Let $\varepsilon\in(0,\infty)$ and let $\delta=\varepsilon^2$.
+\argument{the square-root bound}{that for every $x,y\in[0,\infty)$ with $|x-y|<\delta$ it holds that $|\sqrt x-\sqrt y|\leq\sqrt{|x-y|}<\varepsilon$.}
 \end{aproof}
 Uniform continuity does not require a bounded derivative.
 The derivative $1/(2\sqrt x)$ becomes unbounded as $x\downarrow0$;

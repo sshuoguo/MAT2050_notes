@@ -3,14 +3,14 @@
 \begin{athm}{definition}{def:vector-derivative}[Vector derivative]\index{derivative!vector-valued}
 Let $I\subseteq\R$ be an open interval, let $d\in\N$, let $f\colon I\to\R^d$, and let $x\in I$.
 Then we call $f$ differentiable at $x$ if the Euclidean limit $f'(x)=\lim_{t\to x}(f(t)-f(x))/(t-x)$ exists in $\R^d$.
-\textnormal{(cf.~Defs.~\labelcref{def:euclidean-norm,def:function-limit})}
+(cf. \cref{def:euclidean-norm,def:function-limit})
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:vector-derivative}[Componentwise characterization]
 Let $I\subseteq\R$ be an open interval, let $d\in\N$, let $f=(f_1,\ldots,f_d)\colon I\to\R^d$, and let $x\in I$.
 Then $f$ is differentiable at $x$ if and only if for all $i\in\{1,\ldots,d\}$ the function $f_i$ is differentiable at $x$, and in that case $f'(x)=(f_1'(x),\ldots,f_d'(x))$.
-\textnormal{(cf.~Def.~\ref{def:vector-derivative})}
+(cf. \cref{def:vector-derivative})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -21,13 +21,13 @@ Then $f$ is differentiable at $x$ if and only if for all $i\in\{1,\ldots,d\}$ th
 \begin{athm}{theorem}{thm:vector-mvt}[Vector mean value estimate]\index{mean value theorem!vector estimate}
 Let $a,b\in\R$ with $a<b$, let $d\in\N$, and let $f\colon[a,b]\to\R^d$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
 Then there exists $\xi\in(a,b)$ such that $\|f(b)-f(a)\|_2\leq(b-a)\|f'(\xi)\|_2$.
-\textnormal{(cf.~Defs.~\labelcref{def:vector-derivative,def:euclidean-norm})}
+(cf. \cref{def:vector-derivative,def:euclidean-norm})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Let $v=f(b)-f(a)$.
 If $v=0$, every $\xi\in(a,b)$ satisfies the inequality. Assume henceforth that $v\neq0$.
-Let $\varphi(t)=\langle v,f(t)\rangle$ for all $t\in[a,b]$.
+For every $t\in[a,b]$ let $\varphi(t)=\langle v,f(t)\rangle$.
 \argument{\cref{prop:vector-derivative,thm:derivative-algebra,cor:mvt}}[plural]
 {that there exists $\xi\in(a,b)$ such that
 \begin{equation}
@@ -38,9 +38,9 @@ Let $\varphi(t)=\langle v,f(t)\rangle$ for all $t\in[a,b]$.
 {that the required estimate holds.}
 \end{aproof}
 \begin{athm}{example}{ex:vector-mvt-failure}[Failure of a vector mean value equality]
-Let $f\colon[0,1]\to\R^2$ satisfy $f(t)=(t^2,t^3)$ for all $t\in[0,1]$.
+Let $f\colon[0,1]\to\R^2$ be given by $t\mapsto(t^2,t^3)$.
 Then there is no $\xi\in(0,1)$ with $f(1)-f(0)=f'(\xi)$.
-\textnormal{(cf.~Def.~\ref{def:vector-derivative})}
+(cf. \cref{def:vector-derivative})
 \end{athm}
 \begin{aproof}
 \argument{the first coordinate of the proposed equality $(1,1)=(2\xi,3\xi^2)$}

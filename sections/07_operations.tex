@@ -8,12 +8,12 @@ Then $rf+sg\in\mathcal R_\alpha[a,b]$ and
 \begin{equation}
  \int_a^b(rf+sg)\,d\alpha=r\int_a^b f\,d\alpha+s\int_a^b g\,d\alpha.
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
+(cf. \cref{def:stieltjes-integrability})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Let $I_f=\int_a^b f\,d\alpha$ and $I_g=\int_a^b g\,d\alpha$. By \cref{prop:tagged-approximation}, for every $n$ choose a common refinement $P_n$ on which the tagged sums of $f$ and $g$ approximate $I_f$ and $I_g$ within $1/n$ for every choice of tags.
-For the same tags on $P_n$, write $S_n(h)$ for the sum of an integrand $h$.
+Let $I_f=\int_a^b f\,d\alpha$ and $I_g=\int_a^b g\,d\alpha$. By \cref{prop:tagged-approximation}, for every $n\in\N$ let $P_n$ be a partition of $[a,b]$ such that for every family $\xi$ of tags on $P_n$ and every $h\in\{f,g\}$ it holds that $|S(P_n,h,\alpha;\xi)-I_h|<1/n$.
+For every $n\in\N$ let $\xi^{(n)}$ be any family of tags on $P_n$. For every $n\in\N$ and every $h\in\{f,g,rf+sg\}$ let $S_n(h)=S(P_n,h,\alpha;\xi^{(n)})$.
 \argument{the identity $S_n(rf+sg)=rS_n(f)+sS_n(g)$}{that
 \begin{equation}
  |S_n(rf+sg)-rI_f-sI_g|\leq |r|\,|S_n(f)-I_f|+|s|\,|S_n(g)-I_g|\leq (|r|+|s|)/n.
@@ -23,13 +23,13 @@ For the same tags on $P_n$, write $S_n(h)$ for the sum of an integrand $h$.
 \end{aproof}
 
 \begin{athm}{prop}{prop:stieltjes-order}[Order and constant bounds]
-Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that $m\leq f(t)\leq g(t)\leq M$ for all $t\in[a,b]$.
+Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, let $f,g\in\mathcal R_\alpha[a,b]$, let $m,M\in\R$, and assume that for every $t\in[a,b]$ it holds that $m\leq f(t)\leq g(t)\leq M$.
 Then it holds that
 \begin{equation}
  m(\alpha(b)-\alpha(a))\leq \int_a^b f\,d\alpha
  \leq\int_a^b g\,d\alpha\leq M(\alpha(b)-\alpha(a)).
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
+(cf. \cref{def:stieltjes-integrability})
 \end{athm}
 \begin{aproof}
 \argument{monotonicity of the lower sums with respect to the integrand;nonnegative weights}
@@ -43,7 +43,7 @@ Then it holds that
 \begin{athm}{theorem}{thm:stieltjes-products}[Products and absolute values]\index{Riemann--Stieltjes integral!products}
 Let $a,b\in\R$ satisfy $a<b$, let $\alpha\colon[a,b]\to\R$ be nondecreasing, let $\mathcal R_\alpha[a,b]$ denote the class of real functions on $[a,b]$ Riemann--Stieltjes integrable with respect to $\alpha$, and let $f,g\in\mathcal R_\alpha[a,b]$.
 Then $fg$ and $|f|$ belong to $\mathcal R_\alpha[a,b]$ and $\left|\int_a^b f\,d\alpha\right|\leq\int_a^b |f|\,d\alpha$.
-\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
+(cf. \cref{def:stieltjes-integrability})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -65,7 +65,7 @@ Then $f\in\mathcal R_\alpha[a,b]$ if and only if $f|_{[a,c]}\in\mathcal R_{\alph
 \begin{equation}
  \int_a^b f\,d\alpha=\int_a^c f\,d\alpha+\int_c^b f\,d\alpha.
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
+(cf. \cref{def:stieltjes-integrability})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -85,13 +85,13 @@ Then $f\in\mathcal R_{r\alpha+s\beta}[a,b]$ and
 \begin{equation}
  \int_a^b f\,d(r\alpha+s\beta)=r\int_a^b f\,d\alpha+s\int_a^b f\,d\beta.
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:stieltjes-integrability})}
+(cf. \cref{def:stieltjes-integrability})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-Write $\gamma=r\alpha+s\beta$. The increments satisfy $\Delta_i\gamma=r\Delta_i\alpha+s\Delta_i\beta\geq0$. Let $I_\eta=\int_a^b f\,d\eta$ for $\eta=\alpha,\beta$.
-For every $n$ choose a common refinement $P_n$ such that all tagged sums for $\eta=\alpha,\beta$ differ from $I_\eta$ by less than $1/n$. For the same tags on $P_n$ write $S_n^\eta$ for the sum with integrator $\eta$.
-\argument{linearity of the increments}{that $S_n^\gamma=rS_n^\alpha+sS_n^\beta$ and $|S_n^\gamma-rI_\alpha-sI_\beta|\leq (r+s)/n$.}
+Let $\gamma=r\alpha+s\beta$. On every partition $P=\{t_0,\ldots,t_m\}$ of $[a,b]$ with $a=t_0<\cdots<t_m=b$, for every $i\in\{1,\ldots,m\}$ it holds that $\Delta_i\gamma=r\Delta_i\alpha+s\Delta_i\beta\geq0$. For every $\eta\in\{\alpha,\beta\}$ let $I_\eta=\int_a^b f\,d\eta$.
+By \cref{prop:tagged-approximation}, for every $n\in\N$ let $P_n$ be a partition of $[a,b]$ such that for every family $\xi$ of tags on $P_n$ and every $\eta\in\{\alpha,\beta\}$ it holds that $|S(P_n,f,\eta;\xi)-I_\eta|<1/n$. For every $n\in\N$ let $\xi^{(n)}$ be any family of tags on $P_n$. For every $n\in\N$ and every $\eta\in\{\alpha,\beta,\gamma\}$ let $S_n^\eta=S(P_n,f,\eta;\xi^{(n)})$.
+\argument{linearity of the increments}{that for every $n\in\N$ it holds that $S_n^\gamma=rS_n^\alpha+sS_n^\beta$ and $|S_n^\gamma-rI_\alpha-sI_\beta|\leq (r+s)/n$.}
 
 \argument{the tagged-sum criterion}{that $f$ is integrable with respect to $\gamma$, with integral $rI_\alpha+sI_\beta$.}
 \end{aproof}

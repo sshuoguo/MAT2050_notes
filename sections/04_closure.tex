@@ -1,20 +1,20 @@
 \subsection{Boundedness, convergence, and density}\label{sec:closure}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-bounded}[Bounded subset]\index{bounded set!in a metric space}
-Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $B_R(p)=\{x\in X:d(x,p)<R\}$ for $p\in X$ and $R>0$.
+Let $(X,d)$ be a metric space, let $A\subseteq X$, and for every $p\in X$ and every $R\in(0,\infty)$ let $B_R(p)=\{x\in X:d(x,p)<R\}$.
 Then we call $A$ bounded if $A=\varnothing$ or there exist $p\in X$ and $R>0$ such that $A\subseteq B_R(p)$.
-\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+(cf. \cref{def:metric-ball})
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:bounded-union}[Finite unions of bounded sets]
 Let $(X,d)$ be a metric space and let $A_1,\ldots,A_m\subseteq X$ be bounded for some $m\in\N$.
 Then their union is bounded, all subsets of a bounded set are bounded, and every finite subset of $X$ is bounded.
-\textnormal{(cf.~Def.~\ref{def:metric-bounded})}
+(cf. \cref{def:metric-bounded})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-If every $A_i$ is empty, the union is empty. Otherwise fix $p\in X$. For each nonempty $A_i$, choose $q_i\in X$ and $r_i>0$ with $A_i\subseteq B_{r_i}(q_i)$, and let $R$ be the maximum of $r_i+d(q_i,p)$ over these indices.
+Let $J=\{i\in\{1,\ldots,m\}:A_i\ne\varnothing\}$. If $J=\varnothing$, the union is empty. Otherwise let $p\in X$. For every $i\in J$ let $q_i\in X$ and $r_i\in(0,\infty)$ satisfy $A_i\subseteq B_{r_i}(q_i)$. Let $R=\max_{i\in J}(r_i+d(q_i,p))$.
 \argument{the triangle inequality}{that $x\in A_i$ implies $d(x,p)\leq d(x,q_i)+d(q_i,p)<r_i+d(q_i,p)\leq R$, hence $\bigcup_i A_i\subseteq B_R(p)$.}
 
 \argument{the inclusions $B\subseteq A\subseteq B_R(p)$ and $\{x\}\subseteq B_1(x)$}[plural]{that subsets of bounded sets are bounded, and so are finite unions of singletons.}
@@ -22,7 +22,7 @@ If every $A_i$ is empty, the union is empty. Otherwise fix $p\in X$. For each no
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:metric-convergence}[Metric convergence]\index{convergence!in a metric space}
 Let $(X,d)$ be a metric space, let $(x_n)_{n\in\N}$ be a sequence in $X$, and let $x\in X$.
-Then we write $x_n\to x$ in $X$ if for all $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for all $n\geq N$ it holds that $d(x_n,x)<\varepsilon$.
+Then we write $x_n\to x$ in $X$ if for all $\varepsilon\in(0,\infty)$ there exists $N\in\N$ such that for every $n\in\N$ with $n\geq N$ it holds that $d(x_n,x)<\varepsilon$.
 \end{athm}
 \end{tcolorbox}
 
@@ -30,32 +30,32 @@ Then we write $x_n\to x$ in $X$ if for all $\varepsilon\in(0,\infty)$ there exis
 \begin{athm}{theorem}{thm:sequential-closure}[Sequential characterization of closure]
 Let $(X,d)$ be a metric space, let $A\subseteq X$, let $\overline A$ be its closure in $X$, and let $p\in X$.
 Then $p\in\overline A$ if and only if there exists a sequence $(p_n)_{n\in\N}$ in $A$ such that $p_n\to p$.
-\textnormal{(cf.~Defs.~\labelcref{def:closure,def:metric-convergence})}
+(cf. \cref{def:closure,def:metric-convergence})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\emph{From balls to a sequence.} Suppose $p\in\overline A$. For every $n\in\N$ choose $p_n\in A\cap B_{1/n}(p)$.
+\emph{From balls to a sequence.} Suppose $p\in\overline A$. For every $n\in\N$ let $p_n\in A$ satisfy $d(p_n,p)<1/n$.
 \argument{the distance bound}{that $0\leq d(p_n,p)<1/n\to0$, hence $p_n\to p$.}
 
-\emph{From a sequence to balls.} Suppose $p_n\in A$ and $p_n\to p$. Given $r>0$, choose $N$ with $d(p_N,p)<r$.
+\emph{From a sequence to balls.} Suppose $p_n\in A$ and $p_n\to p$. Given $r\in(0,\infty)$, let $N\in\N$ satisfy $d(p_N,p)<r$.
 \argument{membership of $p_N$ in $A\cap B_r(p)$}{that every such ball meets $A$, hence $p\in\overline A$.}
 \end{aproof}
 \begin{athm}{prop}{prop:sequential-derived}[Sequential characterization of accumulation points]
 Let $(X,d)$ be a metric space, let $A\subseteq X$, let $A'$ be the set of accumulation points of $A$ in $X$, and let $p\in X$.
 Then $p\in A'$ if and only if there is a sequence $(x_n)_{n\in\N}$ in $A\setminus\{p\}$ such that $x_n\to p$.
-\textnormal{(cf.~Defs.~\labelcref{def:derived-set,def:metric-convergence})}
+(cf. \cref{def:derived-set,def:metric-convergence})
 \end{athm}
 \begin{aproof}
-Suppose $p\in A'$. For every $n\in\N$, choose $x_n\in A$ with $0<d(x_n,p)<1/n$.
-\argument{the two inequalities}[plural]{that $x_n\ne p$ for every $n$ and $d(x_n,p)\to0$.}
+Suppose $p\in A'$. For every $n\in\N$ let $x_n\in A$ satisfy $0<d(x_n,p)<1/n$.
+\argument{the two inequalities}[plural]{that for every $n\in\N$ it holds that $x_n\ne p$, and that $d(x_n,p)\to0$.}
 
-Conversely, suppose $x_n\to p$ with every $x_n\in A\setminus\{p\}$. Given $r>0$, take $n$ with $d(x_n,p)<r$.
-\argument{$x_n\ne p$}{that $0<d(x_n,p)<r$. This holds for every $r>0$, hence $p\in A'$.}
+Conversely, let $(x_n)_{n\in\N}$ be a sequence in $A\setminus\{p\}$ converging to $p$. For every $r\in(0,\infty)$ let $n\in\N$ satisfy $d(x_n,p)<r$.
+\argument{$x_n\ne p$}{that for every $r\in(0,\infty)$ there exists $n\in\N$ such that $0<d(x_n,p)<r$, hence $p\in A'$.}
 \end{aproof}
 \begin{athm}{cor}{cor:sequential-closed}[Sequential characterization of closedness]
 Let $(X,d)$ be a metric space and let $A\subseteq X$.
 Then $A$ is closed if and only if for every sequence $(x_n)_{n\in\N}$ in $A$ and every $x\in X$ with $x_n\to x$ it holds that $x\in A$.
-\textnormal{(cf.~Defs.~\labelcref{def:open-closed,def:metric-convergence})}
+(cf. \cref{def:open-closed,def:metric-convergence})
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:sequential-closure}}{that the stated property is equivalent to $\overline A\subseteq A$, hence to $\overline A=A$.}
@@ -64,23 +64,24 @@ Then $A$ is closed if and only if for every sequence $(x_n)_{n\in\N}$ in $A$ and
 \begin{athm}{definition}{def:dense}[Dense subset]\index{density!in a metric space}
 Let $(X,d)$ be a metric space, let $A\subseteq X$, and let $\overline A$ be the closure of $A$ in $X$.
 Then we call $A$ dense in $X$ if $\overline A=X$.
-\textnormal{(cf.~Def.~\ref{def:closure})}
+(cf. \cref{def:closure})
 \end{athm}
 \end{tcolorbox}
 \begin{athm}{cor}{cor:sequential-dense}[Sequential characterization of density]
 Let $(X,d)$ be a metric space and let $A\subseteq X$.
 Then $A$ is dense in $X$ if and only if for every $x\in X$ there exists a sequence in $A$ which converges to $x$.
-\textnormal{(cf.~Defs.~\labelcref{def:dense,def:metric-convergence})}
+(cf. \cref{def:dense,def:metric-convergence})
 \end{athm}
 \begin{aproof}
-\argument{\cref{thm:sequential-closure} for every $x\in X$}{that the stated property is equivalent to $\overline A=X$.}
+For every $x\in X$ apply \cref{thm:sequential-closure} at $x$.
+\argument{the resulting equivalences}[plural]{that the stated property is equivalent to $\overline A=X$.}
 \end{aproof}
 For a singleton $A=\{p\}$ the constant sequence $x_n=p$ gives $p\in\overline A$, whereas $A\setminus\{p\}=\varnothing$ gives $A'=\varnothing$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:coordinate-convergence}[Convergence in coordinates]
-Let $m\in\N$, let $(x_n)_{n\in\N}$ be a sequence in $\R^m$, let $x\in\R^m$, and let $d_\infty(u,v)=\max_{1\leq i\leq m}|u_i-v_i|$ for all $u,v\in\R^m$.
-Then $d_\infty$ is a metric with $d_\infty(u,v)\leq\|u-v\|_2\leq\sqrt m\,d_\infty(u,v)$ for all $u,v\in\R^m$, and $x_n\to x$ in either metric if and only if $x_{n,i}\to x_i$ for all $i\in\{1,\ldots,m\}$.
-\textnormal{(cf.~Defs.~\labelcref{def:euclidean-norm,def:metric-convergence})}
+Let $m\in\N$, let $(x_n)_{n\in\N}$ be a sequence in $\R^m$, let $x\in\R^m$, and for every $u,v\in\R^m$ let $d_\infty(u,v)=\max_{1\leq i\leq m}|u_i-v_i|$.
+Then $d_\infty$ is a metric, for every $u,v\in\R^m$ it holds that $d_\infty(u,v)\leq\|u-v\|_2\leq\sqrt m\,d_\infty(u,v)$, and $x_n\to x$ in either metric if and only if for every $i\in\{1,\ldots,m\}$ it holds that $x_{n,i}\to x_i$.
+(cf. \cref{def:euclidean-norm,def:metric-convergence})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}

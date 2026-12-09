@@ -26,6 +26,8 @@
 \tcbset{resultbox/.style={colback=white!95!gray,colframe=black,boxrule=0.5pt,sharp corners,enhanced,breakable=false,frame code={\draw[black,line width=0.5pt] (frame.south west) rectangle (frame.north east);}}}
 % Reserve room for each heading and the opening lines of the section.
 \AddToHook{cmd/section/before}{\Needspace{10\baselineskip}}
+% Keep an unboxed statement's hyperlink on the page with its heading.
+\AddToHook{env/athm/before}{\ifinner\else\Needspace{6\baselineskip}\fi}
 \newcommand{\strategy}[1]{\par\noindent\textbf{Idea.} #1\par}
 \newcommand{\caution}[1]{\par\noindent\textbf{Keep in mind.} #1\par}
 \newcommand{\Rbar}{\overline{\mathbb R}}

@@ -4,7 +4,7 @@
 \begin{athm}{prop}{prop:euclidean-completeness}[Completeness of closed Euclidean subsets]\index{completeness!Euclidean space}
 Let $n\in\N$ and let $K\subseteq\R^n$ be closed in the Euclidean metric.
 Then $K$ with its restricted metric is complete.
-\textnormal{(cf.~Defs.~\labelcref{def:metric-cauchy,def:subspace-metric})}
+(cf. \cref{def:metric-cauchy,def:subspace-metric})
 \end{athm}
 \begin{aproof}
 Let $(x_k)$ be a Cauchy sequence in $K$, and write $x_{k,j}$ for coordinate $j$.
@@ -16,20 +16,20 @@ Let $(x_k)$ be a Cauchy sequence in $K$, and write $x_{k,j}$ for coordinate $j$.
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:contraction}[Contraction and fixed point]\index{contraction mapping}\index{fixed point}
 Let $(X,d)$ be a metric space and let $T\colon X\to X$.
-Then we call $T$ a contraction if there exists $q\in[0,1)$ such that $d(Tx,Tz)\leq qd(x,z)$ for all $x,z\in X$, and call $p\in X$ a fixed point of $T$ if $Tp=p$.
+Then we call $T$ a contraction if there exists $q\in[0,1)$ such that for every $x,z\in X$ it holds that $d(Tx,Tz)\leq qd(x,z)$. We call $p\in X$ a fixed point of $T$ if $Tp=p$.
 \end{athm}
 \end{tcolorbox}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:contraction}[Contraction mapping theorem]\index{Banach fixed-point theorem}
-Let $(X,d)$ be a nonempty complete metric space, let $T\colon X\to X$, let $q\in[0,1)$, and assume that $d(Tx,Tz)\leq qd(x,z)$ for all $x,z\in X$.
-Then $T$ has a unique fixed point $p\in X$, meaning $Tp=p$, and for every $x_0\in X$ the sequence satisfying $x_{k+1}=Tx_k$ for all integers $k\geq0$ converges to $p$, with $d(x_k,p)\leq q^k d(x_1,x_0)/(1-q)$ for all integers $k\geq1$.
-\textnormal{(cf.~Defs.~\labelcref{def:metric-cauchy,def:contraction})}
+Let $(X,d)$ be a nonempty complete metric space, let $T\colon X\to X$, let $q\in[0,1)$, and assume that for every $x,z\in X$ it holds that $d(Tx,Tz)\leq qd(x,z)$.
+Then $T$ has a unique fixed point $p\in X$, meaning $Tp=p$. For every $x_0\in X$ let $(x_k)_{k\in\N_0}$ be the sequence with this initial value such that for every $k\in\N_0$ it holds that $x_{k+1}=Tx_k$. Then $x_k\to p$, and for every $k\in\N$ it holds that $d(x_k,p)\leq q^k d(x_1,x_0)/(1-q)$.
+(cf. \cref{def:metric-cauchy,def:contraction})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
-\emph{Convergence and error.} Fix $x_0\in X$ and let $x_{k+1}=Tx_k$. Iterating the contraction estimate gives $d(x_{j+1},x_j)\leq q^j d(x_1,x_0)$ for $j\geq1$.
-\argument{the triangle inequality and the geometric sum}{that for $m>k\geq1$,
+\emph{Convergence and error.} Let $x_0\in X$ and for every $k\in\N_0$ let $x_{k+1}=Tx_k$. Iteration of the contraction estimate gives that for every $j\in\N$ it holds that $d(x_{j+1},x_j)\leq q^j d(x_1,x_0)$.
+\argument{the triangle inequality and the geometric sum}{that for every $m,k\in\N$ with $m>k$ it holds that
 \begin{equation}
  \llabel{eq:fixed-point-tail} d(x_m,x_k)\leq\sum_{j=k}^{m-1}d(x_{j+1},x_j)\leq\frac{q^k(1-q^{m-k})}{1-q}\,d(x_1,x_0).
 \end{equation}}
@@ -49,18 +49,18 @@ For $T(x)=x/2$ on the incomplete metric space $(0,1)$, all iterates tend to $0$ 
 \begin{athm}{theorem}{thm:inverse-function}[Inverse function theorem]\index{inverse function theorem}
 Let $n\in\N$, let $\Omega\subseteq\R^n$ be open, let $F\colon\Omega\to\R^n$ be continuously differentiable, let $a\in\Omega$, and assume that the derivative $DF(a)$ is invertible.
 Then there exist open sets $U\subseteq\Omega$ and $V\subseteq\R^n$ with $a\in U$ and $F(a)\in V$ such that $F|_U\colon U\to V$ is bijective, its inverse $G\colon V\to U$ is continuously differentiable, and for all $y\in V$ it holds that $DG(y)=[DF(G(y))]^{-1}$.
-\textnormal{(cf.~Defs.~\labelcref{def:frechet-derivative,def:c-one})}
+(cf. \cref{def:frechet-derivative,def:c-one})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 \emph{A contraction on a closed ball.} Let $b=F(a)$, $A=DF(a)$, and $I_n$ be the identity on $\R^n$. Put $T_y(x)=x+A^{-1}(y-F(x))$, so $T_y(x)=x$ exactly when $F(x)=y$. Since $\det DF(a)\ne0$ and $I_n-A^{-1}DF(a)=0$, continuity gives $r>0$ such that on $K=\{x:\|x-a\|_2\leq r\}\subseteq\Omega$, $DF(x)$ is invertible and $\|I_n-A^{-1}DF(x)\|_{\mathrm{op}}\leq1/2$.
-\argument{the mean value inequality on the convex set $K$ applied to $DT_y=I_n-A^{-1}DF$}{that $\|T_y(x)-T_y(z)\|_2\leq\tfrac12\|x-z\|_2$ for $x,z\in K$.}
+\argument{the mean value inequality on the convex set $K$ applied to $DT_y=I_n-A^{-1}DF$}{that for every $x,z\in K$ it holds that $\|T_y(x)-T_y(z)\|_2\leq\tfrac12\|x-z\|_2$.}
 
 Let $\rho=r/(2\|A^{-1}\|_{\mathrm{op}})$ and $V=B_\rho(b)$. For $y\in V$ one has $\|T_y(a)-a\|_2<r/2$.
-\argument{the contraction estimate}{that $\|T_y(x)-a\|_2\leq\tfrac12\|x-a\|_2+\|T_y(a)-a\|_2<r$ for $x\in K$. Thus $T_y(K)\subset B_r(a)\subseteq K$.}
+\argument{the contraction estimate}{that for every $x\in K$ it holds that $\|T_y(x)-a\|_2\leq\tfrac12\|x-a\|_2+\|T_y(a)-a\|_2<r$. Thus $T_y(K)\subset B_r(a)\subseteq K$.}
 
 \emph{The local inverse.} The closed ball $K$ is complete. By the contraction theorem each $y\in V$ has a unique $G(y)\in K$ with $T_y(G(y))=G(y)$, and this point belongs to $B_r(a)$. Let $U=B_r(a)\cap F^{-1}(V)$, an open set containing $a$.
-\argument{the fixed-point equivalence and uniqueness}{that $F(G(y))=y$ for $y\in V$ and $G(F(x))=x$ for $x\in U$. Thus $F|_U$ is bijective.}
+\argument{the fixed-point equivalence and uniqueness}{that for every $y\in V$ it holds that $F(G(y))=y$ and for every $x\in U$ it holds that $G(F(x))=x$. Thus $F|_U$ is bijective.}
 
 \emph{Lipschitz estimate.} For $y,z\in V$, insert $T_z(G(y))$ between $T_z(G(z))$ and $T_y(G(y))$. At a fixed $x$, $T_z(x)-T_y(x)=A^{-1}(z-y)$.
 \argument{the contraction estimate}{that $\|G(z)-G(y)\|_2\leq\tfrac12\|G(z)-G(y)\|_2+\|A^{-1}(z-y)\|_2$, hence
@@ -68,7 +68,7 @@ Let $\rho=r/(2\|A^{-1}\|_{\mathrm{op}})$ and $V=B_\rho(b)$. For $y\in V$ one has
  \llabel{eq:inverse-lipschitz} \|G(z)-G(y)\|_2\leq2\|A^{-1}\|_{\mathrm{op}}\|z-y\|_2.
 \end{equation}}
 
-\emph{Derivative of the inverse.} Fix $y\in V$ and put $x=G(y)$. For $y+k\in V$ put $h=G(y+k)-G(y)$. Then $k=F(x+h)-F(x)=DF(x)h+R(h)$, with $\|R(h)\|_2/\|h\|_2\to0$ for $h\to0$, $h\ne0$.
+\emph{Derivative of the inverse.} Let $y\in V$ and let $x=G(y)$. For every $k\in\R^n$ with $y+k\in V$ let $h=G(y+k)-G(y)$. Then $k=F(x+h)-F(x)=DF(x)h+R(h)$, and $\lim_{h\to0,\,h\ne0}\|R(h)\|_2/\|h\|_2=0$.
 \argument{\lref{eq:inverse-lipschitz}}{that $h\to0$ as $k\to0$, and for $k\ne0$ one has $h\ne0$ and $\|h\|_2/\|k\|_2\leq2\|A^{-1}\|_{\mathrm{op}}$.}
 
 \argument{multiplication by $[DF(x)]^{-1}$}{that
@@ -79,12 +79,12 @@ Thus $DG(y)=[DF(G(y))]^{-1}$. Continuity of $G$, $DF$, and matrix inversion on i
 \end{aproof}
 
 \begin{athm}{example}{ex:inverse-polar}[Local inverse of the polar-coordinate map]
-Let $F(r,\theta)=(r\cos\theta,r\sin\theta)$ for all $(r,\theta)\in(0,\infty)\times\R$ and let $a=(2,\pi/2)$.
+Let $F\colon(0,\infty)\times\R\to\R^2$ be given by $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$ and let $a=(2,\pi/2)$.
 Then $F$ has a continuously differentiable local inverse $G$ near $F(a)=(0,2)$ with $G(0,2)=a$ and
 \begin{equation}
  DG(0,2)=\begin{pmatrix}0&1\\-1/2&0\end{pmatrix}.
 \end{equation}
-\textnormal{(cf.~Def.~\ref{def:frechet-derivative})}
+(cf. \cref{def:frechet-derivative})
 \end{athm}
 \begin{aproof}
 \argument{\cref{ex:polar-chain} evaluated at $a$}
@@ -94,4 +94,4 @@ Then $F$ has a continuously differentiable local inverse $G$ near $F(a)=(0,2)$ w
 {that the local inverse has the asserted derivative.}
 \end{aproof}
 
-The identity $F(r,\theta+2\pi)=F(r,\theta)$ holds for every $r>0$ and $\theta\in\R$.
+For every $r\in(0,\infty)$ and every $\theta\in\R$ it holds that $F(r,\theta+2\pi)=F(r,\theta)$.

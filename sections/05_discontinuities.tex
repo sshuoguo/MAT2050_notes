@@ -5,14 +5,14 @@ In this section $I\subseteq\R$ is a nonempty open interval and $f:I\to\R$.
 \begin{athm}{definition}{def:one-sided}[One-sided limits]\index{one-sided limits}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $p\in I$, let $L\in\R$, and let $\sigma\in\{-1,1\}$.
 Then we write $f(p+)=L$ when $\sigma=1$ and $f(p-)=L$ when $\sigma=-1$ if for all $\varepsilon\in(0,\infty)$ there exists $\delta>0$ such that for all $x\in I$ with $0<\sigma(x-p)<\delta$ it holds that $|f(x)-L|<\varepsilon$.
-\textnormal{(cf.~Def.~\ref{def:function-limit})}
+(cf. \cref{def:function-limit})
 \end{athm}
 \end{tcolorbox}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:two-sided}[Matching one-sided limits]
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, let $p\in I$, let $L\in\R$, and let $f(p-)$ and $f(p+)$ denote the limits from the left and right whenever they exist.
 Then $\lim_{x\to p}f(x)=L$ if and only if $f(p-)=f(p+)=L$, and $f$ is continuous at $p$ if and only if $f(p-)=f(p+)=f(p)$.
-\textnormal{(cf.~Defs.~\labelcref{def:function-limit,def:one-sided})}
+(cf. \cref{def:function-limit,def:one-sided})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -26,7 +26,7 @@ Then $\lim_{x\to p}f(x)=L$ if and only if $f(p-)=f(p+)=L$, and $f$ is continuous
 \begin{athm}{definition}{def:discontinuity-types}[Types of discontinuity]\index{discontinuity!removable}\index{discontinuity!jump}\index{discontinuity!second kind}
 Let $I\subseteq\R$ be an open interval, let $f\colon I\to\R$, and let $p\in I$ be a point of discontinuity of $f$.
 Then we call the discontinuity of the first kind if both finite one-sided limits exist, removable if both exist and agree, a jump if both exist and differ, and of the second kind if at least one finite one-sided limit fails to exist.
-\textnormal{(cf.~Def.~\ref{def:one-sided})}
+(cf. \cref{def:one-sided})
 \end{athm}
 \end{tcolorbox}
 A function equal to $x^2$ away from $0$ but equal to $1$ at $0$ has
@@ -51,7 +51,7 @@ Then for all $x\in I$ the one-sided limits exist in $\R$ and satisfy
  =\inf\{f(t)\colon t\in I,\ x<t\},
 \end{equation}
 and for all $x,y\in I$ with $x<y$ it holds that $f(x+)\leq f(y-)$.
-\textnormal{(cf.~Defs.~\labelcref{def:one-sided,def:monotone-function})}
+(cf. \cref{def:one-sided,def:monotone-function})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -59,37 +59,39 @@ Let $x\in I$ and let $L$ be the supremum of the values to its left.
 \argument{openness of $I$;monotonicity}{that the left value set is nonempty and bounded above by $f(x)$, so $L\in\R$.}
 
 \argument{\cref{prop:sup-approx};monotonicity}
-{that for all $\varepsilon\in(0,\infty)$ there exists $t_0<x$ in $I$ such that $L-\varepsilon<f(t_0)\leq f(t)\leq L$ for all $t_0<t<x$.}
+{that for every $\varepsilon\in(0,\infty)$ there exists $t_0\in I$ with $t_0<x$ such that for every $t\in I$ with $t_0<t<x$ it holds that $L-\varepsilon<f(t_0)\leq f(t)\leq L$.}
 
 \argument{the last estimate;its counterpart for $-f(-t)$ on $-I$}
 {that the two one-sided limits exist and have the asserted values and bounds.}
 
-\argument{application of the two formulas to any $z\in(x,y)$ for $x<y$ in $I$}
+Let $x,y\in I$ satisfy $x<y$ and let $z\in(x,y)$.
+\argument{the two formulas applied at $z$}
 {that $f(x+)\leq f(z)\leq f(y-)$.}
 \end{aproof}
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:countable-discontinuities}[Countably many discontinuities]\index{monotone function!discontinuities}
 Let $I\subseteq\R$ be an open interval and let $f\colon I\to\R$ be monotone.
 Then its set of discontinuities is countable and each discontinuity is a jump.
-\textnormal{(cf.~Defs.~\labelcref{def:one-sided,def:monotone-function,def:discontinuity-types})}
+(cf. \cref{def:one-sided,def:monotone-function,def:discontinuity-types})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 First suppose $f$ is nondecreasing. At every $x\in I$, $f(x-)\leq f(x)\leq f(x+)$. Thus $x$ is a discontinuity exactly when $J_x=(f(x-),f(x+))$ is nonempty, and then it is a jump.
-\argument{the inequality $f(x+)\leq f(y-)$ for $x<y$}{that $J_x\cap J_y=\varnothing$ for any two distinct discontinuities.}
+For every $x,y$ in the interior of $I$ with $x<y$ it holds that $f(x+)\leq f(y-)$.
+\argument{this inequality}{that for every pair of distinct discontinuities $x,y$ it holds that $J_x\cap J_y=\varnothing$.}
 
 Fix an enumeration $(q_n)_{n\geq1}$ of $\Q$. At each discontinuity let $k(x)=\min\{n:q_n\in J_x\}$, which exists by rational density.
 \argument{disjointness of the intervals}{that $k(x)=k(y)$ implies $x=y$. This injects the set of discontinuities into $\N$. For nonincreasing $f$ apply the result to $-f$.}
 \end{aproof}
 \begin{athm}{example}{ex:dirichlet-function}[Dirichlet function]\index{Dirichlet function}
-Let $f\colon\R\to\R$ satisfy $f(x)=1$ for every $x\in\Q$ and $f(x)=0$ for every $x\in\R\setminus\Q$.
+Let $f\colon\R\to\R$ be the function such that for every $x\in\Q$ it holds that $f(x)=1$ and for every $x\in\R\setminus\Q$ it holds that $f(x)=0$.
 Then for all $p\in\R$ neither finite one-sided limit of $f$ exists at $p$, and $f$ is discontinuous at $p$.
-\textnormal{(cf.~Def.~\ref{def:one-sided})}
+(cf. \cref{def:one-sided})
 \end{athm}
 \begin{aproof}
 \argument{\cref{thm:rational-density,cor:irrational-density}}[plural]
 {that for every $p\in\R$ each left or right interval at $p$ contains points with both values $0$ and $1$.}
 
 \argument{the triangle inequality at accuracy $1/3$ for any proposed one-sided limit;\cref{prop:two-sided}}
-{that neither finite one-sided limit exists and $f$ is discontinuous at every $p$.}
+{that neither finite one-sided limit exists and for every $p\in\R$ the function $f$ is discontinuous at $p$.}
 \end{aproof}

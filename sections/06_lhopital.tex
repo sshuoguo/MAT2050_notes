@@ -4,8 +4,8 @@
 \begin{tcolorbox}[resultbox]
 \begin{athm}{definition}{def:infinite-function-limit}[Infinite function limits]\index{infinite limits!functions}
 Let $E\subseteq\R$, let $E'=\{z\in\R:\forall r\in(0,\infty)\;\exists x\in E\colon 0<|x-z|<r\}$ be its set of accumulation points, let $a\in E'$, let $f\colon E\to\R$, and let $\sigma\in\{-1,1\}$.
-Then we write $\lim_{x\to a,\,x\in E}f(x)=\sigma\infty$ if for all $M>0$ there exists $\delta>0$ such that for all $x\in E$ with $0<|x-a|<\delta$ it holds that $\sigma f(x)>M$, and write an infinite right- or left-hand limit if the same condition holds on $E\cap(a,\infty)$ or $E\cap(-\infty,a)$, respectively, and $a$ is a limit point of the corresponding set.
-\textnormal{(cf.~Def.~\ref{def:derived-set})}
+Then we write $\lim_{x\to a,\,x\in E}f(x)=\sigma\infty$ if for every $M\in(0,\infty)$ there exists $\delta>0$ such that for all $x\in E$ with $0<|x-a|<\delta$ it holds that $\sigma f(x)>M$, and write an infinite right- or left-hand limit if the same condition holds on $E\cap(a,\infty)$ or $E\cap(-\infty,a)$, respectively, and $a$ is a limit point of the corresponding set.
+(cf. \cref{def:derived-set})
 \end{athm}
 \end{tcolorbox}
 
@@ -25,9 +25,9 @@ Fix $x<y$ in $(a,b)$. The mean value theorem gives $\eta\in(x,y)$ with $g(y)-g(x
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{theorem}{thm:lhopital}[L'Hôpital's rule]\index{L'Hôpital's rule}
-Let $a,b\in\R$ with $a<b$, let $f,g\colon(a,b)\to\R$ be differentiable, let $L\in\Rbar=\R\cup\{-\infty,+\infty\}$, assume that $g'(x)\neq0$ for all $x\in(a,b)$, assume that $\lim_{x\to a+}f'(x)/g'(x)=L$, and assume that either $\lim_{x\to a+}f(x)=\lim_{x\to a+}g(x)=0$ or $\lim_{x\to a+}|g(x)|=+\infty$.
-Then there exists $r\in(0,b-a)$ such that $g(x)\neq0$ for all $x\in(a,a+r)$ and $\lim_{x\to a+} f(x)/g(x)=L$.
-\textnormal{(cf.~Defs.~\labelcref{def:one-sided,def:infinite-function-limit})}
+Let $a,b\in\R$ with $a<b$, let $f,g\colon(a,b)\to\R$ be differentiable, let $L\in\Rbar=\R\cup\{-\infty,+\infty\}$, assume that for every $x\in(a,b)$ it holds that $g'(x)\neq0$, assume that $\lim_{x\to a+}f'(x)/g'(x)=L$, and assume that either $\lim_{x\to a+}f(x)=\lim_{x\to a+}g(x)=0$ or $\lim_{x\to a+}|g(x)|=+\infty$.
+Then there exists $r\in(0,b-a)$ such that for every $x\in(a,a+r)$ it holds that $g(x)\neq0$, and $\lim_{x\to a+} f(x)/g(x)=L$.
+(cf. \cref{def:one-sided,def:infinite-function-limit})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -45,7 +45,7 @@ Let $Q(x,y)=[f(x)-f(y)]/[g(x)-g(y)]$ for distinct $x,y\in(a,a+r)$.
 
 \emph{The denominator has unbounded magnitude in the limit.}
 \argument{rearrangement of the equality $f(x)-f(y)=[g(x)-g(y)]Q(x,y)$}
-{that for all $a<x<y<a+r$ it holds that
+{that for every $x,y\in(a,a+r)$ with $x<y$ it holds that
 \begin{equation}\llabel{eq:fixed-point}
  \frac{f(x)}{g(x)}
  =\left(1-\frac{g(y)}{g(x)}\right)Q(x,y)+\frac{f(y)}{g(x)}.
@@ -55,7 +55,7 @@ For finite $L$ and given $\varepsilon\in(0,\infty)$, fix $y$ sufficiently close 
 \argument{\lref{eq:fixed-point};$|g(x)|\to+\infty$}
 {that when $x$ is sufficiently close to $a$, the factor $1-g(y)/g(x)$ has absolute value less than $2$ and the error $|f(y)-Lg(y)|/|g(x)|$ is less than $\varepsilon/2$, so $|f(x)/g(x)-L|<\varepsilon$.}
 
-For $L=+\infty$ and given $T>0$, fix $y$ such that $Q(x,y)>2(T+1)$ for all $a<x<y$.
+If $L=+\infty$, let $T\in(0,\infty)$ and let $y\in(a,b)$ be such that for every $x\in(a,y)$ it holds that $Q(x,y)>2(T+1)$.
 \argument{\lref{eq:fixed-point};$|g(x)|\to+\infty$}
 {that for $x$ sufficiently close to $a$ the factor exceeds $1/2$ and the last term exceeds $-1$, so $f(x)/g(x)>T$.}
 

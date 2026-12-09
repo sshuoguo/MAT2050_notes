@@ -4,11 +4,11 @@
 \begin{athm}{definition}{def:compact}[Open cover and compact set]\index{compactness!open covers}
 Let $(X,d)$ be a metric space and let $K\subseteq X$.
 Then we call any family $(G_j)_{j\in J}$ of open sets with $K\subseteq\bigcup_{j\in J}G_j$ an open cover of $K$, and call $K$ compact if for every such cover there exists a finite $J_0\subseteq J$ with $K\subseteq\bigcup_{j\in J_0}G_j$.
-\textnormal{(cf.~Def.~\ref{def:open-closed})}
+(cf. \cref{def:open-closed})
 \end{athm}
 \end{tcolorbox}
 The finite selection is made from the specified cover and may depend on it.
-Every finite set is compact: select one covering member for each point.
+Let $K$ be finite and let $\mathcal U$ be an open cover of $K$. For every $x\in K$ let $U_x\in\mathcal U$ satisfy $x\in U_x$. Then $\{U_x:x\in K\}$ is a finite subcover.
 The empty set is covered by the empty subfamily.
 The interval $(0,1)$ is not compact, since
 $\{(1/n,1):n\geq2\}$ covers it but every finite subfamily misses
@@ -17,7 +17,7 @@ sufficiently small positive points.
 \begin{athm}{theorem}{thm:compact-closed-bounded}[Compact sets are closed and bounded]
 Let $(X,d)$ be a metric space and let $K\subseteq X$ be compact.
 Then $K$ is closed and bounded in $X$.
-\textnormal{(cf.~Defs.~\labelcref{def:compact,def:open-closed,def:metric-bounded})}
+(cf. \cref{def:compact,def:open-closed,def:metric-bounded})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -26,7 +26,7 @@ The empty set is closed and bounded. Assume $K\ne\varnothing$ and fix $a\in K$.
 \emph{Boundedness.} The balls $B_n(a)$, $n\in\N$, form an increasing cover of $K$.
 \argument{compactness}{that for some finite nonempty $F\subseteq\N$, $K\subseteq\bigcup_{n\in F}B_n(a)=B_{\max F}(a)$.}
 
-\emph{Closedness.} Fix $x\in X\setminus K$ and put $r_y=d(x,y)/2$ for $y\in K$. A finite subcover gives $K\subseteq\bigcup_{j=1}^m B_{r_{y_j}}(y_j)$. Let $r=\min_j r_{y_j}>0$.
+\emph{Closedness.} Let $x\in X\setminus K$. For every $y\in K$ let $r_y=d(x,y)/2$. A finite subcover gives $K\subseteq\bigcup_{j=1}^m B_{r_{y_j}}(y_j)$. Let $r=\min_j r_{y_j}>0$.
 \argument{the triangle inequality}{that for $z\in B_{r_{y_j}}(y_j)$,
 \begin{equation}
  d(x,z)\geq d(x,y_j)-d(z,y_j)>2r_{y_j}-r_{y_j}\geq r.
@@ -37,7 +37,7 @@ Thus $B_r(x)\subseteq X\setminus K$, so $X\setminus K$ is open.
 \begin{athm}{theorem}{thm:closed-subset-compact}[Closed subsets of compact sets]
 Let $(X,d)$ be a metric space, let $K\subseteq X$ be compact, and let $F\subseteq K$ be closed in $X$.
 Then $F$ is compact.
-\textnormal{(cf.~Defs.~\labelcref{def:compact,def:open-closed})}
+(cf. \cref{def:compact,def:open-closed})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -50,12 +50,12 @@ Let $(G_i)_{i\in I}$ be an open cover of $F$. Since $F$ is closed, $X\setminus F
 \begin{athm}{lemma}{lem:interval-compact}[Compactness of a closed bounded interval]
 Let $a,b\in\R$ and assume that $a\leq b$.
 Then $[a,b]$ is compact in $\R$ with its usual metric.
-\textnormal{(cf.~Def.~\ref{def:compact})}
+(cf. \cref{def:compact})
 \end{athm}
 \begin{aproof}
 Assume for contradiction that an open cover of $[a,b]$ has no finite subcover.
 \argument{the fact that any two finite subcovers of the two closed halves would give a finite subcover of the whole interval}
-{that one can successively choose nested closed intervals $I_n$ of length $(b-a)/2^n$, each without a finite subcover from the given family.}
+{that there exist nested closed intervals $(I_n)_{n\in\N}$ such that for every $n\in\N$ the length of $I_n$ is $(b-a)/2^n$ and no finite subfamily of the given cover covers $I_n$.}
 
 \argument{\cref{thm:nested}}{that some $x$ belongs to all $I_n$.}
 
@@ -67,7 +67,7 @@ Let $G$ be a covering member containing $x$ and let $r>0$ satisfy $(x-r,x+r)\sub
 \begin{athm}{theorem}{thm:heine-borel-real}[Heine--Borel in \texorpdfstring{$\R$}{R}]\index{Heine--Borel theorem}
 Let $A\subseteq\R$.
 Then $A$ is compact in the usual metric if and only if it is closed and bounded.
-\textnormal{(cf.~Defs.~\labelcref{def:compact,def:open-closed,def:metric-bounded})}
+(cf. \cref{def:compact,def:open-closed,def:metric-bounded})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -77,6 +77,6 @@ Then $A$ is compact in the usual metric if and only if it is closed and bounded.
 {that a closed and bounded $A$ is compact.}
 \end{aproof}
 \caution{Closed and bounded is not sufficient in an arbitrary metric
-space. In an infinite set with the discrete metric $d(x,y)=1$ for $x\neq y$,
+space. On an infinite set equipped with the discrete metric, any two distinct points have distance $1$, and
 the whole space is closed and bounded, but its cover by singleton
 open sets has no finite subcover.}

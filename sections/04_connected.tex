@@ -2,21 +2,21 @@
 \subsection{Relative topology}
 \begin{athm}{definition}{def:subspace-metric}[Restricted metric and relative open balls]\index{relative topology}\index{subspace metric}
 Let $(X,d)$ be a metric space and let $A\subseteq X$.
-Then we give $A$ the restricted metric $d_A(u,v)=d(u,v)$ for all $u,v\in A$ and denote its open balls by $B_r^A(p)=\{u\in A\colon d(u,p)<r\}=A\cap B_r^X(p)$ for all $p\in A$ and $r\in(0,\infty)$.
-\textnormal{(cf.~Def.~\ref{def:metric-ball})}
+Then we give $A$ the restricted metric $d_A$, where for every $u,v\in A$ it holds that $d_A(u,v)=d(u,v)$. For every $p\in A$ and every $r\in(0,\infty)$ we denote its open ball by $B_r^A(p)=\{u\in A\colon d(u,p)<r\}=A\cap B_r^X(p)$.
+(cf. \cref{def:metric-ball})
 \end{athm}
 
 \begin{tcolorbox}[resultbox]
 \begin{athm}{prop}{prop:relative-open}[Open sets in a subspace]\index{relative topology}
 Let $(X,d)$ be a metric space, let $A\subseteq X$ carry the restricted metric $d_A=d|_{A\times A}$, and let $U\subseteq A$.
 Then $U$ is open in $A$ if and only if there exists an open $V\subseteq X$ such that $U=A\cap V$.
-\textnormal{(cf.~Defs.~\labelcref{def:subspace-metric,def:open-closed})}
+(cf. \cref{def:subspace-metric,def:open-closed})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
 Write $B^A_r(p)=A\cap B^X_r(p)$ for the ball in the restricted metric.
 
-\emph{Forward direction.} If $U$ is open in $A$, choose $r_p>0$ with $B^A_{r_p}(p)\subseteq U$ for every $p\in U$, and let $V=\bigcup_{p\in U}B^X_{r_p}(p)$. This union is open in $X$.
+\emph{Forward direction.} Suppose $U$ is open in $A$. For every $p\in U$ let $r_p\in(0,\infty)$ satisfy $B^A_{r_p}(p)\subseteq U$, and let $V=\bigcup_{p\in U}B^X_{r_p}(p)$. This union is open in $X$.
 \argument{the ball identity}{that
 \begin{equation}
  U\subseteq A\cap V=\bigcup_{p\in U}B^A_{r_p}(p)\subseteq U.
@@ -29,7 +29,7 @@ Write $B^A_r(p)=A\cap B^X_r(p)$ for the ball in the restricted metric.
 \begin{athm}{prop}{prop:relative-compact}[Compactness is independent of the ambient subspace]
 Let $(X,d)$ be a metric space, let $A\subseteq X$ carry the restricted metric $d_A=d|_{A\times A}$, and let $K\subseteq A$.
 Then $K$ is compact in $A$ if and only if it is compact in $X$.
-\textnormal{(cf.~Defs.~\labelcref{def:subspace-metric,def:compact})}
+(cf. \cref{def:subspace-metric,def:compact})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -50,7 +50,7 @@ relatively open.
 \begin{athm}{definition}{def:connected}[Connected set]\index{connectedness}
 Let $(X,d)$ be a metric space and let $A\subseteq X$.
 Then we call a pair $(U,V)$ of disjoint nonempty relatively open subsets of $A$ with $A=U\cup V$ a separation, and call $A$ connected if it has no separation.
-\textnormal{(cf.~Defs.~\labelcref{def:subspace-metric,def:open-closed})}
+(cf. \cref{def:subspace-metric,def:open-closed})
 \end{athm}
 \end{tcolorbox}
 For $A=(0,1)\cup\{2\}$ the two displayed pieces form a separation:
@@ -66,7 +66,7 @@ Then we call $I$ an interval if for all $a,b\in I$ and all $t\in\R$ with $a<t<b$
 \begin{athm}{theorem}{thm:connected-real}[Connected subsets of the real line]
 Let $A\subseteq\R$ have the usual metric.
 Then $A$ is connected if and only if it is an interval.
-\textnormal{(cf.~Defs.~\labelcref{def:connected,def:interval})}
+(cf. \cref{def:connected,def:interval})
 \end{athm}
 \end{tcolorbox}
 \begin{aproof}
@@ -74,9 +74,9 @@ Then $A$ is connected if and only if it is an interval.
 \argument{the decomposition $A=(A\cap(-\infty,t))\cup(A\cap(t,\infty))$}{that $A$ has two disjoint nonempty relatively open pieces.}
 
 \emph{Intervals are connected.} Suppose $(U,V)$ separates an interval $A$. After interchanging $U,V$ if necessary, take $a\in U$, $b\in V$ with $a<b$. Write $s=\sup(U\cap[a,b])$, so $s\in[a,b]\subseteq A$.
-If $s\in U$, then $s<b$. Choose $r>0$ with $(s-r,s+r)\cap A\subseteq U$.
+If $s\in U$, then $s<b$. Let $r\in(0,\infty)$ satisfy $(s-r,s+r)\cap A\subseteq U$.
 \argument{the choice $t=s+\frac12\min\{r,b-s\}$}{that $t\in U\cap[a,b]$ and $t>s$, a contradiction.}
 
-If $s\in V$, choose $r>0$ with $(s-r,s+r)\cap A\subseteq V$.
+If $s\in V$, let $r\in(0,\infty)$ satisfy $(s-r,s+r)\cap A\subseteq V$.
 \argument{the supremum property}{that some $u\in U\cap[a,b]$ has $s-r<u\leq s$, so $u\in U\cap V$, also a contradiction.}
 \end{aproof}
